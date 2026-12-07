@@ -241,7 +241,7 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
               >
                 {/* Note Header / Meta */}
                 <div className="flex items-center justify-between text-[11px] text-slate-400 gap-2">
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                     {/* Author Profile Icon */}
                     <div
                       className="flex items-center gap-1 cursor-pointer"
@@ -250,7 +250,7 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
                       <span className="text-base leading-none select-none">
                         {getUserProfileIcon(note.user)}
                       </span>
-                      <span className="font-semibold text-slate-700 text-[11px]">
+                      <span className="font-bold text-slate-800 text-xs">
                         {note.user?.name || 'Student'}
                       </span>
                       {note.user?.role !== undefined && note.user.role >= 1 && (
@@ -275,11 +275,41 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
                         • {userShare.can_edit ? 'Can edit' : 'View only'}
                       </span>
                     )}
+
+                    <span className="font-mono text-[10px] text-slate-400">
+                      {formatTimeAgo(note.created_at)}
+                    </span>
+
+                    {note.updated_at && note.updated_at !== note.created_at && (
+                      <span className="text-[10px] text-amber-600 italic">(edited)</span>
+                    )}
                   </div>
 
-                  <span className="font-mono text-[10px] shrink-0">
-                    {formatTimeAgo(note.updated_at || note.created_at)}
-                  </span>
+                  {/* Top-Right Edit & Delete Actions (matching ChatRoom) */}
+                  {(canEdit || canDelete) && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      {canEdit && (
+                        <button
+                          type="button"
+                          onClick={() => startEdit(note)}
+                          className="p-1 rounded text-slate-400 hover:text-amber-600 transition cursor-pointer"
+                          title="Edit note"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      {canDelete && (
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(note.id)}
+                          className="p-1 rounded text-slate-400 hover:text-rose-600 transition cursor-pointer"
+                          title="Delete note"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {isEditing ? (
@@ -302,7 +332,7 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
                         type="button"
                         disabled={!editContent.trim() || isUpdating}
                         onClick={() => handleSaveEdit(note.id, note)}
-                        className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer shadow-xs"
+                        className="px-3 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white font-semibold text-[11px] flex items-center gap-1 transition cursor-pointer shadow-xs"
                       >
                         {isUpdating ? (
                           <Loader2 className="w-3 h-3 animate-spin" />
@@ -315,51 +345,16 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
                   </div>
                 ) : (
                   <>
-                    <p className="text-slate-800 leading-relaxed whitespace-pre-wrap font-sans text-xs">
+                    <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-wrap">
                       {note.content}
                     </p>
 
-                    <div className="flex flex-wrap items-center justify-between gap-1 pt-1.5 border-t border-slate-100 text-[10px] text-slate-400">
-                      <div>
-                        {note.updated_at && note.updated_at !== note.created_at && (
-                          <span className="text-[10px] text-amber-600 italic">(edited)</span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <ReactionBar
-                          reactions={note.reactions}
-                          canReact={Boolean(currentUser && note.user_id !== currentUser.id)}
-                          onReact={(emoji) => handleReact(note.id, emoji)}
-                          compact
-                        />
-
-                        {(canEdit || canDelete) && (
-                          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-200">
-                            {canEdit && (
-                              <button
-                                type="button"
-                                onClick={() => startEdit(note)}
-                                className="text-slate-400 hover:text-slate-900 transition cursor-pointer p-1"
-                                title="Edit note"
-                              >
-                                <Pencil className="w-3 h-3" />
-                              </button>
-                            )}
-                            {canDelete && (
-                              <button
-                                type="button"
-                                onClick={() => handleDelete(note.id)}
-                                className="text-slate-400 hover:text-rose-600 transition cursor-pointer p-1"
-                                title="Delete note"
-                              >
-                                <Trash2 className="w-3 h-3" />
-                              </button>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                    {/* Reactions on left (matching ChatRoom so popup never clips on right) */}
+                    <ReactionBar
+                      reactions={note.reactions}
+                      canReact={Boolean(currentUser && note.user_id !== currentUser.id)}
+                      onReact={(emoji) => handleReact(note.id, emoji)}
+                    />
                   </>
                 )}
               </div>
