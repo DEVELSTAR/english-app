@@ -288,7 +288,7 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
                       rows={3}
                       value={editContent}
                       onChange={(e) => setEditContent(e.target.value)}
-                      className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 bg-white resize-none"
+                      className="w-full p-2.5 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 bg-white resize-y"
                     />
                     <div className="flex items-center justify-end gap-1.5">
                       <button

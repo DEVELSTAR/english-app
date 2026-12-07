@@ -270,7 +270,7 @@ export default function ChatRoom({ lesson, onCommentCountChange }: ChatRoomProps
               }
             }}
             placeholder={replyingTo ? "Write your reply..." : "Ask a question or share a sentence... (Shift+Enter for new line)"}
-            className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition resize-none leading-relaxed"
+            className="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition resize-y leading-relaxed"
           />
           <button
             type="submit"
