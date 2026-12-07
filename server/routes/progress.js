@@ -1026,35 +1026,35 @@ router.get('/teacher-coach', requireAuth, async (req, res) => {
 
     if (totalReadsCompleted === 0 && totalWordsAllTime === 0) {
       tone = 'welcome';
-      message = `Welcome to the classroom, ${firstName}! You haven't started your first lesson or written a note yet. Jump into today's class, write a short note, and say hello in the discussion!`;
-      tip = 'Tip: Writing just 2–3 sentences a day builds real speaking confidence.';
+      message = `Welcome to class, ${firstName}! Aapne abhi tak apna pehla lesson ya note start nahi kiya hai. Aaj ki Latest Class kholo, ek chhota sa note likho, aur discussion mein hello bolo!`;
+      tip = 'Tip: Roz sirf 2–3 sentences likhne se English bolne ka confidence bahut jaldi badhta hai.';
     } else if (daysSinceLastWord !== null && daysSinceLastWord >= 2) {
       tone = 'nudge';
-      message = `Hi ${firstName}, you were performing really well (${totalWordsAllTime.toLocaleString()} words written & ${myTotalReads} reads so far!), but over the last ${daysSinceLastWord} days you haven't written a single word. Don't lose your streak — write one short note or practice a sentence in the AI Tutor today!`;
+      message = `Hi ${firstName}, aap bahut achha perform kar rahe the (${totalWordsAllTime.toLocaleString()} words likhe aur ${myTotalReads} reads complete kiye!), lekin pichle ${daysSinceLastWord} din se aapne ek bhi word nahi likha. Apna flow mat todo — aaj kam se kam ek chhota note likho ya AI Tutor mein ek sentence practice karo!`;
       tip = dueLessons.length > 0
-        ? `You also have ${dueLessons.length} revision ${dueLessons.length === 1 ? 'read' : 'reads'} unlocked and waiting.`
-        : 'Even 5 minutes of writing today keeps your English sharp.';
+        ? `Aapke ${dueLessons.length} revision ${dueLessons.length === 1 ? 'read' : 'reads'} bhi unlock ho chuke hain.`
+        : 'Aaj sirf 5 minute likhne se bhi aapki English sharp rahegi.';
       if (dueLessons.length > 0) {
         cta = { label: `Revise "${dueLessons[0].title.slice(0, 26)}..."`, link: `/lessons/${dueLessons[0].id}` };
       }
     } else if (daysInactive !== null && daysInactive >= 2) {
       tone = 'nudge';
-      message = `Hey ${firstName}! You've been doing great (${myTotalReads} reads completed), but we missed you in class for the last ${daysInactive} days. Jump back in today so you don't fall behind!`;
-      tip = rank && rank > 1 ? `You're currently #${rank} — ${readsBehind} reads behind #1.` : 'Consistency beats intensity!';
+      message = `Hey ${firstName}! Aapka progress bahut achha chal raha tha (${myTotalReads} reads complete!), par pichle ${daysInactive} din se aap class mein nahi aaye. Aaj wapas shuru karo taaki aap peeche na reh jao!`;
+      tip = rank && rank > 1 ? `Abhi aap #${rank} par ho — #1 se sirf ${readsBehind} reads peeche!` : 'Roz thoda-thoda practice karna hi asli secret hai!';
     } else if (dueLessons.length > 0) {
       tone = 'revision';
-      message = `Good to see you in class, ${firstName}! You have ${dueLessons.length} spaced-repetition ${dueLessons.length === 1 ? 'read' : 'reads'} unlocked today ("${dueLessons[0].title}"). Completing revisions on time locks the vocabulary into long-term memory!`;
-      tip = `You've written ${wordsLast7Days.toLocaleString()} words in the last 7 days — keep that momentum going!`;
+      message = `Class mein welcome, ${firstName}! Aaj aapke ${dueLessons.length} revision ${dueLessons.length === 1 ? 'read' : 'reads'} unlock ho gaye hain ("${dueLessons[0].title}"). Time par revise karne se words aur sentences hamesha ke liye yaad ho jaate hain!`;
+      tip = `Pichle 7 din mein aapne ${wordsLast7Days.toLocaleString()} words likhe hain — bas aise hi lage raho!`;
       cta = { label: `Complete ${dueLessons[0].nextStage}${dueLessons[0].nextStage === 2 ? 'nd' : dueLessons[0].nextStage === 3 ? 'rd' : 'th'} Read`, link: `/lessons/${dueLessons[0].id}` };
     } else if (rank === 1) {
       tone = 'praise';
-      message = `Outstanding work, ${firstName}! You're leading the class at #1 with ${myTotalReads} reads and ${wordsLast7Days.toLocaleString()} words written this week. Keep challenging yourself in the AI Tutor and helping classmates!`;
-      tip = 'Try practicing a 5-turn roleplay with Akib Sir below.';
+      message = `Kamaal kar diya, ${firstName}! Aap #1 par class ko lead kar rahe ho — ${myTotalReads} reads aur is hafte ${wordsLast7Days.toLocaleString()} words likh chuke ho. Aise hi AI Tutor mein practice karte raho aur classmates ki help karo!`;
+      tip = 'Neeche Akib Sir ke saath ek 5-turn English roleplay try karo.';
       cta = { label: 'View Leaderboard', link: '/leaderboard' };
     } else {
       tone = 'praise';
-      message = `Great consistency, ${firstName}! You've written ${wordsLast7Days.toLocaleString()} words this week and completed ${myTotalReads} reads${rank ? ` (#${rank} in class)` : ''}. ${readsBehind > 0 ? `You're only ${readsBehind} ${readsBehind === 1 ? 'read' : 'reads'} behind #1 — keep pushing!` : 'Keep up the steady practice!'}`;
-      tip = 'Write a few example sentences in the Classroom Discussion to sharpen fluency.';
+      message = `Bahut badhiya consistency, ${firstName}! Is hafte aapne ${wordsLast7Days.toLocaleString()} words likhe aur total ${myTotalReads} reads complete kiye${rank ? ` (Class Rank #${rank})` : ''}. ${readsBehind > 0 ? `#1 se aap sirf ${readsBehind} ${readsBehind === 1 ? 'read' : 'reads'} peeche ho — thoda aur push karo!` : 'Aise hi roz practice karte raho!'}`;
+      tip = 'Classroom Discussion mein apne 2–3 example sentences zaroor share karo.';
       cta = { label: 'View Leaderboard', link: '/leaderboard' };
     }
 
