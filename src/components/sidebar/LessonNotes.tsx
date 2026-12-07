@@ -11,6 +11,8 @@ import {
   Globe,
   Users,
   ExternalLink,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import { Lesson, Note, User } from '../../types/database';
 import { useAuth } from '../../context/AuthContext';
@@ -36,6 +38,7 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
 
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isInputExpanded, setIsInputExpanded] = useState(false);
 
   // Edit State
   const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
@@ -371,13 +374,23 @@ export default function LessonNotes({ lesson, onNotesCountChange }: LessonNotesP
           onSubmit={handleAddNote}
           className="p-3 border-t border-slate-200 bg-white space-y-2 shrink-0"
         >
-          <textarea
-            value={newContent}
-            onChange={(e) => setNewContent(e.target.value)}
-            rows={2}
-            placeholder="Write a note for this lesson..."
-            className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition resize-none"
-          />
+          <div className="relative">
+            <textarea
+              value={newContent}
+              onChange={(e) => setNewContent(e.target.value)}
+              rows={isInputExpanded ? 7 : 2}
+              placeholder="Write a note for this lesson..."
+              className="w-full px-3 py-2 pr-8 text-xs rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 transition resize-y min-h-[56px]"
+            />
+            <button
+              type="button"
+              onClick={() => setIsInputExpanded(!isInputExpanded)}
+              title={isInputExpanded ? 'Collapse note box' : 'Maximize note box'}
+              className="absolute right-2 top-2 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            >
+              {isInputExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            </button>
+          </div>
 
           {showShareOptions && (
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs animate-in fade-in duration-150">

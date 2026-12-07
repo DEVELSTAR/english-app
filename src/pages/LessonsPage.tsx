@@ -225,11 +225,12 @@ export default function LessonsPage() {
                           <span>{getOrdinalStage(currentStage + 1)} Read Ready</span>
                         </span>
                       ) : currentStage > 0 && !prog?.is_unlocked && prog?.next_unlock_at ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                        <span
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200"
+                          title={`${getOrdinalStage(currentStage + 1)} Read unlocks in ${formatRemainingTime(prog.next_unlock_at)}`}
+                        >
                           <Lock className="w-3 h-3 text-slate-400" />
-                          <span>
-                            {getOrdinalStage(currentStage + 1)} Read in {formatRemainingTime(prog.next_unlock_at)}
-                          </span>
+                          <span>{formatRemainingTime(prog.next_unlock_at)}</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-700 border border-brand-100">
