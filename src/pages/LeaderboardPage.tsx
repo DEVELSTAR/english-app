@@ -10,13 +10,11 @@ import {
   Crown,
   Medal,
   Award,
-  BarChart3,
   BookCheck,
   FileText,
   MessageSquare,
   Loader2,
   Sparkles,
-  Flame,
   Zap,
 } from 'lucide-react';
 
@@ -59,8 +57,6 @@ export default function LeaderboardPage() {
   const first = leaderboard[0] || null;
   const second = leaderboard[1] || null;
   const third = leaderboard[2] || null;
-
-  const maxReadsInClass = Math.max(1, ...leaderboard.map((e) => e.completed_reads));
 
   const topNoteTaker = leaderboard.length
     ? [...leaderboard].sort((a, b) => b.notes_count - a.notes_count)[0]
@@ -409,103 +405,8 @@ export default function LeaderboardPage() {
           {/* 5. Daily Progress Race Graph (Last 7 Days / Last Month) */}
           <ProgressHistoryChart categoryId={selectedCategoryId} />
 
-          {/* 5b. Practice Effort: Letters Typed Graph */}
+          {/* 5b. Practice Effort: Words Written Graph */}
           <TypingProgressChart categoryId={selectedCategoryId} />
-
-          {/* 6. Competition Progress Chart */}
-          <section className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-6 sm:p-7 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                  <BarChart3 className="w-5 h-5 text-brand-600" />
-                  <span>Competition Progress Chart</span>
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Visual comparison of completed spaced-repetition reads and mastery percentage.
-                </p>
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-bold text-slate-600">
-                <Flame className="w-3.5 h-3.5 text-amber-500" />
-                <span>Total Possible: {leaderboard[0]?.total_possible_reads || 0} Reads</span>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              {leaderboard.map((entry) => {
-                const relativeBarWidth =
-                  entry.completed_reads > 0
-                    ? Math.max(6, Math.round((entry.completed_reads / maxReadsInClass) * 100))
-                    : 0;
-
-                return (
-                  <div
-                    key={entry.id}
-                    className={`p-3.5 rounded-2xl border transition ${
-                      entry.is_current_user
-                        ? 'bg-brand-50/60 border-brand-300 shadow-2xs'
-                        : 'bg-slate-50/40 border-slate-100'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <div className="flex items-center gap-2 min-w-0 flex-1">
-                        <span
-                          className={`w-6 h-6 sm:w-7 sm:h-7 rounded-lg sm:rounded-xl flex items-center justify-center text-[11px] font-black font-mono shrink-0 ${
-                            entry.rank === 1
-                              ? 'bg-amber-500 text-white'
-                              : entry.rank === 2
-                              ? 'bg-slate-400 text-white'
-                              : entry.rank === 3
-                              ? 'bg-orange-400 text-white'
-                              : 'bg-slate-200 text-slate-600'
-                          }`}
-                        >
-                          {entry.rank}
-                        </span>
-                        {renderAvatar(entry, 'w-7 h-7 sm:w-8 sm:h-8 text-sm')}
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-bold text-slate-900 truncate">
-                              {entry.name}
-                            </span>
-                            {entry.is_current_user && (
-                              <span className="px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-brand-600 text-white shrink-0">
-                                You
-                              </span>
-                            )}
-                          </div>
-                          <div className="hidden sm:block text-[10px] text-slate-400 font-medium">
-                            {entry.completed_lessons} mastered • {entry.notes_count} notes • {entry.comments_count} comments
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0 text-[11px] sm:text-xs">
-                        <span className="font-mono font-bold text-slate-700">
-                          {entry.completed_reads}/{entry.total_possible_reads}
-                        </span>
-                        <span className="px-2 py-0.5 rounded-lg bg-white border border-slate-200 font-mono font-black text-brand-600">
-                          {entry.overall_percentage}%
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-700 ease-out ${
-                          entry.rank === 1
-                            ? 'bg-gradient-to-r from-amber-400 to-amber-500'
-                            : entry.is_current_user
-                            ? 'bg-gradient-to-r from-brand-500 to-indigo-600'
-                            : 'bg-gradient-to-r from-indigo-400 to-brand-500'
-                        }`}
-                        style={{ width: `${relativeBarWidth}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
 
           {/* 6. Full Standings Cards */}
           <section className="space-y-3">
