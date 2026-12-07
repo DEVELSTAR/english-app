@@ -214,6 +214,27 @@ export interface LeaderboardTypingResponse {
   series: LeaderboardTypingSeries[];
 }
 
+export interface TeacherCoachCheckIn {
+  greeting: string;
+  tone: 'nudge' | 'revision' | 'praise' | 'welcome';
+  message: string;
+  tip: string;
+  cta: {
+    label: string;
+    link: string;
+  };
+  today_ist: string;
+  stats: {
+    rank: number | null;
+    total_students: number;
+    words_last_7_days: number;
+    total_words: number;
+    days_inactive: number;
+    days_since_last_word: number;
+    revisions_due: number;
+  };
+}
+
 export interface LessonCompletion {
   id: number;
   user_id: number;

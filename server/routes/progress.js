@@ -882,4 +882,203 @@ router.get('/leaderboard-typing-history', requireAuth, async (req, res) => {
   }
 });
 
+// 8. Personalized Teacher Classroom Check-In ("Akib Sir" reminder based on real activity)
+router.get('/teacher-coach', requireAuth, async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const firstName = (req.user.name || 'Student').trim().split(/\s+/)[0];
+    const todayKey = getISTDateKey(new Date());
+
+    // Helper: calendar day difference between two YYYY-MM-DD keys
+    const diffDays = (laterKey, earlierKey) => {
+      if (!earlierKey) return null;
+      const [y1, m1, d1] = laterKey.split('-').map(Number);
+      const [y2, m2, d2] = earlierKey.split('-').map(Number);
+      const t1 = Date.UTC(y1, m1 - 1, d1);
+      const t2 = Date.UTC(y2, m2 - 1, d2);
+      return Math.max(0, Math.round((t1 - t2) / (24 * 60 * 60 * 1000)));
+    };
+
+    // 1. Check student's written words (notes, comments, AI tutor user messages)
+    const [notesRows] = await pool.query(
+      `SELECT content, created_at FROM notes WHERE user_id = ?`,
+      [userId]
+    );
+    const [commentRows] = await pool.query(
+      `SELECT content, created_at FROM lesson_comments WHERE user_id = ?`,
+      [userId]
+    );
+    const [aiRows] = await pool.query(
+      `SELECT content, created_at FROM lesson_chat_messages WHERE user_id = ? AND role = 'user'`,
+      [userId]
+    );
+
+    const sevenDaysAgoKey = getISTDateKey(new Date(Date.now() - 6 * 24 * 60 * 60 * 1000));
+    let totalWordsAllTime = 0;
+    let wordsLast7Days = 0;
+    let latestWordDateKey = null;
+
+    for (const row of [...notesRows, ...commentRows, ...aiRows]) {
+      const w = countWords(row.content);
+      if (w <= 0) continue;
+      totalWordsAllTime += w;
+      const key = getISTDateKey(row.created_at);
+      if (!latestWordDateKey || key > latestWordDateKey) {
+        latestWordDateKey = key;
+      }
+      if (key >= sevenDaysAgoKey) {
+        wordsLast7Days += w;
+      }
+    }
+
+    const daysSinceLastWord = diffDays(todayKey, latestWordDateKey);
+
+    // 2. Check reads & due revisions
+    const [lessons] = await pool.query(
+      `SELECT id, title, requires_revision, revision_count
+       FROM lessons
+       WHERE status = 1 AND requires_revision != 0
+       ORDER BY lesson_date DESC, id DESC`
+    );
+    const lessonMap = new Map(lessons.map((l) => [l.id, l]));
+
+    const [revs] = await pool.query(
+      `SELECT lesson_id, current_stage, next_unlock_at, is_fully_completed, updated_at
+       FROM student_lesson_revisions
+       WHERE user_id = ?`,
+      [userId]
+    );
+
+    const now = new Date();
+    let totalReadsCompleted = 0;
+    let latestReadDateKey = null;
+    const dueLessons = [];
+
+    for (const r of revs) {
+      const lesson = lessonMap.get(r.lesson_id);
+      if (!lesson) continue;
+      const maxStages = lesson.revision_count || 4;
+      const stage = Math.min(r.current_stage || 0, maxStages);
+      totalReadsCompleted += stage;
+
+      if (r.updated_at) {
+        const key = getISTDateKey(r.updated_at);
+        if (!latestReadDateKey || key > latestReadDateKey) latestReadDateKey = key;
+      }
+
+      const isCompleted = Boolean(r.is_fully_completed || stage >= maxStages);
+      if (!isCompleted && stage > 0 && r.next_unlock_at && new Date(r.next_unlock_at) <= now) {
+        dueLessons.push({ id: lesson.id, title: lesson.title, nextStage: stage + 1 });
+      }
+    }
+
+    const daysSinceLastRead = diffDays(todayKey, latestReadDateKey);
+    const daysInactive =
+      daysSinceLastWord !== null && daysSinceLastRead !== null
+        ? Math.min(daysSinceLastWord, daysSinceLastRead)
+        : daysSinceLastWord ?? daysSinceLastRead;
+
+    // 3. Leaderboard standing among non-admin students
+    const [students] = await pool.query(
+      `SELECT id FROM users WHERE (role IS NULL OR role NOT IN (1, 2))`
+    );
+    const [allRevs] = await pool.query(
+      `SELECT user_id, lesson_id, current_stage FROM student_lesson_revisions`
+    );
+    const [allComps] = await pool.query(
+      `SELECT user_id, lesson_id FROM lesson_completions WHERE completed = 1`
+    );
+
+    const readsByUser = new Map();
+    for (const s of students) readsByUser.set(s.id, 0);
+    const userLessonSeen = new Map();
+
+    for (const r of allRevs) {
+      const l = lessonMap.get(r.lesson_id);
+      if (!l || !readsByUser.has(r.user_id)) continue;
+      const stage = Math.min(r.current_stage || 0, l.revision_count || 4);
+      readsByUser.set(r.user_id, readsByUser.get(r.user_id) + stage);
+      if (!userLessonSeen.has(r.user_id)) userLessonSeen.set(r.user_id, new Set());
+      userLessonSeen.get(r.user_id).add(r.lesson_id);
+    }
+    for (const c of allComps) {
+      if (!lessonMap.has(c.lesson_id) || !readsByUser.has(c.user_id)) continue;
+      if (userLessonSeen.get(c.user_id)?.has(c.lesson_id)) continue;
+      readsByUser.set(c.user_id, readsByUser.get(c.user_id) + 1);
+    }
+
+    const sortedScores = [...readsByUser.entries()].sort((a, b) => b[1] - a[1]);
+    const rankIndex = sortedScores.findIndex(([id]) => id === userId);
+    const rank = rankIndex >= 0 ? rankIndex + 1 : null;
+    const topReads = sortedScores[0]?.[1] || 0;
+    const myTotalReads = readsByUser.get(userId) || 0;
+    const readsBehind = Math.max(0, topReads - myTotalReads);
+
+    const latestLesson = lessons[0] || null;
+
+    // 4. Craft Akib Sir's personalized classroom check-in message
+    let tone = 'praise';
+    let message = '';
+    let tip = '';
+    let cta = latestLesson
+      ? { label: 'Open Latest Class', link: `/lessons/${latestLesson.id}` }
+      : { label: 'Explore Lessons', link: '/lessons' };
+
+    if (totalReadsCompleted === 0 && totalWordsAllTime === 0) {
+      tone = 'welcome';
+      message = `Welcome to the classroom, ${firstName}! You haven't started your first lesson or written a note yet. Jump into today's class, write a short note, and say hello in the discussion!`;
+      tip = 'Tip: Writing just 2–3 sentences a day builds real speaking confidence.';
+    } else if (daysSinceLastWord !== null && daysSinceLastWord >= 2) {
+      tone = 'nudge';
+      message = `Hi ${firstName}, you were performing really well (${totalWordsAllTime.toLocaleString()} words written & ${myTotalReads} reads so far!), but over the last ${daysSinceLastWord} days you haven't written a single word. Don't lose your streak — write one short note or practice a sentence in the AI Tutor today!`;
+      tip = dueLessons.length > 0
+        ? `You also have ${dueLessons.length} revision ${dueLessons.length === 1 ? 'read' : 'reads'} unlocked and waiting.`
+        : 'Even 5 minutes of writing today keeps your English sharp.';
+      if (dueLessons.length > 0) {
+        cta = { label: `Revise "${dueLessons[0].title.slice(0, 26)}..."`, link: `/lessons/${dueLessons[0].id}` };
+      }
+    } else if (daysInactive !== null && daysInactive >= 2) {
+      tone = 'nudge';
+      message = `Hey ${firstName}! You've been doing great (${myTotalReads} reads completed), but we missed you in class for the last ${daysInactive} days. Jump back in today so you don't fall behind!`;
+      tip = rank && rank > 1 ? `You're currently #${rank} — ${readsBehind} reads behind #1.` : 'Consistency beats intensity!';
+    } else if (dueLessons.length > 0) {
+      tone = 'revision';
+      message = `Good to see you in class, ${firstName}! You have ${dueLessons.length} spaced-repetition ${dueLessons.length === 1 ? 'read' : 'reads'} unlocked today ("${dueLessons[0].title}"). Completing revisions on time locks the vocabulary into long-term memory!`;
+      tip = `You've written ${wordsLast7Days.toLocaleString()} words in the last 7 days — keep that momentum going!`;
+      cta = { label: `Complete ${dueLessons[0].nextStage}${dueLessons[0].nextStage === 2 ? 'nd' : dueLessons[0].nextStage === 3 ? 'rd' : 'th'} Read`, link: `/lessons/${dueLessons[0].id}` };
+    } else if (rank === 1) {
+      tone = 'praise';
+      message = `Outstanding work, ${firstName}! You're leading the class at #1 with ${myTotalReads} reads and ${wordsLast7Days.toLocaleString()} words written this week. Keep challenging yourself in the AI Tutor and helping classmates!`;
+      tip = 'Try practicing a 5-turn roleplay with Akib Sir below.';
+      cta = { label: 'View Leaderboard', link: '/leaderboard' };
+    } else {
+      tone = 'praise';
+      message = `Great consistency, ${firstName}! You've written ${wordsLast7Days.toLocaleString()} words this week and completed ${myTotalReads} reads${rank ? ` (#${rank} in class)` : ''}. ${readsBehind > 0 ? `You're only ${readsBehind} ${readsBehind === 1 ? 'read' : 'reads'} behind #1 — keep pushing!` : 'Keep up the steady practice!'}`;
+      tip = 'Write a few example sentences in the Classroom Discussion to sharpen fluency.';
+      cta = { label: 'View Leaderboard', link: '/leaderboard' };
+    }
+
+    res.json({
+      greeting: `Hi ${firstName},`,
+      tone,
+      message,
+      tip,
+      cta,
+      today_ist: todayKey,
+      stats: {
+        rank,
+        total_students: students.length,
+        words_last_7_days: wordsLast7Days,
+        total_words: totalWordsAllTime,
+        days_inactive: daysInactive ?? 0,
+        days_since_last_word: daysSinceLastWord ?? 0,
+        revisions_due: dueLessons.length,
+      },
+    });
+  } catch (err) {
+    console.error('Teacher coach error:', err);
+    res.status(500).json({ error: 'Failed to generate classroom check-in.' });
+  }
+});
+
 export default router;

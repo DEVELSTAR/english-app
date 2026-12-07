@@ -7,6 +7,7 @@ import { formatLessonDisplayDate } from '../lib/dateUtils';
 import { Sparkles, ArrowRight, Loader2, Award, Clock, BookOpen, Trophy } from 'lucide-react';
 import CategoryPerformanceCard from '../components/home/CategoryPerformanceCard';
 import PrivateTutorCard from '../components/home/PrivateTutorCard';
+import TeacherReminderBanner from '../components/home/TeacherReminderBanner';
 
 export default function HomePage() {
   const { currentUser, isAdmin, isLoading: isAuthLoading } = useAuth();
@@ -78,7 +79,10 @@ export default function HomePage() {
   }, [currentUser]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8 sm:space-y-10">
+      {/* 0. Teacher Classroom Check-In Banner (for signed-in students) */}
+      {currentUser && <TeacherReminderBanner />}
+
       {/* 1. Latest Lesson Hero Card */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-tr from-brand-900 via-indigo-900 to-slate-900 text-white p-6 sm:p-10 shadow-xl shadow-brand-900/10">
         {latestLesson ? (

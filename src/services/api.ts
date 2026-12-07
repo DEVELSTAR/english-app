@@ -7,6 +7,7 @@ import {
   LeaderboardResponse,
   LeaderboardHistoryResponse,
   LeaderboardTypingResponse,
+  TeacherCoachCheckIn,
 } from '../types/database';
 
 // API client talking to Express /api backend
@@ -205,6 +206,8 @@ export const api = {
     if (categoryId) params.append('category_id', String(categoryId));
     return request<LeaderboardTypingResponse>(`/api/progress/leaderboard-typing-history?${params.toString()}`);
   },
+
+  getTeacherCoach: () => request<TeacherCoachCheckIn>('/api/progress/teacher-coach'),
 
   // Comments
   getComments: (lessonId: number) => request<any[]>(`/api/lessons/${lessonId}/comments`),
