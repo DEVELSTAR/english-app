@@ -612,4 +612,154 @@ router.get('/leaderboard', requireAuth, async (req, res) => {
   }
 });
 
+function getISTDateKey(val) {
+  if (typeof val === 'string') {
+    const m = val.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (m) return m[1];
+  }
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(val instanceof Date ? val : new Date(val));
+}
+
+function formatShortISTDate(dateKey) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('en-IN', {
+    timeZone: 'UTC',
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
+// 6. Leaderboard Daily Progress History (Last 7 Days / Last 30 Days in IST)
+router.get('/leaderboard-history', requireAuth, async (req, res) => {
+  try {
+    const numDays = Math.min(30, Math.max(7, parseInt(String(req.query.days || '7'), 10) || 7));
+    const filterCatId = req.query.category_id ? parseInt(String(req.query.category_id), 10) : null;
+
+    const [students] = await pool.query(
+      `SELECT id, name, profile_icon
+       FROM users
+       WHERE (role IS NULL OR role NOT IN (1, 2))
+       ORDER BY name ASC`
+    );
+
+    let lessonsSql = `
+      SELECT id, requires_revision, revision_count
+      FROM lessons
+      WHERE status = 1 AND requires_revision != 0
+    `;
+    const lessonParams = [];
+    if (filterCatId) {
+      lessonsSql += ' AND category_id = ?';
+      lessonParams.push(filterCatId);
+    }
+    const [lessons] = await pool.query(lessonsSql, lessonParams);
+
+    const lessonMaxMap = new Map();
+    for (const l of lessons) {
+      lessonMaxMap.set(l.id, l.revision_count || 4);
+    }
+
+    const [revisions] = await pool.query(
+      `SELECT user_id, lesson_id, current_stage
+       FROM student_lesson_revisions`
+    );
+    const [completions] = await pool.query(
+      `SELECT user_id, lesson_id
+       FROM lesson_completions
+       WHERE completed = 1`
+    );
+
+    // Build IST date keys for the last numDays
+    const dateKeys = [];
+    const nowMs = Date.now();
+    for (let i = numDays - 1; i >= 0; i--) {
+      dateKeys.push(getISTDateKey(new Date(nowMs - i * 24 * 60 * 60 * 1000)));
+    }
+    const startDateKey = dateKeys[0];
+
+    // Fetch read-completion logs from activity_logs
+    const [logs] = await pool.query(
+      `SELECT user_id, resource_id, created_at
+       FROM activity_logs
+       WHERE resource_type = 'lesson'
+         AND action = 'create'
+         AND details LIKE 'Completed % Read%'
+         AND created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)`,
+      [numDays + 1]
+    );
+
+    // Map: user_id -> { dateKey -> dailyReadsCount }
+    const dailyByUser = new Map();
+    for (const log of logs) {
+      const lessonId = Number(log.resource_id);
+      if (!lessonMaxMap.has(lessonId)) continue;
+      const key = getISTDateKey(log.created_at);
+      if (key < startDateKey) continue;
+      if (!dailyByUser.has(log.user_id)) dailyByUser.set(log.user_id, new Map());
+      const userDays = dailyByUser.get(log.user_id);
+      userDays.set(key, (userDays.get(key) || 0) + 1);
+    }
+
+    const series = students.map((student) => {
+      const studentRevs = revisions.filter(
+        (r) => r.user_id === student.id && lessonMaxMap.has(r.lesson_id)
+      );
+      const revLessonIds = new Set(studentRevs.map((r) => r.lesson_id));
+      const studentLegacyComps = completions.filter(
+        (c) => c.user_id === student.id && lessonMaxMap.has(c.lesson_id) && !revLessonIds.has(c.lesson_id)
+      );
+
+      let currentReads = 0;
+      for (const rev of studentRevs) {
+        const maxStages = lessonMaxMap.get(rev.lesson_id) || 4;
+        currentReads += Math.min(rev.current_stage || 0, maxStages);
+      }
+      currentReads += studentLegacyComps.length;
+
+      const userDays = dailyByUser.get(student.id) || new Map();
+
+      // Walk backward from today so cumulative line ends on exact currentReads
+      const points = new Array(dateKeys.length);
+      let running = currentReads;
+      for (let i = dateKeys.length - 1; i >= 0; i--) {
+        const key = dateKeys[i];
+        const daily = userDays.get(key) || 0;
+        points[i] = {
+          date: key,
+          daily,
+          cumulative: Math.max(0, running),
+        };
+        running = Math.max(0, running - daily);
+      }
+
+      return {
+        id: student.id,
+        name: student.name,
+        profile_icon: student.profile_icon || 'user',
+        is_current_user: student.id === req.user.id,
+        current_reads: currentReads,
+        points,
+      };
+    });
+
+    // Sort series by current_reads DESC so legend matches leaderboard rank
+    series.sort((a, b) => b.current_reads - a.current_reads || a.name.localeCompare(b.name));
+
+    res.json({
+      days: numDays,
+      dates: dateKeys.map((key) => ({ key, label: formatShortISTDate(key) })),
+      series,
+    });
+  } catch (err) {
+    console.error('Fetch leaderboard history error:', err);
+    res.status(500).json({ error: 'Failed to fetch leaderboard progress history.' });
+  }
+});
+
 export default router;

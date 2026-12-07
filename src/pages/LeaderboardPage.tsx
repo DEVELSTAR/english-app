@@ -3,6 +3,7 @@ import { api } from '../services/api';
 import { LeaderboardEntry, Category } from '../types/database';
 import { getProfileIconMeta } from '../lib/profileIcons';
 import { formatTimeAgo } from '../lib/dateUtils';
+import ProgressHistoryChart from '../components/leaderboard/ProgressHistoryChart';
 import {
   Trophy,
   Crown,
@@ -404,7 +405,10 @@ export default function LeaderboardPage() {
             )}
           </section>
 
-          {/* 5. Competition Progress Chart */}
+          {/* 5. Daily Progress Race Graph (Last 7 Days / Last Month) */}
+          <ProgressHistoryChart categoryId={selectedCategoryId} />
+
+          {/* 6. Competition Progress Chart */}
           <section className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-6 sm:p-7 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>

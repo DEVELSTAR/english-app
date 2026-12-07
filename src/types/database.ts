@@ -173,6 +173,27 @@ export interface LeaderboardResponse {
   total_students: number;
 }
 
+export interface LeaderboardHistoryPoint {
+  date: string;
+  daily: number;
+  cumulative: number;
+}
+
+export interface LeaderboardHistorySeries {
+  id: number;
+  name: string;
+  profile_icon: string;
+  is_current_user: boolean;
+  current_reads: number;
+  points: LeaderboardHistoryPoint[];
+}
+
+export interface LeaderboardHistoryResponse {
+  days: number;
+  dates: { key: string; label: string }[];
+  series: LeaderboardHistorySeries[];
+}
+
 export interface LessonCompletion {
   id: number;
   user_id: number;

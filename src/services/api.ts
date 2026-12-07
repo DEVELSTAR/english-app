@@ -5,6 +5,7 @@ import {
   AdminStudentProgressSummary,
   AdminStudentProgressDetail,
   LeaderboardResponse,
+  LeaderboardHistoryResponse,
 } from '../types/database';
 
 // API client talking to Express /api backend
@@ -190,6 +191,12 @@ export const api = {
   getLeaderboard: (categoryId?: number) => {
     const query = categoryId ? `?category_id=${categoryId}` : '';
     return request<LeaderboardResponse>(`/api/progress/leaderboard${query}`);
+  },
+
+  getLeaderboardHistory: (days: 7 | 30 = 7, categoryId?: number) => {
+    const params = new URLSearchParams({ days: String(days) });
+    if (categoryId) params.append('category_id', String(categoryId));
+    return request<LeaderboardHistoryResponse>(`/api/progress/leaderboard-history?${params.toString()}`);
   },
 
   // Comments
