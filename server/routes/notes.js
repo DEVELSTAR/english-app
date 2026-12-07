@@ -43,7 +43,11 @@ router.get('/', requireAuth, async (req, res) => {
       params.push(userId);
     }
 
-    sql += ' ORDER BY n.updated_at DESC';
+    if (lesson_id) {
+      sql += ' ORDER BY n.created_at ASC';
+    } else {
+      sql += ' ORDER BY n.updated_at DESC';
+    }
 
     const [notes] = await pool.query(sql, params);
 
