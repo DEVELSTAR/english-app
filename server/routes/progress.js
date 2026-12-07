@@ -762,4 +762,117 @@ router.get('/leaderboard-history', requireAuth, async (req, res) => {
   }
 });
 
+// 7. Leaderboard Typing Effort History (Characters typed in Notes, Comments & AI Tutor)
+router.get('/leaderboard-typing-history', requireAuth, async (req, res) => {
+  try {
+    const numDays = Math.min(30, Math.max(7, parseInt(String(req.query.days || '7'), 10) || 7));
+    const filterCatId = req.query.category_id ? parseInt(String(req.query.category_id), 10) : null;
+
+    const [students] = await pool.query(
+      `SELECT id, name, profile_icon
+       FROM users
+       WHERE (role IS NULL OR role NOT IN (1, 2))
+       ORDER BY name ASC`
+    );
+
+    let categoryLessonIds = null;
+    if (filterCatId) {
+      const [catLessons] = await pool.query(
+        `SELECT id FROM lessons WHERE status = 1 AND category_id = ?`,
+        [filterCatId]
+      );
+      categoryLessonIds = new Set(catLessons.map((l) => l.id));
+    }
+
+    const [notesRows] = await pool.query(
+      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at FROM notes`
+    );
+    const [commentRows] = await pool.query(
+      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at FROM lesson_comments`
+    );
+    const [aiRows] = await pool.query(
+      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at
+       FROM lesson_chat_messages
+       WHERE role = 'user'`
+    );
+
+    const dateKeys = [];
+    const nowMs = Date.now();
+    for (let i = numDays - 1; i >= 0; i--) {
+      dateKeys.push(getISTDateKey(new Date(nowMs - i * 24 * 60 * 60 * 1000)));
+    }
+    const startDateKey = dateKeys[0];
+
+    const totalByUser = new Map();
+    const breakdownByUser = new Map();
+    const dailyByUser = new Map();
+
+    const recordRows = (rows, sourceKey) => {
+      for (const row of rows) {
+        if (categoryLessonIds && !categoryLessonIds.has(row.lesson_id)) continue;
+        const len = Number(row.char_len) || 0;
+        if (len <= 0) continue;
+
+        totalByUser.set(row.user_id, (totalByUser.get(row.user_id) || 0) + len);
+
+        if (!breakdownByUser.has(row.user_id)) {
+          breakdownByUser.set(row.user_id, { notes: 0, comments: 0, ai: 0 });
+        }
+        breakdownByUser.get(row.user_id)[sourceKey] += len;
+
+        const key = getISTDateKey(row.created_at);
+        if (key >= startDateKey) {
+          if (!dailyByUser.has(row.user_id)) dailyByUser.set(row.user_id, new Map());
+          const userDays = dailyByUser.get(row.user_id);
+          userDays.set(key, (userDays.get(key) || 0) + len);
+        }
+      }
+    };
+
+    recordRows(notesRows, 'notes');
+    recordRows(commentRows, 'comments');
+    recordRows(aiRows, 'ai');
+
+    const series = students.map((student) => {
+      const totalChars = totalByUser.get(student.id) || 0;
+      const breakdown = breakdownByUser.get(student.id) || { notes: 0, comments: 0, ai: 0 };
+      const userDays = dailyByUser.get(student.id) || new Map();
+
+      const points = new Array(dateKeys.length);
+      let running = totalChars;
+      for (let i = dateKeys.length - 1; i >= 0; i--) {
+        const key = dateKeys[i];
+        const daily = userDays.get(key) || 0;
+        points[i] = {
+          date: key,
+          daily,
+          cumulative: Math.max(0, running),
+        };
+        running = Math.max(0, running - daily);
+      }
+
+      return {
+        id: student.id,
+        name: student.name,
+        profile_icon: student.profile_icon || 'user',
+        is_current_user: student.id === req.user.id,
+        total_chars: totalChars,
+        breakdown,
+        points,
+      };
+    });
+
+    series.sort((a, b) => b.total_chars - a.total_chars || a.name.localeCompare(b.name));
+
+    res.json({
+      days: numDays,
+      dates: dateKeys.map((key) => ({ key, label: formatShortISTDate(key) })),
+      series,
+    });
+  } catch (err) {
+    console.error('Fetch leaderboard typing history error:', err);
+    res.status(500).json({ error: 'Failed to fetch typing progress history.' });
+  }
+});
+
 export default router;

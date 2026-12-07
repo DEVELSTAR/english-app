@@ -4,6 +4,7 @@ import { LeaderboardEntry, Category } from '../types/database';
 import { getProfileIconMeta } from '../lib/profileIcons';
 import { formatTimeAgo } from '../lib/dateUtils';
 import ProgressHistoryChart from '../components/leaderboard/ProgressHistoryChart';
+import TypingProgressChart from '../components/leaderboard/TypingProgressChart';
 import {
   Trophy,
   Crown,
@@ -407,6 +408,9 @@ export default function LeaderboardPage() {
 
           {/* 5. Daily Progress Race Graph (Last 7 Days / Last Month) */}
           <ProgressHistoryChart categoryId={selectedCategoryId} />
+
+          {/* 5b. Practice Effort: Letters Typed Graph */}
+          <TypingProgressChart categoryId={selectedCategoryId} />
 
           {/* 6. Competition Progress Chart */}
           <section className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs p-6 sm:p-7 space-y-5">

@@ -194,6 +194,26 @@ export interface LeaderboardHistoryResponse {
   series: LeaderboardHistorySeries[];
 }
 
+export interface LeaderboardTypingSeries {
+  id: number;
+  name: string;
+  profile_icon: string;
+  is_current_user: boolean;
+  total_chars: number;
+  breakdown: {
+    notes: number;
+    comments: number;
+    ai: number;
+  };
+  points: LeaderboardHistoryPoint[];
+}
+
+export interface LeaderboardTypingResponse {
+  days: number;
+  dates: { key: string; label: string }[];
+  series: LeaderboardTypingSeries[];
+}
+
 export interface LessonCompletion {
   id: number;
   user_id: number;
