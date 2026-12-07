@@ -762,7 +762,14 @@ router.get('/leaderboard-history', requireAuth, async (req, res) => {
   }
 });
 
-// 7. Leaderboard Typing Effort History (Characters typed in Notes, Comments & AI Tutor)
+function countWords(text) {
+  if (!text) return 0;
+  const trimmed = String(text).trim();
+  if (!trimmed) return 0;
+  return trimmed.split(/\s+/).length;
+}
+
+// 7. Leaderboard Typing Effort History (Words written in Notes, Comments & AI Tutor)
 router.get('/leaderboard-typing-history', requireAuth, async (req, res) => {
   try {
     const numDays = Math.min(30, Math.max(7, parseInt(String(req.query.days || '7'), 10) || 7));
@@ -785,13 +792,13 @@ router.get('/leaderboard-typing-history', requireAuth, async (req, res) => {
     }
 
     const [notesRows] = await pool.query(
-      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at FROM notes`
+      `SELECT user_id, lesson_id, content, created_at FROM notes`
     );
     const [commentRows] = await pool.query(
-      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at FROM lesson_comments`
+      `SELECT user_id, lesson_id, content, created_at FROM lesson_comments`
     );
     const [aiRows] = await pool.query(
-      `SELECT user_id, lesson_id, CHAR_LENGTH(TRIM(content)) as char_len, created_at
+      `SELECT user_id, lesson_id, content, created_at
        FROM lesson_chat_messages
        WHERE role = 'user'`
     );
@@ -810,7 +817,7 @@ router.get('/leaderboard-typing-history', requireAuth, async (req, res) => {
     const recordRows = (rows, sourceKey) => {
       for (const row of rows) {
         if (categoryLessonIds && !categoryLessonIds.has(row.lesson_id)) continue;
-        const len = Number(row.char_len) || 0;
+        const len = countWords(row.content);
         if (len <= 0) continue;
 
         totalByUser.set(row.user_id, (totalByUser.get(row.user_id) || 0) + len);

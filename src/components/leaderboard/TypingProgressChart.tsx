@@ -116,10 +116,10 @@ export default function TypingProgressChart({ categoryId }: TypingProgressChartP
         <div>
           <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
             <Keyboard className="w-5 h-5 text-pink-600" />
-            <span>Practice Effort: Letters Typed</span>
+            <span>Practice Effort: Words Written</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Total characters written across Study Notes, Classroom Discussion, and AI Tutor.
+            Total words written across Study Notes, Classroom Discussion, and AI Tutor.
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export default function TypingProgressChart({ categoryId }: TypingProgressChartP
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              Daily Letters
+              Daily Words
             </button>
           </div>
 
@@ -350,7 +350,7 @@ export default function TypingProgressChart({ categoryId }: TypingProgressChartP
               <div className="flex items-center justify-between text-xs">
                 <span className="font-extrabold text-slate-800 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-pink-600" />
-                  <span>{selectedDateLabel} Letters Typed</span>
+                  <span>{selectedDateLabel} Words Written</span>
                 </span>
                 <span className="text-[11px] text-slate-400 font-medium">
                   Notes + Chat + AI Tutor
