@@ -62,68 +62,69 @@ export default function LessonDetailPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Top Back Link & Navigation */}
-      <div className="flex items-center justify-between">
-        <Link
-          to={lesson.category ? `/lessons?category=${lesson.category.slug}` : '/lessons'}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-brand-600 transition"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to {lesson.category ? lesson.category.name : 'Lessons'}</span>
-        </Link>
+      {/* Top Back Link & Editorial Reading Header Card */}
+      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            to={lesson.category ? `/lessons?category=${lesson.category.slug}` : '/lessons'}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-600 hover:text-brand-600 hover:border-brand-300 hover:bg-brand-50/40 transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to {lesson.category ? lesson.category.name : 'Lessons'}</span>
+          </Link>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-100">
+              <span>{lesson.category?.icon || '📚'}</span>
+              <span>{lesson.category?.name || 'Lesson'}</span>
+            </span>
+
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] text-slate-600 font-mono font-semibold">
+              <Calendar className="w-3 h-3 text-slate-400" />
+              <span>{formatLessonDisplayDate(lesson)}</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-1">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+            {lesson.title}
+          </h1>
+
+          {/* Student Action Buttons */}
+          <div className="shrink-0">
+            <StudentActions
+              lessonId={lesson.id}
+              lessonTitle={lesson.title}
+              lessonContent={lesson.content || ''}
+            />
+          </div>
+        </div>
       </div>
 
       {/* Main Content Layout: Article on Left, 3-in-1 Study Sidebar on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Lesson Article */}
-        <article className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/90 shadow-2xs space-y-6">
-          {/* Header Metadata */}
-          <div className="space-y-4 border-b border-slate-100 pb-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700">
-                  <span>{lesson.category?.icon || '📚'}</span>
-                  <span>{lesson.category?.name || 'Lesson'}</span>
-                </span>
-
-                <span className="text-xs text-slate-400 font-mono flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  <span>{formatLessonDisplayDate(lesson)}</span>
-                </span>
-              </div>
-
-              {/* Student Action Buttons */}
-              <StudentActions
-                lessonId={lesson.id}
-                lessonTitle={lesson.title}
-                lessonContent={lesson.content || ''}
-              />
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
-              {lesson.title}
-            </h1>
-          </div>
-
+        <article className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
           {/* Lesson Body */}
           <div
-            className="prose prose-slate max-w-none text-slate-700 text-sm leading-relaxed
-              prose-headings:text-slate-900 prose-headings:font-bold
-              prose-blockquote:border-brand-500 prose-blockquote:bg-brand-50/50 prose-blockquote:py-1 prose-blockquote:px-4 prose-blockquote:rounded-r-xl
+            className="prose prose-slate max-w-none text-slate-700 text-[15px] leading-relaxed
+              prose-headings:text-slate-900 prose-headings:font-extrabold
+              prose-blockquote:border-brand-500 prose-blockquote:bg-brand-50/50 prose-blockquote:py-1.5 prose-blockquote:px-4 prose-blockquote:rounded-r-xl
               prose-ul:list-disc prose-li:my-1"
             dangerouslySetInnerHTML={{ __html: lesson.content || '<p>No content provided.</p>' }}
           />
 
           {/* Bottom Prev / Next Nav */}
-          <div className="pt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div className="pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
             {previousLesson ? (
               <Link
                 to={`/lessons/${previousLesson.id}`}
-                className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-brand-600 transition"
+                className="flex items-center gap-3 p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 hover:bg-brand-50/50 hover:border-brand-200 text-xs font-bold text-slate-700 hover:text-brand-700 transition group"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <div className="text-left">
-                  <span className="text-[10px] text-slate-400 block font-normal">Previous</span>
+                <ArrowLeft className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-brand-600 group-hover:-translate-x-0.5 transition-transform" />
+                <div className="text-left min-w-0">
+                  <span className="text-[10px] text-slate-400 block font-semibold uppercase tracking-wider">Previous</span>
                   <span className="line-clamp-1">{previousLesson.title}</span>
                 </div>
               </Link>
@@ -134,13 +135,13 @@ export default function LessonDetailPage() {
             {nextLesson ? (
               <Link
                 to={`/lessons/${nextLesson.id}`}
-                className="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-brand-600 transition"
+                className="flex items-center justify-end gap-3 p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/50 hover:bg-brand-50/50 hover:border-brand-200 text-xs font-bold text-slate-700 hover:text-brand-700 transition group"
               >
-                <div className="text-right">
-                  <span className="text-[10px] text-slate-400 block font-normal">Next</span>
+                <div className="text-right min-w-0">
+                  <span className="text-[10px] text-slate-400 block font-semibold uppercase tracking-wider">Next</span>
                   <span className="line-clamp-1">{nextLesson.title}</span>
                 </div>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition-transform" />
               </Link>
             ) : (
               <div />

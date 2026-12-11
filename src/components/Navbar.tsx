@@ -15,6 +15,8 @@ import {
   LogIn,
   UserPlus,
   Trophy,
+  Home,
+  BookOpen,
 } from 'lucide-react';
 
 export default function Navbar() {
@@ -90,6 +92,45 @@ export default function Navbar() {
               </span>
             </div>
           </Link>
+
+          {/* Desktop Center Nav Pills (Students) */}
+          {isStudent && (
+            <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/60">
+              <Link
+                to="/"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                  location.pathname === '/'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Home className="w-3.5 h-3.5 text-brand-600" />
+                <span>Home</span>
+              </Link>
+              <Link
+                to="/lessons"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                  location.pathname.startsWith('/lessons')
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5 text-brand-600" />
+                <span>Lessons</span>
+              </Link>
+              <Link
+                to="/notes"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                  location.pathname === '/notes'
+                    ? 'bg-white text-slate-900 shadow-2xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5 text-amber-500" />
+                <span>My Notes</span>
+              </Link>
+            </nav>
+          )}
 
           {/* Desktop Right Header: Profile / Auth Actions */}
           <div className="hidden md:flex items-center gap-3">

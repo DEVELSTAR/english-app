@@ -85,37 +85,48 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       {/* Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-bold uppercase tracking-wider">Total Lessons</span>
-            <BookOpen className="w-4 h-4 text-brand-600" />
+            <div className="w-8 h-8 rounded-xl bg-brand-50 flex items-center justify-center">
+              <BookOpen className="w-4 h-4 text-brand-600" />
+            </div>
           </div>
           <div className="text-2xl font-black text-slate-900">{lessons.length}</div>
         </div>
 
         <Link
           to="/admin/categories"
-          className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-1 hover:border-indigo-300 transition block group"
+          className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2 hover:border-indigo-300 hover:shadow-md transition-all block group"
         >
           <div className="flex items-center justify-between text-slate-400 group-hover:text-indigo-600">
             <span className="text-[11px] font-bold uppercase tracking-wider">Categories</span>
-            <FolderTree className="w-4 h-4 text-indigo-600" />
+            <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center">
+              <FolderTree className="w-4 h-4 text-indigo-600" />
+            </div>
           </div>
           <div className="text-2xl font-black text-slate-900">{categoriesCount}</div>
         </Link>
 
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-slate-400">
+        <Link
+          to="/admin/progress"
+          className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2 hover:border-emerald-300 hover:shadow-md transition-all block group"
+        >
+          <div className="flex items-center justify-between text-slate-400 group-hover:text-emerald-600">
             <span className="text-[11px] font-bold uppercase tracking-wider">Students</span>
-            <Users className="w-4 h-4 text-emerald-600" />
+            <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center">
+              <Users className="w-4 h-4 text-emerald-600" />
+            </div>
           </div>
           <div className="text-2xl font-black text-slate-900">{studentsCount}</div>
-        </div>
+        </Link>
 
-        <div className="bg-white p-5 rounded-3xl border border-slate-200/90 shadow-2xs space-y-1">
+        <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-2">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[11px] font-bold uppercase tracking-wider">Database</span>
-            <Shield className="w-4 h-4 text-amber-500" />
+            <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center">
+              <Shield className="w-4 h-4 text-amber-500" />
+            </div>
           </div>
           <div className="text-2xl font-black text-slate-900">MySQL</div>
         </div>

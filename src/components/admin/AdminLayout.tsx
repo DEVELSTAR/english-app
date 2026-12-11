@@ -65,7 +65,7 @@ export default function AdminLayout() {
           {/* Header */}
           <div className="p-6 border-b border-slate-800 flex items-center justify-between shrink-0">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-brand-500 text-white flex items-center justify-center font-black text-sm shadow-sm">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-black text-sm shadow-md shadow-brand-500/20">
                 FE
               </div>
               <div>

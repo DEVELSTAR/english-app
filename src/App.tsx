@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 import { Loader2 } from 'lucide-react';
 
 // Student Pages
@@ -74,7 +75,7 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white pb-16 md:pb-0">
       <ScrollToTop />
 
       <div>
@@ -162,6 +163,7 @@ export default function App() {
       </div>
 
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <MobileBottomNav />}
     </div>
   );
 }

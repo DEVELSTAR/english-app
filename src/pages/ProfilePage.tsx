@@ -51,14 +51,18 @@ export default function ProfilePage() {
     }
   };
 
+  const activeAvatar = PROFILE_ICON_OPTIONS.find((o) => o.id === selectedIcon)?.emoji || '🌟';
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight">Student Profile & Settings</h1>
-        <p className="text-xs text-slate-500 mt-1">
-          Customize your learning avatar, manage your account credentials, and check your plain password.
-        </p>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Student Profile &amp; Settings</h1>
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+            Customize your learning avatar, manage your account credentials, and check your saved password.
+          </p>
+        </div>
       </div>
 
       {successMessage && (
@@ -74,76 +78,41 @@ export default function ProfilePage() {
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-6">
-        {/* Avatar Picker */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-4">
-          <h3 className="text-sm font-bold text-slate-900">Choose Your Avatar Icon</h3>
-          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-9 gap-3">
-            {PROFILE_ICON_OPTIONS.map((opt) => {
-              const isSelected = selectedIcon === opt.id;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => setSelectedIcon(opt.id)}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition cursor-pointer ${
-                    isSelected
-                      ? 'border-brand-600 bg-brand-50/50 shadow-xs ring-2 ring-brand-500/30'
-                      : 'border-slate-200 hover:bg-slate-50'
-                  }`}
-                >
-                  <span className="text-2xl mb-1">{opt.emoji}</span>
-                  <span className="text-[10px] font-semibold text-slate-600 truncate">{opt.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Credentials Form */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/90 shadow-2xs space-y-4">
-          <h3 className="text-sm font-bold text-slate-900">Account Credentials</h3>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
-            <div className="relative">
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600"
-              />
-              <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Column: Student ID Card Preview & Password Recovery */}
+        <div className="lg:col-span-4 space-y-5">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div className="h-24 bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 relative">
+              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white border-4 border-white shadow-lg flex items-center justify-center text-3xl">
+                {activeAvatar}
+              </div>
             </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
-            <div className="relative">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600 font-mono"
-              />
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="pt-11 pb-6 px-6 space-y-3">
+              <div>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-100">
+                  FluentEdge Student
+                </span>
+                <h2 className="text-lg font-black text-slate-900 mt-2 truncate">{name || currentUser?.name || 'Student'}</h2>
+                <p className="text-xs font-mono text-slate-500 truncate">{email || '—'}</p>
+              </div>
             </div>
           </div>
 
           {/* Current Saved Password Display (Plain Password Recovery) */}
           {currentUser?.plain_password && (
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
-              <span className="text-[11px] font-bold text-slate-700 block">Your Current Plain Password</span>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-xs bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-slate-800">
+            <div className="p-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm space-y-3">
+              <div>
+                <span className="text-xs font-bold text-slate-900 block">Saved Plain Password</span>
+                <span className="text-[11px] text-slate-500">Quick recovery for your account</span>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-mono text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-slate-800 flex-1 min-w-0 truncate">
                   {showCurrentPassword ? currentUser.plain_password : '••••••••••••'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg cursor-pointer"
+                  className="p-2 text-slate-500 hover:text-slate-800 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer transition"
                   title="Toggle visibility"
                 >
                   {showCurrentPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -151,7 +120,7 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={handleCopyCurrentPassword}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold hover:border-brand-500 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-bold hover:border-brand-500 cursor-pointer transition"
                 >
                   {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -159,35 +128,96 @@ export default function ProfilePage() {
               </div>
             </div>
           )}
+        </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              New Password (leave blank to keep current)
-            </label>
-            <div className="relative">
-              <input
-                type="password"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter new password"
-                className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-600 font-mono"
-              />
-              <KeyRound className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        {/* Right Column: Settings Form */}
+        <form onSubmit={handleSave} className="lg:col-span-8 space-y-6">
+          {/* Avatar Picker */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <h3 className="text-sm font-black text-slate-900">Choose Your Avatar Icon</h3>
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+              {PROFILE_ICON_OPTIONS.map((opt) => {
+                const isSelected = selectedIcon === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setSelectedIcon(opt.id)}
+                    className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition cursor-pointer ${
+                      isSelected
+                        ? 'border-brand-600 bg-brand-50/70 shadow-xs ring-2 ring-brand-500/25'
+                        : 'border-slate-200 bg-slate-50/40 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span className="text-2xl mb-1">{opt.emoji}</span>
+                    <span className="text-[10px] font-bold text-slate-700 truncate max-w-full">{opt.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="pt-2 flex justify-end">
-            <button
-              type="submit"
-              disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-2xl shadow-sm transition disabled:opacity-50 cursor-pointer"
-            >
-              {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-              <span>Save Changes</span>
-            </button>
+          {/* Credentials Form */}
+          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+            <h3 className="text-sm font-black text-slate-900">Account Credentials</h3>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Full Name</label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 text-xs rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 transition"
+                />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Email Address</label>
+              <div className="relative">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 text-xs rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 transition font-mono"
+                />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                New Password (leave blank to keep current)
+              </label>
+              <div className="relative">
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  className="w-full pl-10 pr-4 py-3 text-xs rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 transition font-mono"
+                />
+                <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="submit"
+                disabled={isSaving}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs font-bold rounded-2xl shadow-lg shadow-brand-500/20 transition disabled:opacity-50 cursor-pointer"
+              >
+                {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                <span>Save Changes</span>
+              </button>
+            </div>
           </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }
