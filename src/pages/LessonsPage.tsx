@@ -184,8 +184,8 @@ export default function LessonsPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((lesson) => {
+        <div className="space-y-3.5">
+          {filtered.map((lesson, idx) => {
             const catName = lesson.category?.name || 'Lesson';
             const catIcon = lesson.category?.icon || '📚';
             const prog = progressMap[lesson.id];
@@ -200,7 +200,7 @@ export default function LessonsPage() {
               <Link
                 key={lesson.id}
                 to={`/lessons/${lesson.id}`}
-                className={`bg-[#FFFDF9] rounded-[1.75rem] border-[1.5px] overflow-hidden transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between group ${
+                className={`block bg-[#FFFDF9] rounded-[1.5rem] border-[1.5px] p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 group ${
                   isDue
                     ? 'border-amber-400 shadow-[0_6px_20px_rgba(245,158,11,0.12)]'
                     : isCompleted
@@ -208,111 +208,102 @@ export default function LessonsPage() {
                     : 'border-[#E5DDD0] hover:border-[#18181B]/40 shadow-[0_2px_10px_rgba(24,24,27,0.03)] hover:shadow-[0_10px_24px_rgba(24,24,27,0.07)]'
                 }`}
               >
-                {/* Top Progress Accent Bar */}
-                <div className="h-1.5 w-full bg-[#F2ECE1]">
-                  {requiresRevision && (
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  {/* Left: Index + Title & Metadata */}
+                  <div className="flex items-start gap-4 min-w-0 flex-1">
                     <div
-                      className={`h-full transition-all duration-500 ${
-                        isCompleted
-                          ? 'bg-brand-600'
-                          : isDue
-                          ? 'bg-amber-500'
-                          : currentStage > 0
-                          ? 'bg-brand-500'
-                          : 'bg-transparent'
+                      className={`w-11 h-11 rounded-2xl flex items-center justify-center font-mono text-xs font-black shrink-0 border ${
+                        isDue
+                          ? 'bg-amber-100 text-amber-900 border-amber-300'
+                          : isCompleted
+                          ? 'bg-brand-50 text-brand-800 border-brand-200'
+                          : 'bg-[#F2ECE1] text-[#3F3F46] border-[#E5DDD0]'
                       }`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  )}
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      {requiresRevision ? (
-                        isCompleted ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-800 border border-brand-200">
-                            <CheckCircle2 className="w-3 h-3 text-brand-600" />
-                            <span>All {maxStages} Reads Done</span>
-                          </span>
-                        ) : isDue ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
-                            <Clock className="w-3 h-3 text-amber-700" />
-                            <span>{getOrdinalStage(currentStage + 1)} Read Ready</span>
-                          </span>
-                        ) : currentStage > 0 && !prog?.is_unlocked && prog?.next_unlock_at ? (
-                          <span
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F2ECE1] text-[#3F3F46] border border-[#E5DDD0]"
-                            title={`${getOrdinalStage(currentStage + 1)} Read unlocks in ${formatRemainingTime(prog.next_unlock_at)}`}
-                          >
-                            <Lock className="w-3 h-3 text-[#71717A]" />
-                            <span>{formatRemainingTime(prog.next_unlock_at)}</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-800 border border-brand-200">
-                            <BookOpen className="w-3 h-3 text-brand-600" />
-                            <span>1st Read Ready</span>
-                          </span>
-                        )
-                      ) : (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F2ECE1] text-[#18181B] truncate max-w-[180px]">
-                          <span>{catIcon}</span>
-                          <span className="truncate">{catName}</span>
-                        </span>
-                      )}
-                      <span className="text-[11px] text-[#71717A] font-mono flex items-center gap-1 shrink-0">
-                        <Calendar className="w-3 h-3" />
-                        <span>{formatLessonDisplayDate(lesson)}</span>
-                      </span>
+                    >
+                      {String(idx + 1).padStart(2, '0')}
                     </div>
 
-                    <h3 className="font-serif text-lg font-bold text-[#18181B] group-hover:text-brand-700 transition line-clamp-2 leading-snug">
-                      {lesson.title}
-                    </h3>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {requiresRevision ? (
+                          isCompleted ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-800 border border-brand-200">
+                              <CheckCircle2 className="w-3 h-3 text-brand-600" />
+                              <span>All {maxStages} Reads Done</span>
+                            </span>
+                          ) : isDue ? (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                              <Clock className="w-3 h-3 text-amber-700" />
+                              <span>{getOrdinalStage(currentStage + 1)} Read Ready</span>
+                            </span>
+                          ) : currentStage > 0 && !prog?.is_unlocked && prog?.next_unlock_at ? (
+                            <span
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F2ECE1] text-[#3F3F46] border border-[#E5DDD0]"
+                              title={`${getOrdinalStage(currentStage + 1)} Read unlocks in ${formatRemainingTime(prog.next_unlock_at)}`}
+                            >
+                              <Lock className="w-3 h-3 text-[#71717A]" />
+                              <span>{formatRemainingTime(prog.next_unlock_at)}</span>
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-50 text-brand-800 border border-brand-200">
+                              <BookOpen className="w-3 h-3 text-brand-600" />
+                              <span>1st Read Ready</span>
+                            </span>
+                          )
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F2ECE1] text-[#18181B]">
+                            <span>{catIcon}</span>
+                            <span>{catName}</span>
+                          </span>
+                        )}
 
-                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
-                      {lesson.topic || 'Interactive spoken English lesson to practice speaking naturally and master fluency.'}
-                    </p>
+                        <span className="text-[11px] text-[#71717A] font-mono flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          <span>{formatLessonDisplayDate(lesson)}</span>
+                        </span>
+                      </div>
+
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#18181B] group-hover:text-brand-700 transition line-clamp-1">
+                        {lesson.title}
+                      </h3>
+
+                      <p className="text-xs text-[#71717A] line-clamp-1 leading-relaxed">
+                        {lesson.topic || 'Interactive spoken English lesson to practice speaking naturally and master fluency.'}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-extrabold">
-                    <span className="inline-flex items-center gap-1.5 text-brand-600">
-                      <span>{isDue ? 'Revise Now' : isCompleted ? 'Review Lesson' : 'Start Learning'}</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-                    </span>
-
-                    <div className="flex items-center gap-1.5">
-                      {isDue && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-white shadow-2xs">
-                          <Clock className="w-2.5 h-2.5" />
-                          <span>Revision Due</span>
-                        </span>
-                      )}
-
-                      {requiresRevision && isCompleted ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                          <span>{maxStages}/{maxStages}</span>
-                        </span>
-                      ) : requiresRevision ? (
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono border ${
-                            currentStage > 0
-                              ? prog?.is_unlocked
-                                ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                : 'bg-brand-50 text-brand-700 border-brand-200'
-                              : 'bg-slate-50 text-slate-500 border-slate-200'
-                          }`}
-                        >
-                          {currentStage > 0 && !prog?.is_unlocked && (
-                            <Lock className="w-2.5 h-2.5 text-brand-500" />
-                          )}
-                          <span>
+                  {/* Right: Progress Meter & CTA */}
+                  <div className="flex items-center justify-between md:justify-end gap-4 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-[#E5DDD0]">
+                    {requiresRevision && (
+                      <div className="w-32 space-y-1">
+                        <div className="flex items-center justify-between text-[11px] font-bold font-mono">
+                          <span className="text-[#71717A]">Stage</span>
+                          <span className={isCompleted ? 'text-brand-700' : 'text-[#18181B]'}>
                             {currentStage}/{maxStages}
                           </span>
-                        </span>
-                      ) : null}
-                    </div>
+                        </div>
+                        <div className="w-full h-2 bg-[#F2ECE1] rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${
+                              isCompleted ? 'bg-brand-600' : isDue ? 'bg-amber-500' : 'bg-brand-500'
+                            }`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+                        isDue
+                          ? 'bg-amber-500 text-white border-b-[3px] border-amber-700'
+                          : 'bg-[#F2ECE1] group-hover:bg-[#18181B] text-[#18181B] group-hover:text-[#FAF7F2]'
+                      }`}
+                    >
+                      <span>{isDue ? 'Revise' : isCompleted ? 'Review' : 'Open'}</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </span>
                   </div>
                 </div>
               </Link>

@@ -184,21 +184,72 @@ export default function LeaderboardPage() {
         </div>
       ) : (
         <>
-          {/* 3. Stepped Olympic Podium */}
-          <section className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Crown className="w-5 h-5 text-amber-500" />
-                <h2 className="text-lg font-black text-slate-900 tracking-tight">
-                  Top Performers
-                </h2>
+          {/* 3. Class Highlights Strip */}
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {first && (
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border-[1.5px] border-[#E5DDD0] flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                  <Zap className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#71717A]">
+                    Top Mastery
+                  </div>
+                  <div className="text-xs font-extrabold text-[#18181B] truncate">
+                    {first.name} • {first.overall_percentage}%
+                  </div>
+                </div>
               </div>
-              <span className="text-xs font-semibold text-slate-400">
-                Ranked by completed reads & mastery
-              </span>
-            </div>
+            )}
 
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 items-end">
+            {topNoteTaker && (
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border-[1.5px] border-[#E5DDD0] flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#71717A]">
+                    Top Note-Taker
+                  </div>
+                  <div className="text-xs font-extrabold text-[#18181B] truncate">
+                    {topNoteTaker.name} • {topNoteTaker.notes_count} Notes
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {mostActiveDiscusser && (
+              <div className="bg-[#FFFDF9] p-4 rounded-2xl border-[1.5px] border-[#E5DDD0] flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-[#F2ECE1] text-[#18181B] flex items-center justify-center shrink-0">
+                  <MessageSquare className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#71717A]">
+                    Most Active in Discussion
+                  </div>
+                  <div className="text-xs font-extrabold text-[#18181B] truncate">
+                    {mostActiveDiscusser.name} • {mostActiveDiscusser.comments_count} Comments
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* 4. Competition Arena 2-Column Split: Standings & Podium (Left) + Progress Graphs (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-5 space-y-6">
+              {/* Stepped Olympic Podium */}
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Crown className="w-5 h-5 text-amber-500" />
+                    <h2 className="font-serif text-lg font-bold text-[#18181B] tracking-tight">
+                      Top Performers
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 items-end">
               {/* 2nd Place */}
               {second && (
                 <div className="flex flex-col">
@@ -348,127 +399,64 @@ export default function LeaderboardPage() {
                   </div>
                 </div>
               )}
-            </div>
-          </section>
-
-          {/* 4. Class Highlights Strip */}
-          <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {first && (
-              <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                  <Zap className="w-5 h-5" />
                 </div>
-                <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Top Mastery
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 truncate">
-                    {first.name} • {first.overall_percentage}%
-                  </div>
-                </div>
-              </div>
-            )}
+              </section>
 
-            {topNoteTaker && (
-              <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Top Note-Taker
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 truncate">
-                    {topNoteTaker.name} • {topNoteTaker.notes_count} Notes
-                  </div>
-                </div>
-              </div>
-            )}
+              {/* Full Standings Cards */}
+              <section className="space-y-3">
+                <h2 className="font-serif text-lg font-bold text-[#18181B]">All Rankings</h2>
 
-            {mostActiveDiscusser && (
-              <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                    Most Active in Discussion
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 truncate">
-                    {mostActiveDiscusser.name} • {mostActiveDiscusser.comments_count} Comments
-                  </div>
-                </div>
-              </div>
-            )}
-          </section>
-
-          {/* 5. Daily Progress Race Graph (Last 7 Days / Last Month) */}
-          <ProgressHistoryChart categoryId={selectedCategoryId} />
-
-          {/* 5b. Practice Effort: Words Written Graph */}
-          <TypingProgressChart categoryId={selectedCategoryId} />
-
-          {/* 6. Full Standings Cards */}
-          <section className="space-y-3">
-            <h2 className="text-base sm:text-lg font-black text-slate-900">All Rankings</h2>
-
-            <div className="space-y-2.5">
-              {leaderboard.map((entry) => (
-                <div
-                  key={entry.id}
-                  className={`bg-white rounded-2xl p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition ${
-                    entry.is_current_user
-                      ? 'border-brand-300 ring-2 ring-brand-100'
-                      : 'border-slate-200/80 hover:border-slate-300'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 text-center font-black font-mono text-sm text-slate-700 shrink-0">
-                      {entry.rank === 1
-                        ? '🥇'
-                        : entry.rank === 2
-                        ? '🥈'
-                        : entry.rank === 3
-                        ? '🥉'
-                        : `#${entry.rank}`}
-                    </div>
-                    {renderAvatar(entry, 'w-10 h-10 text-lg')}
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-sm font-bold text-slate-900 truncate">{entry.name}</span>
-                        {entry.is_current_user && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">
-                            You
-                          </span>
-                        )}
+                <div className="space-y-2.5">
+                  {leaderboard.map((entry) => (
+                    <div
+                      key={entry.id}
+                      className={`bg-[#FFFDF9] rounded-2xl p-4 border-[1.5px] flex items-center justify-between gap-3 transition ${
+                        entry.is_current_user
+                          ? 'border-brand-500 ring-2 ring-brand-100'
+                          : 'border-[#E5DDD0] hover:border-[#18181B]/40'
+                      }`}
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-8 text-center font-black font-mono text-sm text-[#18181B] shrink-0">
+                          {entry.rank === 1
+                            ? '🥇'
+                            : entry.rank === 2
+                            ? '🥈'
+                            : entry.rank === 3
+                            ? '🥉'
+                            : `#${entry.rank}`}
+                        </div>
+                        {renderAvatar(entry, 'w-10 h-10 text-lg')}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-sm font-bold text-[#18181B] truncate">{entry.name}</span>
+                            {entry.is_current_user && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">
+                                You
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[11px] text-[#71717A] font-mono truncate">
+                            {entry.completed_lessons}/{entry.total_lessons} mastered • {entry.notes_count} notes
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-400 font-mono">
-                        {entry.last_activity_at ? `Active ${formatTimeAgo(entry.last_activity_at)}` : 'Not started yet'}
+
+                      <div className="px-3 py-1.5 rounded-xl bg-[#F2ECE1] text-[#18181B] font-mono text-xs font-black shrink-0">
+                        {entry.overall_percentage}%
                       </div>
                     </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs">
-                    <div className="flex items-center gap-1.5 font-mono font-bold text-slate-700">
-                      <BookCheck className="w-3.5 h-3.5 text-emerald-500" />
-                      <span>{entry.completed_lessons}/{entry.total_lessons} Mastered</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-slate-500 font-medium">
-                      <FileText className="w-3.5 h-3.5 text-amber-500" />
-                      <span>{entry.notes_count}</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-slate-500 font-medium">
-                      <MessageSquare className="w-3.5 h-3.5 text-indigo-500" />
-                      <span>{entry.comments_count}</span>
-                    </div>
-                    <div className="px-3 py-1 rounded-xl bg-brand-50 text-brand-700 font-mono font-black">
-                      {entry.overall_percentage}% ({entry.completed_reads}/{entry.total_possible_reads})
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </section>
             </div>
-          </section>
+
+            {/* Right Column: Progress & Typing Graphs */}
+            <div className="lg:col-span-7 space-y-6">
+              <ProgressHistoryChart categoryId={selectedCategoryId} />
+              <TypingProgressChart categoryId={selectedCategoryId} />
+            </div>
+          </div>
         </>
       )}
     </div>

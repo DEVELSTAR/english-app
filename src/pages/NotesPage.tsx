@@ -233,7 +233,7 @@ export default function NotesPage() {
     : null;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6 overflow-x-hidden">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 overflow-x-hidden">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5DDD0] pb-4">
         <div>
@@ -250,7 +250,11 @@ export default function NotesPage() {
         </span>
       </div>
 
-      {/* Pending Invitations Banner */}
+      {/* 2-Column Study Notebook Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        {/* Left Sticky Column: Invitations & Note Composer */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+          {/* Pending Invitations Banner */}
       {currentUser && pendingShares.length > 0 && (
         <div className="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between">
@@ -489,8 +493,11 @@ export default function NotesPage() {
           </form>
         </div>
       )}
+        </div>
 
-      {/* Lesson Filter Banner if filtered */}
+        {/* Right Column: Filter Tabs & Notes Stream */}
+        <div className="lg:col-span-7 space-y-5">
+          {/* Lesson Filter Banner if filtered */}
       {filteredLesson && (
         <div className="p-3 bg-brand-50 border border-brand-200 rounded-xl flex items-center justify-between text-xs text-brand-900">
           <div className="flex items-center gap-2">
@@ -828,6 +835,8 @@ export default function NotesPage() {
             );
           })
         )}
+      </div>
+        </div>
       </div>
     </div>
   );
