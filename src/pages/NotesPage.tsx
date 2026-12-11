@@ -235,17 +235,17 @@ export default function NotesPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-6 overflow-x-hidden">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5DDD0] pb-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2.5">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#18181B] flex items-center gap-2.5">
             <FileText className="w-6 h-6 text-brand-600" />
-            <span>Community & Study Notes</span>
+            <span>Community &amp; Study Notes</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs sm:text-sm text-[#71717A] mt-0.5">
             Share sentences, phrases, grammar tips, and study notes with classmates.
           </p>
         </div>
-        <span className="text-xs text-slate-500 font-mono self-start sm:self-center bg-slate-100 px-2.5 py-1 rounded-full">
+        <span className="text-xs text-[#3F3F46] font-mono font-bold self-start sm:self-center bg-[#F2ECE1] border border-[#E5DDD0] px-3 py-1 rounded-full">
           {notes.length} {notes.length === 1 ? 'note' : 'notes'}
         </span>
       </div>

@@ -37,32 +37,32 @@ export default function TeacherReminderBanner() {
 
   const toneStyles = {
     nudge: {
-      wrapper: 'bg-gradient-to-br from-amber-50 via-white to-orange-50/70 border-amber-200/90',
-      badge: 'bg-amber-100 text-amber-800 border-amber-200',
+      wrapper: 'bg-[#FFF9ED] border-[#E5DDD0] border-l-4 border-l-amber-500',
+      badge: 'bg-amber-100 text-amber-900 border-amber-200',
       badgeLabel: 'Classroom Check-In',
       avatarBg: 'bg-amber-500 text-white',
-      ctaBg: 'bg-amber-600 hover:bg-amber-700 text-white',
+      ctaBg: 'bg-[#18181B] hover:bg-[#27272A] text-[#FAF7F2] border-b-[3px] border-black',
     },
     revision: {
-      wrapper: 'bg-gradient-to-br from-indigo-50/80 via-white to-amber-50/60 border-indigo-200/90',
-      badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+      wrapper: 'bg-[#FFFDF9] border-[#E5DDD0] border-l-4 border-l-brand-600',
+      badge: 'bg-brand-100 text-brand-900 border-brand-200',
       badgeLabel: 'Revision Reminder',
-      avatarBg: 'bg-indigo-600 text-white',
-      ctaBg: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+      avatarBg: 'bg-brand-600 text-white',
+      ctaBg: 'bg-brand-600 hover:bg-brand-700 text-white border-b-[3px] border-brand-900',
     },
     praise: {
-      wrapper: 'bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/60 border-emerald-200/90',
-      badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      wrapper: 'bg-[#F4FBF7] border-[#D1FAE5] border-l-4 border-l-brand-600',
+      badge: 'bg-brand-100 text-brand-900 border-brand-200',
       badgeLabel: 'Teacher Feedback',
-      avatarBg: 'bg-emerald-600 text-white',
-      ctaBg: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+      avatarBg: 'bg-brand-600 text-white',
+      ctaBg: 'bg-brand-600 hover:bg-brand-700 text-white border-b-[3px] border-brand-900',
     },
     welcome: {
-      wrapper: 'bg-gradient-to-br from-brand-50/80 via-white to-indigo-50/60 border-brand-200/90',
-      badge: 'bg-brand-100 text-brand-800 border-brand-200',
+      wrapper: 'bg-[#FFFDF9] border-[#E5DDD0] border-l-4 border-l-[#18181B]',
+      badge: 'bg-[#F2ECE1] text-[#18181B] border-[#E5DDD0]',
       badgeLabel: 'Welcome to Class',
-      avatarBg: 'bg-brand-600 text-white',
-      ctaBg: 'bg-brand-600 hover:bg-brand-700 text-white',
+      avatarBg: 'bg-[#18181B] text-[#FAF7F2]',
+      ctaBg: 'bg-[#18181B] hover:bg-[#27272A] text-[#FAF7F2] border-b-[3px] border-black',
     },
   }[coach.tone];
 

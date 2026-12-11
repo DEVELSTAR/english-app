@@ -84,19 +84,19 @@ export default function LeaderboardPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* 1. Hero Header & Personal Standing */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 text-white p-6 sm:p-8 shadow-xl shadow-brand-900/15">
+      <section className="relative overflow-hidden rounded-[2rem] bg-[#111C18] text-[#FAF7F2] p-6 sm:p-8 shadow-[0_14px_40px_rgba(17,28,24,0.16)] border border-[#233830]">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-[11px] font-bold backdrop-blur-xs">
-              <Trophy className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#18181B] text-[11px] font-extrabold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5" />
               <span>Class Competition</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-[#FAF7F2]">
               Class Leaderboard
             </h1>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#D6CEC0] leading-relaxed">
               Track your position, compare spaced-repetition reads with classmates, and climb to the top.
             </p>
           </div>
@@ -146,10 +146,10 @@ export default function LeaderboardPage() {
         <button
           type="button"
           onClick={() => setSelectedCategoryId(undefined)}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
             selectedCategoryId === undefined
-              ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-              : 'bg-white text-slate-600 border-slate-200 hover:border-brand-400 hover:text-brand-600'
+              ? 'bg-[#18181B] text-[#FAF7F2] border-[#18181B]'
+              : 'bg-[#FFFDF9] text-[#3F3F46] border-[#E5DDD0] hover:border-[#18181B]/40 hover:text-[#18181B]'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -161,10 +161,10 @@ export default function LeaderboardPage() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategoryId(cat.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
               selectedCategoryId === cat.id
-                ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-brand-400 hover:text-brand-600'
+                ? 'bg-[#18181B] text-[#FAF7F2] border-[#18181B]'
+                : 'bg-[#FFFDF9] text-[#3F3F46] border-[#E5DDD0] hover:border-[#18181B]/40 hover:text-[#18181B]'
             }`}
           >
             <span>{cat.icon || '📚'}</span>

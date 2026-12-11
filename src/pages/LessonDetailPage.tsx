@@ -63,31 +63,31 @@ export default function LessonDetailPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Top Back Link & Editorial Reading Header Card */}
-      <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-4">
+      <div className="bg-[#FFFDF9] rounded-[2rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] p-6 sm:p-8 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={lesson.category ? `/lessons?category=${lesson.category.slug}` : '/lessons'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-bold text-slate-600 hover:text-brand-600 hover:border-brand-300 hover:bg-brand-50/40 transition"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-xs font-bold text-[#3F3F46] hover:text-[#18181B] hover:border-[#18181B]/40 transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to {lesson.category ? lesson.category.name : 'Lessons'}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-100">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-brand-50 text-brand-800 border border-brand-200">
               <span>{lesson.category?.icon || '📚'}</span>
               <span>{lesson.category?.name || 'Lesson'}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] text-slate-600 font-mono font-semibold">
-              <Calendar className="w-3 h-3 text-slate-400" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F2ECE1] text-[11px] text-[#3F3F46] font-mono font-semibold">
+              <Calendar className="w-3 h-3 text-[#71717A]" />
               <span>{formatLessonDisplayDate(lesson)}</span>
             </span>
           </div>
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-1">
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#18181B] tracking-tight leading-tight">
             {lesson.title}
           </h1>
 
@@ -105,7 +105,7 @@ export default function LessonDetailPage() {
       {/* Main Content Layout: Article on Left, 3-in-1 Study Sidebar on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Lesson Article */}
-        <article className="lg:col-span-7 bg-white p-6 sm:p-10 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+        <article className="lg:col-span-7 bg-[#FFFDF9] p-6 sm:p-10 rounded-[2rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] space-y-6">
           {/* Lesson Body */}
           <div
             className="prose prose-slate max-w-none text-slate-700 text-[15px] leading-relaxed

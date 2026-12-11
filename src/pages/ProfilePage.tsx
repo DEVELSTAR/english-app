@@ -58,8 +58,8 @@ export default function ProfilePage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Student Profile &amp; Settings</h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] tracking-tight">Student Profile &amp; Settings</h1>
+          <p className="text-xs sm:text-sm text-[#71717A] mt-1">
             Customize your learning avatar, manage your account credentials, and check your saved password.
           </p>
         </div>
@@ -81,9 +81,9 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Student ID Card Preview & Password Recovery */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <div className="h-24 bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 relative">
-              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white border-4 border-white shadow-lg flex items-center justify-center text-3xl">
+          <div className="bg-[#FFFDF9] rounded-[1.75rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] overflow-hidden">
+            <div className="h-24 bg-[#111C18] relative">
+              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-[#FFFDF9] border-4 border-[#FFFDF9] shadow-lg flex items-center justify-center text-3xl">
                 {activeAvatar}
               </div>
             </div>
@@ -133,8 +133,8 @@ export default function ProfilePage() {
         {/* Right Column: Settings Form */}
         <form onSubmit={handleSave} className="lg:col-span-8 space-y-6">
           {/* Avatar Picker */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
-            <h3 className="text-sm font-black text-slate-900">Choose Your Avatar Icon</h3>
+          <div className="bg-[#FFFDF9] p-6 sm:p-8 rounded-[1.75rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] space-y-4">
+            <h3 className="font-serif text-base font-bold text-[#18181B]">Choose Your Avatar Icon</h3>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
               {PROFILE_ICON_OPTIONS.map((opt) => {
                 const isSelected = selectedIcon === opt.id;
@@ -158,8 +158,8 @@ export default function ProfilePage() {
           </div>
 
           {/* Credentials Form */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
-            <h3 className="text-sm font-black text-slate-900">Account Credentials</h3>
+          <div className="bg-[#FFFDF9] p-6 sm:p-8 rounded-[1.75rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] space-y-4">
+            <h3 className="font-serif text-base font-bold text-[#18181B]">Account Credentials</h3>
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">Full Name</label>
@@ -209,7 +209,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs font-bold rounded-2xl shadow-lg shadow-brand-500/20 transition disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold rounded-2xl border-b-[3px] border-brand-800 active:border-b active:translate-y-[2px] transition disabled:opacity-50 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Save Changes</span>

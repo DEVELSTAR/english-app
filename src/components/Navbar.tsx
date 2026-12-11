@@ -75,62 +75,23 @@ export default function Navbar() {
   const iconMeta = getProfileIconMeta(currentUser?.profile_icon);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none transition-all">
+      <div className="pointer-events-auto max-w-7xl mx-auto bg-[#FFFDF9]/95 backdrop-blur-md border border-[#E5DDD0] rounded-full shadow-[0_8px_28px_rgba(24,24,27,0.07)] px-4 sm:px-6">
+        <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-black text-base sm:text-lg shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#18181B] text-[#FAF7F2] flex items-center justify-center font-serif font-bold text-base sm:text-lg shadow-sm group-hover:bg-brand-700 transition-colors">
               FE
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg leading-tight group-hover:text-brand-600 transition-colors">
+              <span className="font-serif font-bold text-[#18181B] tracking-tight text-base sm:text-lg leading-tight group-hover:text-brand-700 transition-colors">
                 Fluent<span className="text-brand-600">Edge</span>
               </span>
-              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-widest leading-none">
+              <span className="text-[9px] sm:text-[10px] font-bold text-[#71717A] uppercase tracking-widest leading-none">
                 English Academy
               </span>
             </div>
           </Link>
-
-          {/* Desktop Center Nav Pills (Students) */}
-          {isStudent && (
-            <nav className="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/60">
-              <Link
-                to="/"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                  location.pathname === '/'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Home className="w-3.5 h-3.5 text-brand-600" />
-                <span>Home</span>
-              </Link>
-              <Link
-                to="/lessons"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                  location.pathname.startsWith('/lessons')
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <BookOpen className="w-3.5 h-3.5 text-brand-600" />
-                <span>Lessons</span>
-              </Link>
-              <Link
-                to="/notes"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
-                  location.pathname === '/notes'
-                    ? 'bg-white text-slate-900 shadow-2xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5 text-amber-500" />
-                <span>My Notes</span>
-              </Link>
-            </nav>
-          )}
 
           {/* Desktop Right Header: Profile / Auth Actions */}
           <div className="hidden md:flex items-center gap-3">
@@ -290,7 +251,7 @@ export default function Navbar() {
       {/* Modern Mobile Slide-Over Drawer with Backdrop                */}
       {/* ============================================================ */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex justify-end">
+        <div className="fixed inset-0 z-50 md:hidden flex justify-end pointer-events-auto">
           {/* Backdrop Blur Overlay */}
           <div
             className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300"

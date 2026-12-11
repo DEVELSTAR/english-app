@@ -79,37 +79,37 @@ export default function HomePage() {
   const ringOffset = ringCircumference - (overallPct / 100) * ringCircumference;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-      {/* 1. Top Bento Row: Latest Class Hero + Akib Sir Classroom Check-In */}
-      <section className={`grid grid-cols-1 ${currentUser ? 'lg:grid-cols-12' : ''} gap-5 items-stretch`}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 space-y-8">
+      {/* 1. Magazine Hero Spread: Latest Class + Akib Sir Classroom Check-In */}
+      <section className={`grid grid-cols-1 ${currentUser ? 'lg:grid-cols-12' : ''} gap-6 items-stretch`}>
         {/* Latest Class Spotlight */}
         <div
           className={`${
             currentUser ? 'lg:col-span-7' : ''
-          } relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-brand-950 to-indigo-900 text-white p-6 sm:p-9 shadow-xl shadow-brand-950/15 border border-white/10 flex flex-col justify-between`}
+          } relative overflow-hidden rounded-[2rem] bg-[#111C18] text-[#FAF7F2] p-7 sm:p-10 shadow-[0_14px_40px_rgba(17,28,24,0.16)] border border-[#233830] flex flex-col justify-between`}
         >
           {latestLesson ? (
-            <div className="relative z-10 space-y-4">
+            <div className="relative z-10 space-y-5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-extrabold backdrop-blur-xs">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#18181B] text-[11px] font-extrabold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" />
                   <span>Latest Class</span>
                 </span>
                 {latestLesson.category && (
-                  <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-slate-200 text-[11px] font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FAF7F2] text-[11px] font-bold">
                     {latestLesson.category.icon || '📚'} {latestLesson.category.name}
                   </span>
                 )}
-                <span className="text-[11px] text-brand-200/80 font-mono">
+                <span className="text-[11px] text-emerald-300/90 font-mono">
                   • {formatLessonDisplayDate(latestLesson)}
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight leading-snug text-white">
+              <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-[#FAF7F2]">
                 {latestLesson.title}
               </h1>
 
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl line-clamp-2">
+              <p className="text-xs sm:text-sm text-[#D6CEC0] leading-relaxed max-w-xl line-clamp-2">
                 {latestLesson.topic ||
                   'Jump into today’s spoken English practice, master natural sentence patterns, and practice with Akib Sir.'}
               </p>
@@ -117,10 +117,10 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   to={`/lessons/${latestLesson.id}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm shadow-lg hover:bg-brand-50 hover:scale-[1.02] active:scale-95 transition-all group"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-400 text-[#022c22] font-extrabold text-xs sm:text-sm border-b-[3px] border-brand-800 active:border-b active:translate-y-[2px] transition-all group"
                 >
                   <span>Start Learning Now</span>
-                  <ArrowRight className="w-4 h-4 text-brand-600 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>
@@ -130,17 +130,17 @@ export default function HomePage() {
                 <Sparkles className="w-3.5 h-3.5 text-brand-400" />
                 <span>FluentEdge English Academy</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              <h1 className="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-[#FAF7F2]">
                 Welcome to Your Learning Space
               </h1>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#D6CEC0] leading-relaxed">
                 Explore the structured categories below to build daily fluency, master vocabulary, and practice conversations.
               </p>
             </div>
           )}
 
-          <div className="absolute -right-16 -bottom-20 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute right-24 -top-16 w-48 h-48 bg-indigo-400/15 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute -right-16 -bottom-20 w-72 h-72 bg-brand-500/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute right-24 -top-16 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
         </div>
 
         {/* Akib Sir Check-In Card */}
@@ -155,7 +155,7 @@ export default function HomePage() {
 
       {/* 2. Mastery Summary Strip (Logged-in Students) */}
       {currentUser && progressSummary && (
-        <section className="bg-white rounded-3xl border border-slate-200/80 shadow-[0_2px_8px_rgba(15,23,42,0.04)] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="bg-[#FFFDF9] rounded-[1.75rem] border-[1.5px] border-[#E5DDD0] shadow-[0_3px_14px_rgba(24,24,27,0.04)] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             {/* Circular Mastery Ring */}
             <div className="relative w-14 h-14 flex items-center justify-center shrink-0">
@@ -165,7 +165,7 @@ export default function HomePage() {
                   cy="28"
                   r="22"
                   fill="none"
-                  stroke="#e2e8f0"
+                  stroke="#E5DDD0"
                   strokeWidth="5"
                 />
                 <circle
@@ -173,36 +173,36 @@ export default function HomePage() {
                   cy="28"
                   r="22"
                   fill="none"
-                  stroke={overallPct === 100 ? '#10b981' : '#4f46e5'}
+                  stroke={overallPct === 100 ? '#059669' : '#10b981'}
                   strokeWidth="5"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
                   strokeDashoffset={ringOffset}
                 />
               </svg>
-              <span className="absolute text-xs font-black font-mono text-slate-900">
+              <span className="absolute text-xs font-black font-mono text-[#18181B]">
                 {overallPct}%
               </span>
             </div>
 
             <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-brand-600">
+              <div className="text-[11px] font-extrabold uppercase tracking-widest text-brand-700">
                 Spaced Repetition Mastery
               </div>
-              <h2 className="text-base sm:text-lg font-black text-slate-900">
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#18181B]">
                 Your Learning Overview
               </h2>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-xs font-bold text-emerald-800">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-brand-50 border border-brand-200 text-xs font-bold text-brand-800">
+              <CheckCircle2 className="w-4 h-4 text-brand-600" />
               <span>{progressSummary.total_lessons_mastered} Mastered</span>
             </div>
 
             {progressSummary.total_revisions_due > 0 && (
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-500 text-white text-xs font-extrabold shadow-sm animate-pulse">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-500 text-white border-b-[3px] border-amber-700 text-xs font-extrabold">
                 <Clock className="w-4 h-4" />
                 <span>
                   {progressSummary.total_revisions_due}{' '}
@@ -213,9 +213,9 @@ export default function HomePage() {
 
             <Link
               to="/leaderboard"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800 hover:bg-amber-100 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-[#18181B] hover:bg-[#27272A] text-[#FAF7F2] border-b-[3px] border-black text-xs font-extrabold transition"
             >
-              <Trophy className="w-4 h-4 text-amber-500" />
+              <Trophy className="w-4 h-4 text-amber-400" />
               <span>Class Leaderboard</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -223,15 +223,18 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 3. Category Performance Bento Grid */}
+      {/* 3. Category Performance Grid */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-            Explore Categories
-          </h2>
+        <div className="flex items-end justify-between border-b border-[#E5DDD0] pb-3">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-700">Curriculum</span>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] tracking-tight">
+              Explore Categories
+            </h2>
+          </div>
           <Link
             to="/lessons"
-            className="text-xs font-bold text-brand-600 hover:text-brand-700 inline-flex items-center gap-1"
+            className="text-xs font-extrabold text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0] transition"
           >
             <span>View All Lessons</span>
             <ArrowRight className="w-3.5 h-3.5" />

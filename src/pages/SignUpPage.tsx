@@ -29,9 +29,9 @@ export default function SignUpPage() {
 
   return (
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-8 sm:py-12">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-[2rem] border border-slate-200/80 shadow-2xl shadow-slate-200/60 overflow-hidden">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-[#FFFDF9] rounded-[2rem] border-[1.5px] border-[#E5DDD0] shadow-[0_16px_44px_rgba(24,24,27,0.08)] overflow-hidden">
         {/* Left Showcase Panel */}
-        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-gradient-to-br from-slate-900 via-indigo-950 to-brand-900 text-white relative overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-[#111C18] text-[#FAF7F2] relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -50,7 +50,7 @@ export default function SignUpPage() {
               <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold bg-white/10 border border-white/15 text-indigo-100">
                 Free Student Account
               </span>
-              <h1 className="text-3xl font-black tracking-tight leading-tight">
+              <h1 className="font-serif text-3xl font-bold tracking-tight leading-tight text-[#FAF7F2]">
                 Build Confident English Fluency Step by Step.
               </h1>
               <p className="text-sm text-indigo-100/80 leading-relaxed">
@@ -100,8 +100,8 @@ export default function SignUpPage() {
             <div className="lg:hidden w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-black text-lg shadow-md shadow-brand-500/20 mb-3">
               FE
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Create Free Account</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Join FluentEdge students mastering confident spoken English.</p>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] tracking-tight">Create Free Account</h2>
+            <p className="text-xs sm:text-sm text-[#71717A]">Join FluentEdge students mastering confident spoken English.</p>
           </div>
 
           {error && (
@@ -159,7 +159,7 @@ export default function SignUpPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-xs font-bold rounded-2xl shadow-lg shadow-brand-500/25 transition disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold rounded-2xl border-b-[3px] border-brand-800 active:border-b active:translate-y-[2px] transition disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Start Learning Free</span>}
               {!isLoading && <ArrowRight className="w-4 h-4" />}
