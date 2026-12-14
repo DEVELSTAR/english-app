@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url';
 import pool from '../config/db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { logAudit } from '../utils/auditLogger.js';
+import { AI_DB_FUNCTION_DECLARATIONS, executeAiDbTool } from '../utils/aiDbTools.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -108,10 +109,13 @@ router.post('/chat', requireAuth, async (req, res) => {
 
     let reply = '';
     let usedModel = '';
+    let dbUsed = false;
     let lastError = null;
 
-    // Fetch lesson context if lesson_id provided, otherwise private tutor mode
+    // Fetch lesson context if lesson_id provided, otherwise private tutor + DB-aware study assistant mode
     let systemInstruction = DEFAULT_SYSTEM_INSTRUCTION;
+    const enableDbTools = !lesson_id;
+
     if (lesson_id) {
       try {
         const [lRows] = await pool.query('SELECT title, topic, content FROM lessons WHERE id = ?', [lesson_id]);
@@ -122,18 +126,26 @@ router.post('/chat', requireAuth, async (req, res) => {
         // ignore
       }
     } else {
-      systemInstruction = `${DEFAULT_SYSTEM_INSTRUCTION}\nMode: You are the student's personal, 1-on-1 private English speaking tutor. Help them converse fluently, fix grammar mistakes, practice conversational roleplays (interviews, ordering food, meetings, travel), and speak natural English without translating from Hindi.`;
+      systemInstruction = `${DEFAULT_SYSTEM_INSTRUCTION}
+
+Mode: You are the student's personal 1-on-1 English speaking tutor AND a Read-Only Database Study Assistant (current student user_id = ${req.user.id}).
+Database & Quiz Rules:
+1. When the student asks about how many lessons exist, categories, their own progress, or asks for MCQs / quizzes / practice questions based on what they have learned or completed so far, ALWAYS call the provided read-only database tools first instead of guessing.
+2. When generating MCQs from completed lessons, format each question clearly with A/B/C/D options and put an **Answer Key** at the bottom so the student can test themselves.
+3. You only have READ-ONLY database access (SELECT only). If asked to create, edit, or delete database records, politely explain that only read-only queries are allowed.`;
     }
 
     for (const modelName of candidates) {
       try {
-        const model = genAI.getGenerativeModel(
-          {
-            model: modelName,
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-          },
-          { apiVersion: 'v1' }
-        );
+        const modelConfig = {
+          model: modelName,
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          ...(enableDbTools ? { tools: [{ functionDeclarations: AI_DB_FUNCTION_DECLARATIONS }] } : {}),
+        };
+
+        const model = enableDbTools
+          ? genAI.getGenerativeModel(modelConfig)
+          : genAI.getGenerativeModel(modelConfig, { apiVersion: 'v1' });
 
         const history = (messages || []).map((m) => ({
           role: m.role === 'model' || m.role === 'assistant' ? 'model' : 'user',
@@ -159,10 +171,43 @@ router.post('/chat', requireAuth, async (req, res) => {
           result = await chat.sendMessage(user_message || 'Hello Akib Sir!');
         }
 
+        // Handle Gemini read-only DB function calling rounds (max 4 rounds)
+        let rounds = 0;
+        let roundDbUsed = false;
+        while (enableDbTools && rounds < 4) {
+          const calls = result.response.functionCalls?.();
+          if (!calls || calls.length === 0) break;
+
+          roundDbUsed = true;
+          const toolResponses = [];
+          for (const call of calls) {
+            try {
+              const output = await executeAiDbTool(call.name, call.args || {}, req.user.id);
+              toolResponses.push({
+                functionResponse: {
+                  name: call.name,
+                  response: { result: output },
+                },
+              });
+            } catch (toolErr) {
+              toolResponses.push({
+                functionResponse: {
+                  name: call.name,
+                  response: { error: toolErr?.message || 'Read-only query failed.' },
+                },
+              });
+            }
+          }
+
+          result = await chat.sendMessage(toolResponses);
+          rounds += 1;
+        }
+
         const text = result.response.text();
         if (text) {
           reply = text;
           usedModel = modelName;
+          dbUsed = roundDbUsed;
           cachedModel = modelName;
           break;
         }
@@ -208,7 +253,7 @@ router.post('/chat', requireAuth, async (req, res) => {
         : 'Practiced voice speaking with Akib Sir',
     });
 
-    res.json({ reply, usedModel });
+    res.json({ reply, usedModel, dbUsed });
   } catch (err) {
     console.error('AI chat endpoint error:', err);
     res.status(500).json({ error: err?.message || 'Failed to communicate with AI Tutor.' });

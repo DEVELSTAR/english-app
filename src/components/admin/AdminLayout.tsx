@@ -1,6 +1,7 @@
 import React from 'react';
 import { Outlet, Link, useLocation, Navigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 import {
   LayoutDashboard,
   BookPlus,
@@ -11,10 +12,13 @@ import {
   LogOut,
   Loader2,
   TrendingUp,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 export default function AdminLayout() {
   const { currentUser, isAdmin, isSuperAdmin, isLoading, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
 
   // If session is verifying, show admin loading spinner
@@ -101,7 +105,15 @@ export default function AdminLayout() {
         </div>
 
         {/* Footer controls - Pinned at bottom of sidebar */}
-        <div className="p-3.5 border-t-2 border-slate-200 shrink-0 bg-slate-50">
+        <div className="p-3.5 border-t-2 border-slate-200 shrink-0 bg-slate-50 space-y-1.5">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-slate-100 border-2 border-transparent hover:border-slate-900 transition cursor-pointer"
+          >
+            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+          </button>
           <button
             type="button"
             onClick={logout}

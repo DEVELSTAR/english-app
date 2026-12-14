@@ -82,7 +82,7 @@ export default function LeaderboardPage() {
       : 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* 1. Hero Header & Personal Standing */}
       <section className="relative overflow-hidden rounded-[2rem] bg-brand-600 text-white p-6 sm:p-8 border-2 border-slate-900 shadow-[0_6px_0_0_#0F172A]">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

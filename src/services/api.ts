@@ -237,7 +237,7 @@ export const api = {
   deleteChatMessage: (messageId: number) =>
     request<{ success: boolean; message: string }>(`/api/ai/messages/${messageId}`, { method: 'DELETE' }),
   sendAIChat: (data: { lesson_id?: number | null; messages: any[]; user_message?: string; audio_data?: any }) =>
-    request<{ reply: string; usedModel: string }>('/api/ai/chat', {
+    request<{ reply: string; usedModel: string; dbUsed?: boolean }>('/api/ai/chat', {
       method: 'POST',
       body: JSON.stringify(data),
     }),

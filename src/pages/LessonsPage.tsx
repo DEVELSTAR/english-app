@@ -115,7 +115,7 @@ export default function LessonsPage() {
   }, [categoryFiltered, onlyDue, progressMap]);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div className="space-y-6 w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
       {/* Search & Revision Filter Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div className="relative flex-1">
@@ -200,17 +200,17 @@ export default function LessonsPage() {
               <Link
                 key={lesson.id}
                 to={`/lessons/${lesson.id}`}
-                className={`block bg-white rounded-3xl border-2 border-slate-900 p-5 sm:p-6 transition-all duration-150 hover:-translate-y-0.5 group ${
+                className={`block bg-white rounded-2xl border-2 border-slate-900 p-4 sm:p-5 transition-all duration-150 hover:-translate-y-0.5 group ${
                   isDue
-                    ? 'shadow-[0_4px_0_0_#F59E0B] hover:shadow-[0_6px_0_0_#F59E0B]'
-                    : 'shadow-[0_4px_0_0_#0F172A] hover:shadow-[0_6px_0_0_#0F172A]'
+                    ? 'shadow-[0_3px_0_0_#F59E0B] hover:shadow-[0_5px_0_0_#F59E0B]'
+                    : 'shadow-[0_3px_0_0_#0F172A] hover:shadow-[0_5px_0_0_#0F172A]'
                 }`}
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
                   {/* Left: Index + Title & Metadata */}
-                  <div className="flex items-start gap-4 min-w-0 flex-1">
+                  <div className="flex items-start gap-3.5 min-w-0 flex-1">
                     <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center font-mono text-xs font-black shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center font-mono text-xs font-black shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] ${
                         isDue
                           ? 'bg-accent-400 text-slate-900'
                           : isCompleted
@@ -261,7 +261,7 @@ export default function LessonsPage() {
                         </span>
                       </div>
 
-                      <h3 className="font-display text-lg sm:text-xl font-black text-slate-900 group-hover:text-brand-600 transition line-clamp-1">
+                      <h3 className="font-display text-base sm:text-lg font-black text-slate-900 group-hover:text-brand-600 transition line-clamp-1">
                         {lesson.title}
                       </h3>
 

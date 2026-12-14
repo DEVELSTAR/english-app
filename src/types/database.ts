@@ -293,6 +293,7 @@ export interface LessonChatMessage {
   role: 'user' | 'model' | 'assistant';
   content: string;
   audio_url?: string;
+  dbUsed?: boolean;
   created_at: string;
 }
 

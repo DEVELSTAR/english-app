@@ -2,8 +2,8 @@ import React from 'react';
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-slate-200 bg-white/70 mt-16 pb-24 pt-7 text-xs text-slate-500">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <footer className="border-t-2 border-slate-200 bg-white/70 mt-16 pb-24 md:pb-7 pt-7 text-xs text-slate-500">
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="w-7 h-7 rounded-lg bg-brand-600 border-2 border-slate-900 text-white font-display font-black text-[11px] flex items-center justify-center shadow-[0_2px_0_0_#0F172A]">
             FE

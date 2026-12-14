@@ -55,10 +55,10 @@ export default function FloatingDock() {
   ];
 
   return (
-    <div className="fixed bottom-4 inset-x-0 z-40 flex justify-center px-3 pointer-events-none">
+    <div className="fixed bottom-4 inset-x-0 z-40 flex md:hidden justify-center px-4 pointer-events-none">
       <nav
         aria-label="Primary Navigation Dock"
-        className="pointer-events-auto inline-flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-lg border-2 border-slate-900 rounded-2xl p-1.5 shadow-[0_6px_0_0_#0F172A]"
+        className="pointer-events-auto w-full max-w-md flex items-center justify-between gap-1.5 bg-white/95 backdrop-blur-lg border-2 border-slate-900 rounded-2xl p-2 shadow-[0_6px_0_0_#0F172A]"
       >
         {tabs.map((tab) => {
           const active = tab.match(location.pathname);
@@ -67,13 +67,13 @@ export default function FloatingDock() {
             <Link
               key={tab.path}
               to={tab.path}
-              className={`group flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${
+              className={`group flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-extrabold transition-all ${
                 active
                   ? `${tab.activeColor} border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] -translate-y-0.5`
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-2 border-transparent'
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
+              <Icon className={`w-5 h-5 shrink-0 ${active ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
               <span className={`${active ? 'inline' : 'hidden sm:inline'}`}>{tab.name}</span>
             </Link>
           );

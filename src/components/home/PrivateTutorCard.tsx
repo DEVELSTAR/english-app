@@ -21,9 +21,9 @@ import {
   Trash2,
   Loader2,
   Bot,
+  Database,
   LogIn,
   UserPlus,
-  HelpCircle,
 } from 'lucide-react';
 
 export default function PrivateTutorCard() {
@@ -92,6 +92,7 @@ export default function PrivateTutorCard() {
         id: Date.now() + 1,
         role: 'model',
         content: res.reply,
+        dbUsed: Boolean(res.dbUsed),
         created_at: new Date().toISOString(),
       };
 
@@ -166,6 +167,7 @@ export default function PrivateTutorCard() {
             id: Date.now() + 1,
             role: 'model',
             content: res.reply,
+            dbUsed: Boolean(res.dbUsed),
             created_at: new Date().toISOString(),
           };
 
@@ -199,11 +201,11 @@ export default function PrivateTutorCard() {
   };
 
   const QUICK_PROMPTS = [
+    '📊 How many lessons are there & how many have I completed?',
+    '📝 Create 5 MCQs from the lessons I have completed',
+    '🎯 Quiz me on phrases I learned so far',
     '☕ Roleplay: Ordering coffee at a cafe',
-    '💼 Practice a quick job interview',
     '✍️ Check my sentence: "I will revert back to you"',
-    '🗣️ How to politely disagree with a colleague?',
-    '💡 Explain "Since" vs "For" with everyday examples',
   ];
 
   return (
@@ -221,15 +223,15 @@ export default function PrivateTutorCard() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-display text-sm sm:text-base font-black text-slate-900 leading-tight">
-                Private AI Tutor
+                AI Study Assistant
               </h2>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black bg-white text-slate-900 border-2 border-slate-900">
                 <span className="w-1.5 h-1.5 rounded-full bg-mint-500 animate-pulse" />
-                24/7
+                DB Read-Only
               </span>
             </div>
             <p className="text-[11px] font-bold text-slate-700 mt-0.5 leading-none">
-              1-on-1 speaking coach • English or Hinglish
+              Speaking coach • Lesson queries • MCQ generator
             </p>
           </div>
         </div>
@@ -297,7 +299,7 @@ export default function PrivateTutorCard() {
                     <span className="text-xs font-black text-slate-900">Namaste {currentUser.name}!</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    I am your 1-on-1 private English tutor. You can speak with me in English or Hinglish! Ask any grammar question, ask me to roleplay a real conversation, or tap one of the ideas below:
+                    I am your 1-on-1 English tutor &amp; study assistant. Ask me to practice speaking, query your lessons/progress, or generate MCQs from what you&apos;ve completed!
                   </p>
                 </div>
 
@@ -371,7 +373,15 @@ export default function PrivateTutorCard() {
 
                       {!isUser && (
                         <div className="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-                          <span className="font-semibold text-slate-500">Akib Sir</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="font-semibold text-slate-500">Akib Sir</span>
+                            {msg.dbUsed && (
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-mint-100 text-mint-700 font-bold">
+                                <Database className="w-2.5 h-2.5" />
+                                DB Read-Only
+                              </span>
+                            )}
+                          </div>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"

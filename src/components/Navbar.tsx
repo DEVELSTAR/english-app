@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { getProfileIconMeta } from '../lib/profileIcons';
 import { api } from '../services/api';
 import NotificationBell from './notifications/NotificationBell';
@@ -14,10 +15,13 @@ import {
   UserPlus,
   Trophy,
   Shield,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 export default function Navbar() {
   const { currentUser, isStudent, isAdmin, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -67,7 +71,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
-      <div className="pointer-events-auto max-w-7xl mx-auto bg-white/95 backdrop-blur-md border-2 border-slate-900 rounded-2xl shadow-[0_4px_0_0_#0F172A] px-3.5 sm:px-5">
+      <div className="pointer-events-auto w-full bg-white/95 backdrop-blur-md border-2 border-slate-900 rounded-2xl shadow-[0_4px_0_0_#0F172A] px-3.5 sm:px-5">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
@@ -86,6 +90,16 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 items-center justify-center border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
+            >
+              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+            </button>
+
             {isStudent && (
               <Link
                 to="/leaderboard"
@@ -176,6 +190,14 @@ export default function Navbar() {
                     )}
 
                     <div className="pt-1 mt-1 border-t-2 border-slate-100">
+                      <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="md:hidden w-full flex items-center gap-2.5 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition cursor-pointer"
+                      >
+                        {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+                        <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+                      </button>
                       <button
                         type="button"
                         onClick={handleLogout}
