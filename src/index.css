@@ -185,3 +185,31 @@ html.dark .prose td {
 html.dark .prose [style*="color"] {
   color: #E2E8F0 !important;
 }
+
+/* Dark Mode AI Chat MarkdownContent */
+html.dark .markdown-chat-content {
+  color: #E2E8F0 !important;
+}
+html.dark .markdown-chat-content h1,
+html.dark .markdown-chat-content h2,
+html.dark .markdown-chat-content strong,
+html.dark .markdown-chat-content b {
+  color: #F8FAFC !important;
+}
+html.dark .markdown-chat-content h3 {
+  color: #818CF8 !important;
+}
+html.dark .markdown-chat-content em {
+  color: #CBD5E1 !important;
+}
+html.dark .markdown-chat-content code {
+  background-color: #1E293B !important;
+  color: #A5B4FC !important;
+}
+html.dark .markdown-chat-content blockquote {
+  background-color: #1E293B !important;
+  color: #CBD5E1 !important;
+}
+html.dark .markdown-chat-content hr {
+  border-color: #334155 !important;
+}
