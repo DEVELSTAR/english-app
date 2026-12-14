@@ -58,19 +58,19 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100/60 flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-30 border-r border-slate-800">
+      <aside className="w-full md:w-64 bg-white text-slate-800 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-30 border-b-2 md:border-b-0 md:border-r-2 border-slate-900">
         <div className="flex flex-col flex-1 min-h-0">
           {/* Header */}
-          <div className="p-6 border-b border-slate-800 flex items-center justify-between shrink-0">
+          <div className="p-5 border-b-2 border-slate-900 bg-brand-600 text-white flex items-center justify-between shrink-0">
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 text-white flex items-center justify-center font-black text-sm shadow-md shadow-brand-500/20">
+              <div className="w-9 h-9 rounded-xl bg-white border-2 border-slate-900 text-brand-600 flex items-center justify-center font-display font-black text-sm shadow-[0_2px_0_0_#0F172A]">
                 FE
               </div>
               <div>
-                <span className="font-bold text-white text-sm block">Admin Center</span>
-                <span className="text-[10px] text-brand-400 font-mono">
+                <span className="font-display font-black text-white text-sm block">Admin Studio</span>
+                <span className="text-[10px] text-brand-100 font-mono font-bold">
                   {isSuperAdmin ? 'Super Admin' : 'Staff Admin'}
                 </span>
               </div>
@@ -78,7 +78,7 @@ export default function AdminLayout() {
           </div>
 
           {/* Navigation */}
-          <nav className="p-4 space-y-1 overflow-y-auto flex-1">
+          <nav className="p-3.5 space-y-1.5 overflow-y-auto flex-1">
             {navItems.map((item) => {
               const active = isActive(item.path);
               const Icon = item.icon;
@@ -86,10 +86,10 @@ export default function AdminLayout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-extrabold transition ${
                     active
-                      ? 'bg-brand-600 text-white shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/80'
+                      ? 'bg-brand-600 text-white border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A]'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border-2 border-transparent'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -101,11 +101,11 @@ export default function AdminLayout() {
         </div>
 
         {/* Footer controls - Pinned at bottom of sidebar */}
-        <div className="p-4 border-t border-slate-800 shrink-0 bg-slate-900">
+        <div className="p-3.5 border-t-2 border-slate-200 shrink-0 bg-slate-50">
           <button
             type="button"
             onClick={logout}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-400 hover:text-white hover:bg-rose-900/50 transition cursor-pointer"
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-extrabold text-coral-600 hover:bg-coral-50 border-2 border-transparent hover:border-slate-900 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -114,7 +114,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full min-w-0">
+      <main className="flex-1 p-5 sm:p-8 md:p-10 max-w-7xl mx-auto w-full min-w-0">
         <Outlet />
       </main>
     </div>

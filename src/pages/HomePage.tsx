@@ -2,12 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
-import { Lesson, CategoryProgress, ProgressSummary } from '../types/database';
+import { Lesson, CategoryProgress } from '../types/database';
 import { formatLessonDisplayDate } from '../lib/dateUtils';
-import { Sparkles, ArrowRight, Loader2, Clock, BookOpen, Trophy, CheckCircle2 } from 'lucide-react';
+import { Sparkles, ArrowRight, Loader2 } from 'lucide-react';
 import CategoryPerformanceCard from '../components/home/CategoryPerformanceCard';
 import PrivateTutorCard from '../components/home/PrivateTutorCard';
-import TeacherReminderBanner from '../components/home/TeacherReminderBanner';
 
 export default function HomePage() {
   const { currentUser, isAdmin, isLoading: isAuthLoading } = useAuth();
@@ -17,9 +16,7 @@ export default function HomePage() {
   }
 
   const [categoryProgressList, setCategoryProgressList] = useState<CategoryProgress[]>([]);
-  const [progressSummary, setProgressSummary] = useState<ProgressSummary | null>(null);
   const [latestLesson, setLatestLesson] = useState<Lesson | null>(null);
-  const [notesCount, setNotesCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -32,7 +29,6 @@ export default function HomePage() {
         ]);
 
         if (progressRes) {
-          setProgressSummary(progressRes);
           setCategoryProgressList(progressRes.categories);
         } else {
           const categoriesList = await api.getCategories().catch(() => []);
@@ -56,15 +52,6 @@ export default function HomePage() {
         if (lessonsList && lessonsList.length > 0) {
           setLatestLesson(lessonsList[0]);
         }
-
-        if (currentUser) {
-          try {
-            const notes = await api.getNotes();
-            setNotesCount(notes.length);
-          } catch {
-            // ignore
-          }
-        }
       } catch (err) {
         console.error('Failed to load dashboard data:', err);
       } finally {
@@ -74,112 +61,36 @@ export default function HomePage() {
     loadData();
   }, [currentUser]);
 
-  const overallPct = progressSummary?.overall_percentage ?? 0;
-  const ringCircumference = 2 * Math.PI * 22;
-  const ringOffset = ringCircumference - (overallPct / 100) * ringCircumference;
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-      {/* 1. Editorial Masthead & Live Mastery Bar */}
-      <section className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#E5DDD0]">
-        <div className="space-y-1">
-          <div className="text-[11px] font-extrabold uppercase tracking-widest text-brand-700">
-            FluentEdge • Daily Fluency Studio
-          </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] tracking-tight">
-            {currentUser ? `Welcome back, ${currentUser.name.split(' ')[0]}` : 'Master Spoken English'}
-          </h1>
-        </div>
-
-        {currentUser && progressSummary && (
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Compact Mastery Ring Pill */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#FFFDF9] border-[1.5px] border-[#E5DDD0]">
-              <div className="relative w-9 h-9 flex items-center justify-center shrink-0">
-                <svg className="w-9 h-9 -rotate-90" viewBox="0 0 56 56">
-                  <circle cx="28" cy="28" r="22" fill="none" stroke="#E5DDD0" strokeWidth="6" />
-                  <circle
-                    cx="28"
-                    cy="28"
-                    r="22"
-                    fill="none"
-                    stroke="#059669"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                    strokeDasharray={ringCircumference}
-                    strokeDashoffset={ringOffset}
-                  />
-                </svg>
-                <span className="absolute text-[9px] font-black font-mono text-[#18181B]">
-                  {overallPct}%
-                </span>
-              </div>
-              <div className="leading-tight">
-                <div className="text-[10px] font-bold text-[#71717A] uppercase">Mastery</div>
-                <div className="text-xs font-extrabold text-[#18181B]">{progressSummary.total_lessons_mastered} Done</div>
-              </div>
-            </div>
-
-            {progressSummary.total_revisions_due > 0 && (
-              <Link
-                to="/lessons"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-amber-500 text-white border-b-[3px] border-amber-700 text-xs font-extrabold"
-              >
-                <Clock className="w-3.5 h-3.5" />
-                <span>
-                  {progressSummary.total_revisions_due}{' '}
-                  {progressSummary.total_revisions_due === 1 ? 'Revision Due' : 'Revisions Due'}
-                </span>
-              </Link>
-            )}
-
-            <Link
-              to="/notes"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-[#FFFDF9] hover:bg-[#F2ECE1] border-[1.5px] border-[#E5DDD0] text-xs font-bold text-[#18181B] transition"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-amber-600" />
-              <span>Notes ({notesCount})</span>
-            </Link>
-
-            <Link
-              to="/leaderboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#18181B] hover:bg-[#27272A] text-[#FAF7F2] border-b-[3px] border-black text-xs font-extrabold transition"
-            >
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>Leaderboard</span>
-            </Link>
-          </div>
-        )}
-      </section>
-
-      {/* 2. Asymmetric 2-Column Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        {/* Left Main Column: Featured Latest Class + Categories */}
+      {/* Asymmetric Bento Grid Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-start">
+        {/* Left Main Column: Featured Hero + Category Bento Cards */}
         <div className="lg:col-span-8 space-y-8">
-          {/* Featured Latest Class */}
-          <div className="relative overflow-hidden rounded-[2rem] bg-[#111C18] text-[#FAF7F2] p-7 sm:p-9 shadow-[0_14px_40px_rgba(17,28,24,0.16)] border border-[#233830]">
+          {/* Featured Latest Class Duotone Hero Card */}
+          <div className="relative overflow-hidden rounded-[2rem] bg-brand-600 text-white p-6 sm:p-9 border-2 border-slate-900 shadow-[0_6px_0_0_#0F172A]">
             {latestLesson ? (
               <div className="relative z-10 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-[#18181B] text-[11px] font-extrabold uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-accent-400 text-slate-900 border-2 border-slate-900 text-[11px] font-black uppercase tracking-wider shadow-[0_2px_0_0_#0F172A]">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Latest Class</span>
                   </span>
                   {latestLesson.category && (
-                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FAF7F2] text-[11px] font-bold">
+                    <span className="px-3 py-1 rounded-xl bg-white/15 border-2 border-white/30 text-white text-[11px] font-extrabold">
                       {latestLesson.category.icon || '📚'} {latestLesson.category.name}
                     </span>
                   )}
-                  <span className="text-[11px] text-emerald-300/90 font-mono">
+                  <span className="text-[11px] text-brand-100 font-mono font-bold">
                     • {formatLessonDisplayDate(latestLesson)}
                   </span>
                 </div>
 
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight leading-[1.18] text-[#FAF7F2]">
+                <h2 className="font-display text-2xl sm:text-4xl font-black tracking-tight leading-[1.12] text-white">
                   {latestLesson.title}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-[#D6CEC0] leading-relaxed max-w-xl line-clamp-2">
+                <p className="text-xs sm:text-sm text-brand-100 leading-relaxed max-w-xl line-clamp-2 font-medium">
                   {latestLesson.topic ||
                     'Jump into today’s spoken English practice, master natural sentence patterns, and practice with Akib Sir.'}
                 </p>
@@ -187,7 +98,7 @@ export default function HomePage() {
                 <div className="pt-2">
                   <Link
                     to={`/lessons/${latestLesson.id}`}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-brand-500 hover:bg-brand-400 text-[#022c22] font-extrabold text-xs sm:text-sm border-b-[3px] border-brand-800 active:border-b active:translate-y-[2px] transition-all group"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-2xl bg-mint-400 hover:bg-mint-300 text-slate-900 font-black text-xs sm:text-sm tactile-btn group"
                   >
                     <span>Start Learning Now</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -196,35 +107,36 @@ export default function HomePage() {
               </div>
             ) : (
               <div className="relative z-10 space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 border border-brand-400/30 text-brand-200 text-xs font-semibold">
-                  <Sparkles className="w-3.5 h-3.5 text-brand-400" />
-                  <span>FluentEdge English Academy</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-accent-400 text-slate-900 border-2 border-slate-900 text-xs font-black">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>FluentEdge Academy</span>
                 </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#FAF7F2]">
+                <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-white">
                   Welcome to Your Learning Space
                 </h2>
-                <p className="text-xs sm:text-sm text-[#D6CEC0] leading-relaxed">
+                <p className="text-xs sm:text-sm text-brand-100 leading-relaxed font-medium">
                   Explore the structured categories below to build daily fluency, master vocabulary, and practice conversations.
                 </p>
               </div>
             )}
 
-            <div className="absolute -right-16 -bottom-20 w-72 h-72 bg-brand-500/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute right-24 -top-16 w-48 h-48 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
+            {/* Geometric Bento Shapes */}
+            <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-brand-500 border-2 border-slate-900/20 pointer-events-none" />
+            <div className="absolute right-14 -top-12 w-28 h-28 rounded-3xl rotate-12 bg-white/10 border-2 border-white/15 pointer-events-none" />
           </div>
 
-          {/* Explore Categories (2-Column Editorial Grid) */}
+          {/* Explore Categories (2-Column Duotone Bento Grid) */}
           <section className="space-y-4">
-            <div className="flex items-end justify-between border-b border-[#E5DDD0] pb-3">
+            <div className="flex items-end justify-between">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-700">Curriculum</span>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] tracking-tight">
+                <span className="text-[11px] font-black uppercase tracking-widest text-brand-600">Curriculum</span>
+                <h2 className="font-display text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                   Explore Categories
                 </h2>
               </div>
               <Link
                 to="/lessons"
-                className="text-xs font-extrabold text-brand-700 hover:text-brand-800 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0] transition"
+                className="text-xs font-extrabold text-slate-900 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition-all"
               >
                 <span>View All Lessons</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -232,12 +144,12 @@ export default function HomePage() {
             </div>
 
             {isLoading ? (
-              <div className="py-16 text-center text-[#71717A] flex items-center justify-center gap-2">
+              <div className="py-16 text-center text-slate-500 flex items-center justify-center gap-2">
                 <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
-                <span className="text-xs font-semibold">Loading categories...</span>
+                <span className="text-xs font-bold">Loading categories...</span>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 {categoryProgressList.map((cat) => (
                   <CategoryPerformanceCard
                     key={cat.id}
@@ -250,9 +162,8 @@ export default function HomePage() {
           </section>
         </div>
 
-        {/* Right Rail: Akib Sir Check-In + Private AI Tutor */}
+        {/* Right Rail: Private AI Tutor */}
         <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-          {currentUser && <TeacherReminderBanner />}
           <PrivateTutorCard />
         </aside>
       </div>

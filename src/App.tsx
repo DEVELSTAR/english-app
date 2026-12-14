@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
+import FloatingDock from './components/FloatingDock';
 import Footer from './components/Footer';
 import { Loader2 } from 'lucide-react';
 
@@ -81,10 +82,19 @@ export default function App() {
         {!isAdminRoute && <Navbar />}
 
         <Routes>
-          {/* Public & Student Routes */}
-          <Route path="/" element={<HomePage />} />
+          {/* Auth Routes (Public for logged-out users) */}
           <Route path="/auth/sign-in" element={<SignInPage />} />
           <Route path="/auth/sign-up" element={<SignUpPage />} />
+
+          {/* Protected Student Routes */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <HomePage />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/lessons"
@@ -161,6 +171,7 @@ export default function App() {
         </Routes>
       </div>
 
+      {!isAdminRoute && <FloatingDock />}
       {!isAdminRoute && <Footer />}
     </div>
   );

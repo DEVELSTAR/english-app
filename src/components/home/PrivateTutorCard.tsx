@@ -207,29 +207,29 @@ export default function PrivateTutorCard() {
   ];
 
   return (
-    <section className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden flex flex-col">
+    <section className="bg-white rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-50 via-white to-brand-50/30 shrink-0">
+      <div className="p-4 sm:p-5 border-b-2 border-slate-900 flex items-center justify-between bg-mint-100 shrink-0">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-brand-500/20">
+            <div className="w-10 h-10 rounded-xl bg-brand-600 border-2 border-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-[0_2px_0_0_#0F172A]">
               🎓
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white ring-1 ring-emerald-500/30" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-mint-500 border-2 border-slate-900" />
           </div>
 
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+              <h2 className="font-display text-sm sm:text-base font-black text-slate-900 leading-tight">
                 Private AI Tutor
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Online 24/7
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black bg-white text-slate-900 border-2 border-slate-900">
+                <span className="w-1.5 h-1.5 rounded-full bg-mint-500 animate-pulse" />
+                24/7
               </span>
             </div>
-            <p className="text-xs text-slate-500 mt-0.5 leading-none">
-              Your personal English speaking coach • Ask questions or practice dialogues
+            <p className="text-[11px] font-bold text-slate-700 mt-0.5 leading-none">
+              1-on-1 speaking coach • English or Hinglish
             </p>
           </div>
         </div>
@@ -238,27 +238,27 @@ export default function PrivateTutorCard() {
           <button
             type="button"
             onClick={handleClearHistory}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/60 rounded-xl transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-coral-600 bg-white hover:bg-coral-50 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
             title="Clear private chat history"
             aria-label="Clear chat"
           >
             <Trash2 className="w-3.5 h-3.5" />
-            <span>Clear Chat</span>
+            <span className="hidden sm:inline">Clear</span>
           </button>
         )}
       </div>
 
       {/* Body: Authenticated Chat OR Guest Login CTA */}
       {!currentUser ? (
-        <div className="p-8 sm:p-12 text-center space-y-4 bg-gradient-to-b from-white to-slate-50">
-          <div className="w-14 h-14 rounded-3xl bg-brand-50 border border-brand-100 text-brand-600 flex items-center justify-center text-2xl mx-auto shadow-xs">
+        <div className="p-8 sm:p-10 text-center space-y-4 bg-white">
+          <div className="w-14 h-14 rounded-2xl bg-brand-100 border-2 border-slate-900 text-brand-600 flex items-center justify-center text-2xl mx-auto shadow-[0_3px_0_0_#0F172A]">
             ✨
           </div>
           <div className="max-w-md mx-auto space-y-2">
-            <h3 className="text-base sm:text-lg font-black text-slate-900">
+            <h3 className="font-display text-base sm:text-lg font-black text-slate-900">
               Meet Akib Sir, Your 1-on-1 English Coach
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
               Sign in to practice speaking anytime, get immediate grammatical corrections, translate Hindi thoughts into fluent English, and build natural confidence.
             </p>
           </div>
@@ -266,14 +266,14 @@ export default function PrivateTutorCard() {
           <div className="flex items-center justify-center gap-3 pt-2">
             <Link
               to="/auth/sign-in"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-brand-600 text-white font-bold text-xs shadow-md shadow-brand-500/20 hover:bg-brand-700 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-black text-xs tactile-btn hover:bg-brand-500"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign In to Chat</span>
             </Link>
             <Link
               to="/auth/sign-up"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-900 font-black text-xs tactile-btn hover:bg-slate-200"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Join Free</span>
@@ -417,7 +417,7 @@ export default function PrivateTutorCard() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-white border-t border-slate-200/80 space-y-2 shrink-0">
+          <div className="p-3 bg-slate-50 border-t-2 border-slate-900 space-y-2 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -429,10 +429,10 @@ export default function PrivateTutorCard() {
               <button
                 type="button"
                 onClick={toggleRecording}
-                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border ${
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none ${
                   isRecording
-                    ? 'bg-rose-500 text-white border-rose-600 animate-pulse'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border-slate-200'
+                    ? 'bg-coral-500 text-white animate-pulse'
+                    : 'bg-white hover:bg-slate-100 text-slate-900'
                 }`}
                 title={isRecording ? 'Stop Recording' : 'Speak via Microphone'}
                 aria-label="Microphone"
@@ -447,14 +447,14 @@ export default function PrivateTutorCard() {
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask Akib Sir in English or Hinglish..."
                 disabled={isLoading}
-                className="flex-1 bg-slate-50 border border-slate-200/90 rounded-2xl px-3.5 py-2 sm:py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition"
+                className="flex-1 bg-white border-2 border-slate-900 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition"
               />
 
               {/* Send Button */}
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-brand-600 hover:bg-brand-700 disabled:opacity-40 text-white flex items-center justify-center transition cursor-pointer shadow-xs shrink-0"
+                className="w-10 h-10 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:opacity-40 text-white border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none flex items-center justify-center transition cursor-pointer shrink-0"
                 aria-label="Send message"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

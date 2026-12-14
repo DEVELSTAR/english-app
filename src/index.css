@@ -8,32 +8,43 @@
   }
 
   body {
-    @apply bg-[#FAF7F2] text-[#18181B] antialiased font-sans;
+    @apply bg-[#F4F6FB] text-slate-900 antialiased font-sans;
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 24px 24px;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Custom Warm Scrollbars */
+  /* Custom Crisp Scrollbars */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #d6cec0;
+    background: #CBD5E1;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a89f91;
+    background: #94A3B8;
   }
 }
 
 @layer components {
-  .editorial-card {
-    @apply bg-[#FFFDF9] border border-[#E5DDD0] rounded-3xl shadow-[0_2px_10px_rgba(24,24,27,0.03)];
+  .bento-card {
+    @apply bg-white border-2 border-slate-900 rounded-3xl shadow-[0_4px_0_0_#0F172A] transition-all duration-150;
+  }
+  .bento-card-soft {
+    @apply bg-white border-2 border-slate-200 rounded-3xl shadow-[0_4px_0_0_#E2E8F0] transition-all duration-150;
+  }
+  .bento-interactive {
+    @apply hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#0F172A] active:translate-y-[2px] active:shadow-[0_2px_0_0_#0F172A];
   }
   .tactile-btn {
-    @apply border-b-[3px] active:border-b active:translate-y-[2px] transition-all;
+    @apply border-2 border-slate-900 shadow-[0_3px_0_0_#0F172A] hover:-translate-y-[1px] hover:shadow-[0_4px_0_0_#0F172A] active:translate-y-[2px] active:shadow-none transition-all font-extrabold;
+  }
+  .tactile-pill {
+    @apply border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition-all;
   }
 }
