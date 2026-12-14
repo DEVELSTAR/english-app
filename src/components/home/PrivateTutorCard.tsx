@@ -5,6 +5,7 @@ import { getProfileIconMeta } from '../../lib/profileIcons';
 import { api } from '../../services/api';
 import { LessonChatMessage } from '../../types/database';
 import { MarkdownContent } from '../common/MarkdownContent';
+import { formatTimeAgo } from '../../lib/dateUtils';
 import {
   speakText,
   stopSpeaking,
@@ -22,6 +23,9 @@ import {
   Loader2,
   Bot,
   Database,
+  MessageSquarePlus,
+  History,
+  ArrowLeft,
   LogIn,
   UserPlus,
 } from 'lucide-react';
@@ -31,6 +35,8 @@ export default function PrivateTutorCard() {
   const userIconMeta = getProfileIconMeta(currentUser?.profile_icon);
 
   const [messages, setMessages] = useState<LessonChatMessage[]>([]);
+  const [allHistory, setAllHistory] = useState<LessonChatMessage[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isHistoryLoading, setIsHistoryLoading] = useState(false);
@@ -50,6 +56,7 @@ export default function PrivateTutorCard() {
       try {
         const history = await api.getPrivateChatHistory();
         setMessages(history || []);
+        setAllHistory(history || []);
       } catch (err) {
         // ignore
       } finally {
@@ -110,11 +117,74 @@ export default function PrivateTutorCard() {
     }
   };
 
+  const handleNewChat = () => {
+    setShowHistory(false);
+    setMessages([]);
+    setInputValue('');
+    stopSpeaking();
+    setSpeakingMessageId(null);
+  };
+
+  const handleToggleHistory = async () => {
+    const next = !showHistory;
+    setShowHistory(next);
+    if (next) {
+      setIsHistoryLoading(true);
+      try {
+        const history = await api.getPrivateChatHistory();
+        setAllHistory(history || []);
+      } catch {
+        // ignore
+      } finally {
+        setIsHistoryLoading(false);
+      }
+    }
+  };
+
+  const chatSessions = React.useMemo(() => {
+    if (!allHistory.length) return [];
+    const sessions: { id: number; title: string; updatedAt: string; items: LessonChatMessage[] }[] = [];
+    let current: LessonChatMessage[] = [];
+    const GAP_MS = 30 * 60 * 1000;
+
+    for (const msg of allHistory) {
+      if (current.length > 0) {
+        const prevTime = new Date(current[current.length - 1].created_at).getTime();
+        const currTime = new Date(msg.created_at).getTime();
+        if (!Number.isNaN(prevTime) && !Number.isNaN(currTime) && currTime - prevTime > GAP_MS) {
+          const firstUser = current.find((m) => m.role === 'user');
+          sessions.push({
+            id: current[0].id,
+            title: firstUser?.content || current[0].content || 'Conversation',
+            updatedAt: current[current.length - 1].created_at,
+            items: current,
+          });
+          current = [];
+        }
+      }
+      current.push(msg);
+    }
+
+    if (current.length > 0) {
+      const firstUser = current.find((m) => m.role === 'user');
+      sessions.push({
+        id: current[0].id,
+        title: firstUser?.content || current[0].content || 'Conversation',
+        updatedAt: current[current.length - 1].created_at,
+        items: current,
+      });
+    }
+
+    return sessions.reverse();
+  }, [allHistory]);
+
   const handleClearHistory = async () => {
     if (!window.confirm('Are you sure you want to clear your private tutor chat history?')) return;
     try {
       await api.clearPrivateChatHistory();
       setMessages([]);
+      setAllHistory([]);
+      setShowHistory(false);
       stopSpeaking();
       setSpeakingMessageId(null);
     } catch (err: any) {
@@ -225,10 +295,6 @@ export default function PrivateTutorCard() {
               <h2 className="font-display text-sm sm:text-base font-black text-slate-900 leading-tight">
                 AI Study Assistant
               </h2>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-black bg-white text-slate-900 border-2 border-slate-900">
-                <span className="w-1.5 h-1.5 rounded-full bg-mint-500 animate-pulse" />
-                DB Read-Only
-              </span>
             </div>
             <p className="text-[11px] font-bold text-slate-700 mt-0.5 leading-none">
               Speaking coach • Lesson queries • MCQ generator
@@ -236,17 +302,48 @@ export default function PrivateTutorCard() {
           </div>
         </div>
 
-        {currentUser && messages.length > 0 && (
-          <button
-            type="button"
-            onClick={handleClearHistory}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-coral-600 bg-white hover:bg-coral-50 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
-            title="Clear private chat history"
-            aria-label="Clear chat"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Clear</span>
-          </button>
+        {currentUser && (
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleHistory}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer ${
+                showHistory
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-white hover:bg-slate-100 text-slate-900'
+              }`}
+              title="View past chat history"
+              aria-label="Chat history"
+            >
+              <History className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">History</span>
+            </button>
+
+            {messages.length > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={handleNewChat}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-slate-900 bg-white hover:bg-slate-100 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
+                  title="Start a fresh conversation"
+                  aria-label="New chat"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-600" />
+                  <span className="hidden sm:inline">New Chat</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleClearHistory}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-coral-600 bg-white hover:bg-coral-50 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
+                  title="Clear private chat history"
+                  aria-label="Clear chat"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Clear</span>
+                </button>
+              </>
+            )}
+          </div>
         )}
       </div>
 
@@ -280,6 +377,63 @@ export default function PrivateTutorCard() {
               <UserPlus className="w-3.5 h-3.5" />
               <span>Join Free</span>
             </Link>
+          </div>
+        </div>
+      ) : showHistory ? (
+        <div className="flex flex-col h-[480px] sm:h-[520px] bg-slate-50/40">
+          <div className="px-4 py-3 border-b-2 border-slate-200 bg-white flex items-center justify-between shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowHistory(false)}
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 hover:text-brand-600 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Chat</span>
+            </button>
+            {allHistory.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMessages(allHistory);
+                  setShowHistory(false);
+                }}
+                className="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer"
+              >
+                Load All ({allHistory.length})
+              </button>
+            )}
+          </div>
+
+          <div className="flex-1 p-4 overflow-y-auto space-y-2.5">
+            {isHistoryLoading ? (
+              <div className="py-16 text-center text-slate-400 flex items-center justify-center gap-2">
+                <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
+                <span className="text-xs font-semibold">Loading chat history...</span>
+              </div>
+            ) : chatSessions.length === 0 ? (
+              <div className="py-16 text-center space-y-2">
+                <p className="text-xs font-bold text-slate-700">No saved conversations yet</p>
+                <p className="text-[11px] text-slate-500">Start chatting with Akib Sir and your sessions will appear here.</p>
+              </div>
+            ) : (
+              chatSessions.map((session) => (
+                <button
+                  key={session.id}
+                  type="button"
+                  onClick={() => {
+                    setMessages(session.items);
+                    setShowHistory(false);
+                  }}
+                  className="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-brand-50 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer space-y-1"
+                >
+                  <p className="text-xs font-extrabold text-slate-900 line-clamp-1">{session.title}</p>
+                  <div className="flex items-center justify-between text-[10px] font-bold text-slate-500">
+                    <span>{session.items.length} {session.items.length === 1 ? 'message' : 'messages'}</span>
+                    <span>{formatTimeAgo(session.updatedAt)}</span>
+                  </div>
+                </button>
+              ))
+            )}
           </div>
         </div>
       ) : (
