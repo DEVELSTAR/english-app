@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getProfileIconMeta } from '../../lib/profileIcons';
 import { api } from '../../services/api';
-import { LessonChatMessage } from '../../types/database';
+import { LessonChatMessage, ChatSession } from '../../types/database';
 import { MarkdownContent } from '../common/MarkdownContent';
 import { formatTimeAgo } from '../../lib/dateUtils';
 import {
@@ -35,7 +35,8 @@ export default function PrivateTutorCard() {
   const userIconMeta = getProfileIconMeta(currentUser?.profile_icon);
 
   const [messages, setMessages] = useState<LessonChatMessage[]>([]);
-  const [allHistory, setAllHistory] = useState<LessonChatMessage[]>([]);
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<number | null>(null);
   const [showHistory, setShowHistory] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -47,23 +48,31 @@ export default function PrivateTutorCard() {
   const recorderRef = useRef<AudioRecorder | null>(null);
   const recognizerRef = useRef<LiveSpeechRecognizer | null>(null);
 
-  // Load chat history if authenticated
+  // Load latest chat session on mount if authenticated
   useEffect(() => {
     if (!currentUser) return;
 
-    async function loadHistory() {
+    async function loadLatestSession() {
       setIsHistoryLoading(true);
       try {
-        const history = await api.getPrivateChatHistory();
-        setMessages(history || []);
-        setAllHistory(history || []);
-      } catch (err) {
+        const sessionList = await api.getChatSessions();
+        setSessions(sessionList || []);
+        if (sessionList && sessionList.length > 0) {
+          const latest = sessionList[0];
+          setActiveSessionId(latest.id);
+          const msgs = await api.getChatSessionMessages(latest.id);
+          setMessages(msgs || []);
+        } else {
+          setActiveSessionId(null);
+          setMessages([]);
+        }
+      } catch {
         // ignore
       } finally {
         setIsHistoryLoading(false);
       }
     }
-    loadHistory();
+    loadLatestSession();
   }, [currentUser]);
 
   // Scroll to bottom of chat messages
@@ -91,9 +100,14 @@ export default function PrivateTutorCard() {
     try {
       const res = await api.sendAIChat({
         lesson_id: null, // Private general tutor mode
+        session_id: activeSessionId,
         messages: messages.map((m) => ({ role: m.role, content: m.content })),
         user_message: textToSend,
       });
+
+      if (res.session_id) {
+        setActiveSessionId(res.session_id);
+      }
 
       const aiMsg: LessonChatMessage = {
         id: Date.now() + 1,
@@ -119,6 +133,7 @@ export default function PrivateTutorCard() {
 
   const handleNewChat = () => {
     setShowHistory(false);
+    setActiveSessionId(null);
     setMessages([]);
     setInputValue('');
     stopSpeaking();
@@ -131,8 +146,8 @@ export default function PrivateTutorCard() {
     if (next) {
       setIsHistoryLoading(true);
       try {
-        const history = await api.getPrivateChatHistory();
-        setAllHistory(history || []);
+        const sessionList = await api.getChatSessions();
+        setSessions(sessionList || []);
       } catch {
         // ignore
       } finally {
@@ -141,49 +156,41 @@ export default function PrivateTutorCard() {
     }
   };
 
-  const chatSessions = React.useMemo(() => {
-    if (!allHistory.length) return [];
-    const sessions: { id: number; title: string; updatedAt: string; items: LessonChatMessage[] }[] = [];
-    let current: LessonChatMessage[] = [];
-    const GAP_MS = 30 * 60 * 1000;
+  const handleSelectSession = async (session: ChatSession) => {
+    setIsHistoryLoading(true);
+    try {
+      const msgs = await api.getChatSessionMessages(session.id);
+      setActiveSessionId(session.id);
+      setMessages(msgs || []);
+      setShowHistory(false);
+    } catch {
+      // ignore
+    } finally {
+      setIsHistoryLoading(false);
+    }
+  };
 
-    for (const msg of allHistory) {
-      if (current.length > 0) {
-        const prevTime = new Date(current[current.length - 1].created_at).getTime();
-        const currTime = new Date(msg.created_at).getTime();
-        if (!Number.isNaN(prevTime) && !Number.isNaN(currTime) && currTime - prevTime > GAP_MS) {
-          const firstUser = current.find((m) => m.role === 'user');
-          sessions.push({
-            id: current[0].id,
-            title: firstUser?.content || current[0].content || 'Conversation',
-            updatedAt: current[current.length - 1].created_at,
-            items: current,
-          });
-          current = [];
-        }
+  const handleDeleteSession = async (e: React.MouseEvent, sessionId: number) => {
+    e.stopPropagation();
+    try {
+      await api.deleteChatSession(sessionId);
+      setSessions((prev) => prev.filter((s) => s.id !== sessionId));
+      if (activeSessionId === sessionId) {
+        setActiveSessionId(null);
+        setMessages([]);
       }
-      current.push(msg);
+    } catch {
+      // ignore
     }
-
-    if (current.length > 0) {
-      const firstUser = current.find((m) => m.role === 'user');
-      sessions.push({
-        id: current[0].id,
-        title: firstUser?.content || current[0].content || 'Conversation',
-        updatedAt: current[current.length - 1].created_at,
-        items: current,
-      });
-    }
-
-    return sessions.reverse();
-  }, [allHistory]);
+  };
 
   const handleClearHistory = async () => {
-    if (!window.confirm('Are you sure you want to clear your private tutor chat history?')) return;
+    if (!window.confirm('Are you sure you want to clear all your private tutor chat history?')) return;
     try {
       await api.clearPrivateChatHistory();
       setMessages([]);
-      setAllHistory([]);
+      setSessions([]);
+      setActiveSessionId(null);
       setShowHistory(false);
       stopSpeaking();
       setSpeakingMessageId(null);
@@ -229,9 +236,14 @@ export default function PrivateTutorCard() {
           setIsLoading(true);
           const res = await api.sendAIChat({
             lesson_id: null,
+            session_id: activeSessionId,
             messages: messages.map((m) => ({ role: m.role, content: m.content })),
             audio_data: { base64: audio.base64, mimeType: audio.mimeType },
           });
+
+          if (res.session_id) {
+            setActiveSessionId(res.session_id);
+          }
 
           const aiMsg: LessonChatMessage = {
             id: Date.now() + 1,
@@ -258,7 +270,7 @@ export default function PrivateTutorCard() {
 
         const recognizer = new LiveSpeechRecognizer(
           (text) => setInputValue((prev) => (prev ? `${prev} ${text}` : text)),
-          () => {}
+          () => { }
         );
         recognizer.start();
         recognizerRef.current = recognizer;
@@ -307,11 +319,10 @@ export default function PrivateTutorCard() {
             <button
               type="button"
               onClick={handleToggleHistory}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer ${
-                showHistory
-                  ? 'bg-brand-600 text-white'
-                  : 'bg-white hover:bg-slate-100 text-slate-900'
-              }`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer ${showHistory
+                ? 'bg-brand-600 text-white'
+                : 'bg-white hover:bg-slate-100 text-slate-900'
+                }`}
               title="View past chat history"
               aria-label="Chat history"
             >
@@ -390,18 +401,9 @@ export default function PrivateTutorCard() {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Chat</span>
             </button>
-            {allHistory.length > 0 && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMessages(allHistory);
-                  setShowHistory(false);
-                }}
-                className="text-[11px] font-extrabold text-brand-600 hover:underline cursor-pointer"
-              >
-                Load All ({allHistory.length})
-              </button>
-            )}
+            <span className="text-[11px] font-extrabold text-slate-500">
+              {sessions.length} {sessions.length === 1 ? 'chat' : 'chats'}
+            </span>
           </div>
 
           <div className="flex-1 p-4 overflow-y-auto space-y-2.5">
@@ -410,28 +412,38 @@ export default function PrivateTutorCard() {
                 <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
                 <span className="text-xs font-semibold">Loading chat history...</span>
               </div>
-            ) : chatSessions.length === 0 ? (
+            ) : sessions.length === 0 ? (
               <div className="py-16 text-center space-y-2">
                 <p className="text-xs font-bold text-slate-700">No saved conversations yet</p>
                 <p className="text-[11px] text-slate-500">Start chatting with Akib Sir and your sessions will appear here.</p>
               </div>
             ) : (
-              chatSessions.map((session) => (
-                <button
+              sessions.map((session) => (
+                <div
                   key={session.id}
-                  type="button"
-                  onClick={() => {
-                    setMessages(session.items);
-                    setShowHistory(false);
-                  }}
-                  className="w-full text-left p-3.5 rounded-2xl bg-white hover:bg-brand-50 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer space-y-1"
+                  onClick={() => handleSelectSession(session)}
+                  className={`w-full text-left p-3.5 rounded-2xl border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer flex items-center justify-between gap-3 ${
+                    activeSessionId === session.id ? 'bg-brand-50' : 'bg-white hover:bg-brand-50'
+                  }`}
                 >
-                  <p className="text-xs font-extrabold text-slate-900 line-clamp-1">{session.title}</p>
-                  <div className="flex items-center justify-between text-[10px] font-bold text-slate-500">
-                    <span>{session.items.length} {session.items.length === 1 ? 'message' : 'messages'}</span>
-                    <span>{formatTimeAgo(session.updatedAt)}</span>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <p className="text-xs font-extrabold text-slate-900 line-clamp-1">{session.title}</p>
+                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
+                      <span>{session.message_count} {session.message_count === 1 ? 'message' : 'messages'}</span>
+                      <span>•</span>
+                      <span>{formatTimeAgo(session.updated_at)}</span>
+                    </div>
                   </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={(e) => handleDeleteSession(e, session.id)}
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-coral-600 hover:bg-coral-50 transition cursor-pointer shrink-0"
+                    title="Delete chat session"
+                    aria-label="Delete session"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               ))
             )}
           </div>
@@ -486,9 +498,8 @@ export default function PrivateTutorCard() {
                     className={`flex gap-2.5 items-start ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
                   >
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 shadow-2xs border border-slate-200/60 ${
-                        isUser ? userIconMeta.color : 'bg-brand-600 text-white'
-                      }`}
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 shadow-2xs border border-slate-200/60 ${isUser ? userIconMeta.color : 'bg-brand-600 text-white'
+                        }`}
                       title={isUser ? currentUser.name : 'Akib Sir'}
                     >
                       {isUser ? (
@@ -499,11 +510,10 @@ export default function PrivateTutorCard() {
                     </div>
 
                     <div
-                      className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs leading-relaxed ${
-                        isUser
-                          ? 'bg-brand-600 text-white shadow-xs'
-                          : 'bg-white text-slate-800 border border-slate-200/90 shadow-2xs'
-                      }`}
+                      className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs leading-relaxed ${isUser
+                        ? 'bg-brand-600 text-white shadow-xs'
+                        : 'bg-white text-slate-800 border border-slate-200/90 shadow-2xs'
+                        }`}
                     >
                       {isUser ? (
                         <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -593,11 +603,10 @@ export default function PrivateTutorCard() {
               <button
                 type="button"
                 onClick={toggleRecording}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none ${
-                  isRecording
-                    ? 'bg-coral-500 text-white animate-pulse'
-                    : 'bg-white hover:bg-slate-100 text-slate-900'
-                }`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none ${isRecording
+                  ? 'bg-coral-500 text-white animate-pulse'
+                  : 'bg-white hover:bg-slate-100 text-slate-900'
+                  }`}
                 title={isRecording ? 'Stop Recording' : 'Speak via Microphone'}
                 aria-label="Microphone"
               >

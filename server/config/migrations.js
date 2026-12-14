@@ -48,3 +48,62 @@ export async function ensureRevisionSchema() {
     console.error('[DB Schema] Migration notice:', err.message);
   }
 }
+
+/**
+ * Idempotently verifies and applies database schema migrations for Private AI Chat Sessions.
+ */
+export async function ensureChatSessionsSchema() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS chat_sessions (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_id INT NOT NULL,
+        title VARCHAR(255) NOT NULL DEFAULT 'New Chat',
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_chat_sessions_user (user_id, updated_at),
+        CONSTRAINT fk_chat_sessions_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    const [cols] = await pool.query(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'lesson_chat_messages'`
+    );
+    const existing = new Set(cols.map((c) => c.COLUMN_NAME));
+
+    if (!existing.has('session_id')) {
+      await pool.query('ALTER TABLE lesson_chat_messages ADD COLUMN session_id INT NULL AFTER lesson_id');
+      await pool.query('ALTER TABLE lesson_chat_messages ADD INDEX idx_chat_session (session_id)');
+      console.log('[DB Migration] Added session_id to lesson_chat_messages.');
+    }
+
+    // Clean up any temporary session_split marker rows
+    await pool.query("DELETE FROM lesson_chat_messages WHERE role = 'session_split' OR content = '__SESSION_SPLIT__'");
+
+    // Migrate any legacy unattached private chat messages into an initial chat_sessions row per user
+    const [legacyUsers] = await pool.query(
+      `SELECT DISTINCT user_id FROM lesson_chat_messages WHERE lesson_id IS NULL AND session_id IS NULL`
+    );
+    for (const row of legacyUsers) {
+      const [[firstUserMsg]] = await pool.query(
+        `SELECT content, created_at FROM lesson_chat_messages
+         WHERE user_id = ? AND lesson_id IS NULL AND session_id IS NULL AND role = 'user'
+         ORDER BY created_at ASC, id ASC LIMIT 1`,
+        [row.user_id]
+      );
+      const title = (firstUserMsg?.content || 'Previous Chat').slice(0, 80);
+      const [inserted] = await pool.query(
+        `INSERT INTO chat_sessions (user_id, title, created_at, updated_at) VALUES (?, ?, NOW(), NOW())`,
+        [row.user_id, title]
+      );
+      await pool.query(
+        `UPDATE lesson_chat_messages SET session_id = ? WHERE user_id = ? AND lesson_id IS NULL AND session_id IS NULL`,
+        [inserted.insertId, row.user_id]
+      );
+    }
+
+    console.log('[DB Schema] Chat sessions schema verified.');
+  } catch (err) {
+    console.error('[DB Schema] Chat sessions migration notice:', err.message);
+  }
+}

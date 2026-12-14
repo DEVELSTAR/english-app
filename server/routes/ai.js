@@ -89,7 +89,7 @@ let cachedModel = null;
 // AI Chat Endpoint
 router.post('/chat', requireAuth, async (req, res) => {
   try {
-    const { lesson_id, messages, user_message, audio_data } = req.body;
+    const { lesson_id, session_id, messages, user_message, audio_data } = req.body;
     const apiKey = getGeminiApiKey();
 
     if (!apiKey) {
@@ -221,20 +221,52 @@ Database & Quiz Rules:
       throw lastError || new Error('All Gemini model candidates failed to return a response.');
     }
 
-    // Persist messages to lesson_chat_messages (supports both lesson and private homepage chat)
+    // Persist messages to lesson_chat_messages (supports both lesson and private session-based chat)
+    let activeSessionId = null;
     try {
       const lid = lesson_id ? parseInt(lesson_id, 10) : null;
+
+      if (!lid) {
+        if (session_id) {
+          const parsedSid = parseInt(session_id, 10);
+          const [[owned]] = await pool.query(
+            'SELECT id, title FROM chat_sessions WHERE id = ? AND user_id = ?',
+            [parsedSid, req.user.id]
+          );
+          if (owned) {
+            activeSessionId = owned.id;
+            if (owned.title === 'New Chat' && user_message) {
+              await pool.query('UPDATE chat_sessions SET title = ?, updated_at = NOW() WHERE id = ?', [
+                user_message.trim().slice(0, 80),
+                activeSessionId,
+              ]);
+            } else {
+              await pool.query('UPDATE chat_sessions SET updated_at = NOW() WHERE id = ?', [activeSessionId]);
+            }
+          }
+        }
+
+        if (!activeSessionId) {
+          const title = (user_message ? user_message.trim() : 'Voice Practice').slice(0, 80) || 'New Chat';
+          const [created] = await pool.query(
+            'INSERT INTO chat_sessions (user_id, title, created_at, updated_at) VALUES (?, ?, NOW(), NOW())',
+            [req.user.id, title]
+          );
+          activeSessionId = created.insertId;
+        }
+      }
+
       if (user_message) {
         await pool.query(
-          `INSERT INTO lesson_chat_messages (lesson_id, user_id, role, content, created_at, updated_at)
-           VALUES (?, ?, 'user', ?, NOW(), NOW())`,
-          [lid, req.user.id, user_message]
+          `INSERT INTO lesson_chat_messages (lesson_id, session_id, user_id, role, content, created_at, updated_at)
+           VALUES (?, ?, ?, 'user', ?, NOW(), NOW())`,
+          [lid, activeSessionId, req.user.id, user_message]
         );
       }
       await pool.query(
-        `INSERT INTO lesson_chat_messages (lesson_id, user_id, role, content, created_at, updated_at)
-         VALUES (?, ?, 'model', ?, NOW(), NOW())`,
-        [lid, req.user.id, reply]
+        `INSERT INTO lesson_chat_messages (lesson_id, session_id, user_id, role, content, created_at, updated_at)
+         VALUES (?, ?, ?, 'model', ?, NOW(), NOW())`,
+        [lid, activeSessionId, req.user.id, reply]
       );
     } catch (dbErr) {
       console.error('Could not save chat message to DB:', dbErr);
@@ -253,18 +285,79 @@ Database & Quiz Rules:
         : 'Practiced voice speaking with Akib Sir',
     });
 
-    res.json({ reply, usedModel, dbUsed });
+    res.json({ reply, usedModel, dbUsed, session_id: activeSessionId });
   } catch (err) {
     console.error('AI chat endpoint error:', err);
     res.status(500).json({ error: err?.message || 'Failed to communicate with AI Tutor.' });
   }
 });
 
-// 2. Fetch Homepage Private Tutor Chat History
+// 2. List Homepage Private Tutor Chat Sessions
+router.get('/sessions', requireAuth, async (req, res) => {
+  try {
+    const [sessions] = await pool.query(
+      `SELECT s.id, s.title, s.created_at, s.updated_at, COUNT(m.id) AS message_count
+       FROM chat_sessions s
+       LEFT JOIN lesson_chat_messages m ON m.session_id = s.id AND m.lesson_id IS NULL
+       WHERE s.user_id = ?
+       GROUP BY s.id, s.title, s.created_at, s.updated_at
+       HAVING message_count > 0
+       ORDER BY s.updated_at DESC, s.id DESC`,
+      [req.user.id]
+    );
+    res.json(sessions);
+  } catch (err) {
+    console.error('Fetch private chat sessions error:', err);
+    res.status(500).json({ error: 'Failed to fetch chat sessions.' });
+  }
+});
+
+// 2b. Fetch Messages for a Specific Chat Session
+router.get('/sessions/:sessionId/messages', requireAuth, async (req, res) => {
+  try {
+    const sessionId = parseInt(req.params.sessionId, 10);
+    const [[session]] = await pool.query(
+      'SELECT id FROM chat_sessions WHERE id = ? AND user_id = ?',
+      [sessionId, req.user.id]
+    );
+    if (!session) {
+      return res.status(404).json({ error: 'Chat session not found.' });
+    }
+    const [messages] = await pool.query(
+      `SELECT id, role, content, audio_url, created_at
+       FROM lesson_chat_messages
+       WHERE session_id = ? AND user_id = ? AND lesson_id IS NULL
+       ORDER BY created_at ASC, id ASC`,
+      [sessionId, req.user.id]
+    );
+    res.json(messages);
+  } catch (err) {
+    console.error('Fetch session messages error:', err);
+    res.status(500).json({ error: 'Failed to fetch session messages.' });
+  }
+});
+
+// 2c. Delete a Specific Chat Session
+router.delete('/sessions/:sessionId', requireAuth, async (req, res) => {
+  try {
+    const sessionId = parseInt(req.params.sessionId, 10);
+    await pool.query('DELETE FROM lesson_chat_messages WHERE session_id = ? AND user_id = ?', [
+      sessionId,
+      req.user.id,
+    ]);
+    await pool.query('DELETE FROM chat_sessions WHERE id = ? AND user_id = ?', [sessionId, req.user.id]);
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Delete chat session error:', err);
+    res.status(500).json({ error: 'Failed to delete chat session.' });
+  }
+});
+
+// 2d. Legacy: Fetch All Homepage Private Tutor Chat History
 router.get('/history', requireAuth, async (req, res) => {
   try {
     const [messages] = await pool.query(
-      'SELECT id, role, content, audio_url, created_at FROM lesson_chat_messages WHERE user_id = ? AND lesson_id IS NULL ORDER BY created_at ASC',
+      'SELECT id, session_id, role, content, audio_url, created_at FROM lesson_chat_messages WHERE user_id = ? AND lesson_id IS NULL ORDER BY created_at ASC, id ASC',
       [req.user.id]
     );
     res.json(messages);
@@ -274,10 +367,11 @@ router.get('/history', requireAuth, async (req, res) => {
   }
 });
 
-// 3. Clear Homepage Private Tutor Chat History
+// 3. Clear All Homepage Private Tutor Chat History & Sessions
 router.delete('/history', requireAuth, async (req, res) => {
   try {
     await pool.query('DELETE FROM lesson_chat_messages WHERE user_id = ? AND lesson_id IS NULL', [req.user.id]);
+    await pool.query('DELETE FROM chat_sessions WHERE user_id = ?', [req.user.id]);
 
     res.locals.auditLogged = true;
     logAudit({

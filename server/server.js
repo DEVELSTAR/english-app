@@ -14,7 +14,7 @@ import aiRoutes, { getGeminiApiKey } from './routes/ai.js';
 import historyRoutes from './routes/history.js';
 import progressRoutes from './routes/progress.js';
 import { studentAuditMiddleware } from './utils/auditLogger.js';
-import { ensureRevisionSchema } from './config/migrations.js';
+import { ensureRevisionSchema, ensureChatSessionsSchema } from './config/migrations.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -96,4 +96,5 @@ app.listen(PORT, async () => {
   console.log(`[FluentEdge Server] Environment: ${process.env.NODE_ENV || 'development'}`);
   await testConnection();
   await ensureRevisionSchema();
+  await ensureChatSessionsSchema();
 });

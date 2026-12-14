@@ -92,7 +92,7 @@ const FORBIDDEN_SQL_REGEX =
   /\b(INSERT|UPDATE|DELETE|DROP|ALTER|TRUNCATE|CREATE|REPLACE|GRANT|REVOKE|RENAME|CALL|EXEC|EXECUTE|SET|SHOW|DESCRIBE|EXPLAIN|USE|LOCK|UNLOCK|INTO\s+OUTFILE|INTO\s+DUMPFILE|LOAD_FILE|BENCHMARK|SLEEP)\b/i;
 
 const FORBIDDEN_TABLES_REGEX =
-  /\b(users|activity_logs|notifications|note_shares|lesson_chat_messages|information_schema|mysql|performance_schema|sys)\b/i;
+  /\b(users|activity_logs|notifications|note_shares|lesson_chat_messages|chat_sessions|information_schema|mysql|performance_schema|sys)\b/i;
 
 export function validateReadOnlySql(rawSql) {
   if (!rawSql || typeof rawSql !== 'string') {

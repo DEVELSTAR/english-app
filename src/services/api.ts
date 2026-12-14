@@ -233,11 +233,16 @@ export const api = {
   getChatHistory: (lessonId: number) => request<any[]>(`/api/lessons/${lessonId}/chat`),
   clearChatHistory: (lessonId: number) => request<{ success: boolean }>(`/api/lessons/${lessonId}/chat`, { method: 'DELETE' }),
   getPrivateChatHistory: () => request<any[]>('/api/ai/history'),
+  getChatSessions: () => request<import('../types/database').ChatSession[]>('/api/ai/sessions'),
+  getChatSessionMessages: (sessionId: number) =>
+    request<import('../types/database').LessonChatMessage[]>(`/api/ai/sessions/${sessionId}/messages`),
+  deleteChatSession: (sessionId: number) =>
+    request<{ success: boolean }>(`/api/ai/sessions/${sessionId}`, { method: 'DELETE' }),
   clearPrivateChatHistory: () => request<{ success: boolean; message: string }>('/api/ai/history', { method: 'DELETE' }),
   deleteChatMessage: (messageId: number) =>
     request<{ success: boolean; message: string }>(`/api/ai/messages/${messageId}`, { method: 'DELETE' }),
-  sendAIChat: (data: { lesson_id?: number | null; messages: any[]; user_message?: string; audio_data?: any }) =>
-    request<{ reply: string; usedModel: string; dbUsed?: boolean }>('/api/ai/chat', {
+  sendAIChat: (data: { lesson_id?: number | null; session_id?: number | null; messages: any[]; user_message?: string; audio_data?: any }) =>
+    request<{ reply: string; usedModel: string; dbUsed?: boolean; session_id?: number | null }>('/api/ai/chat', {
       method: 'POST',
       body: JSON.stringify(data),
     }),

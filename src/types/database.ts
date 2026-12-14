@@ -288,6 +288,14 @@ export interface Note {
   can_delete?: boolean;
 }
 
+export interface ChatSession {
+  id: number;
+  title: string;
+  message_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface LessonChatMessage {
   id: number;
   role: 'user' | 'model' | 'assistant';
