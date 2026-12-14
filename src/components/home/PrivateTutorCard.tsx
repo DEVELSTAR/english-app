@@ -184,18 +184,19 @@ export default function PrivateTutorCard() {
     }
   };
 
-  const handleClearHistory = async () => {
-    if (!window.confirm('Are you sure you want to clear all your private tutor chat history?')) return;
+  const handleClearCurrentChat = async () => {
+    if (!window.confirm('Are you sure you want to delete this chat?')) return;
     try {
-      await api.clearPrivateChatHistory();
+      if (activeSessionId) {
+        await api.deleteChatSession(activeSessionId);
+        setSessions((prev) => prev.filter((s) => s.id !== activeSessionId));
+      }
       setMessages([]);
-      setSessions([]);
       setActiveSessionId(null);
-      setShowHistory(false);
       stopSpeaking();
       setSpeakingMessageId(null);
     } catch (err: any) {
-      alert(err.message || 'Failed to clear chat history.');
+      alert(err.message || 'Failed to delete current chat.');
     }
   };
 
@@ -308,9 +309,6 @@ export default function PrivateTutorCard() {
                 AI Study Assistant
               </h2>
             </div>
-            <p className="text-[11px] font-bold text-slate-700 mt-0.5 leading-none">
-              Speaking coach • Lesson queries • MCQ generator
-            </p>
           </div>
         </div>
 
@@ -344,10 +342,10 @@ export default function PrivateTutorCard() {
                 </button>
                 <button
                   type="button"
-                  onClick={handleClearHistory}
+                  onClick={handleClearCurrentChat}
                   className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-coral-600 bg-white hover:bg-coral-50 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
-                  title="Clear private chat history"
-                  aria-label="Clear chat"
+                  title="Delete current chat"
+                  aria-label="Clear current chat"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Clear</span>

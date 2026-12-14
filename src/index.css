@@ -149,6 +149,7 @@ html.dark .bg-amber-400 * {
 }
 
 /* Rich Dark Duotone Pastel Header Bands */
+html.dark .bg-brand-50 { background-color: rgba(79, 70, 229, 0.25) !important; }
 html.dark .bg-brand-100 { background-color: rgba(79, 70, 229, 0.22) !important; }
 html.dark .bg-mint-100 { background-color: rgba(16, 185, 129, 0.2) !important; }
 html.dark .bg-sky-100 { background-color: rgba(14, 165, 233, 0.2) !important; }

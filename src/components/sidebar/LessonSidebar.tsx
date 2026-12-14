@@ -68,7 +68,7 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
             <MessageSquare className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Discussion</span>
             {commentsCount > 0 && (
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-white/90 text-slate-900 border border-slate-900/20">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-900 !text-white">
                 {commentsCount}
               </span>
             )}
@@ -87,7 +87,7 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
             <FileText className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Notes</span>
             {notesCount > 0 && (
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-white/90 text-slate-900 border border-slate-900/20">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-900 !text-white">
                 {notesCount}
               </span>
             )}
