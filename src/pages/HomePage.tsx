@@ -67,8 +67,8 @@ export default function HomePage() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [progressMap, setProgressMap] = useState<Record<number, LessonCardProgress>>({});
   const [topClassmates, setTopClassmates] = useState<LeaderboardEntry[]>([]);
-  const [selectedSlug, setSelectedSlug] = useState<string>('all');
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedSlug, setSelectedSlug] = useState<string>('daily-classes');
+  const [activeIndex, setActiveIndex] = useState(2);
   const [isLoading, setIsLoading] = useState(true);
   const [spotlightPos, setSpotlightPos] = useState({ x: 50, y: 50, active: false });
 
@@ -85,12 +85,14 @@ export default function HomePage() {
           currentUser ? api.getLeaderboard().catch(() => null) : Promise.resolve(null),
         ]);
 
+        let loadedCategories: CategoryProgress[] = [];
         if (progressRes) {
           setProgressSummary(progressRes);
-          setCategoryProgressList(progressRes.categories);
+          loadedCategories = progressRes.categories;
+          setCategoryProgressList(loadedCategories);
         } else {
           const categoriesList = await api.getCategories().catch(() => []);
-          const guestCategoryProgress: CategoryProgress[] = categoriesList.map((c) => ({
+          loadedCategories = categoriesList.map((c) => ({
             id: c.id,
             name: c.name,
             slug: c.slug,
@@ -104,7 +106,17 @@ export default function HomePage() {
             percentage: 0,
             revisions_due_count: 0,
           }));
-          setCategoryProgressList(guestCategoryProgress);
+          setCategoryProgressList(loadedCategories);
+        }
+
+        if (loadedCategories.length > 0) {
+          const dailyCat =
+            loadedCategories.find(
+              (c) => c.slug === 'daily-classes' || c.name.toLowerCase().includes('daily')
+            ) ?? loadedCategories[0];
+          setSelectedSlug((prev) =>
+            loadedCategories.some((c) => c.slug === prev) ? prev : dailyCat.slug
+          );
         }
 
         setLessons(lessonsList || []);
@@ -122,8 +134,7 @@ export default function HomePage() {
   }, [currentUser]);
 
   const deckLessons = useMemo(() => {
-    if (selectedSlug === 'all') return lessons;
-    const cat = categoryProgressList.find((c) => c.slug === selectedSlug);
+    const cat = categoryProgressList.find((c) => c.slug === selectedSlug) ?? categoryProgressList[0];
     if (!cat) return lessons;
     return lessons.filter((l) => l.category_id === cat.id || l.category?.slug === cat.slug);
   }, [lessons, categoryProgressList, selectedSlug]);
@@ -137,8 +148,14 @@ export default function HomePage() {
   }, [lessons, progressMap]);
 
   useEffect(() => {
-    setActiveIndex(0);
-  }, [selectedSlug]);
+    if (deckLessons.length >= 3) {
+      setActiveIndex(2);
+    } else if (deckLessons.length === 2) {
+      setActiveIndex(1);
+    } else {
+      setActiveIndex(0);
+    }
+  }, [selectedSlug, deckLessons.length]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -186,18 +203,6 @@ export default function HomePage() {
       {/* 1. Top Category Pill Stream */}
       <div className="w-full flex items-center justify-center">
         <div className="inline-flex items-center gap-1.5 overflow-x-auto max-w-full p-1.5 rounded-full holo-panel">
-          <button
-            type="button"
-            onClick={() => setSelectedSlug('all')}
-            className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition cursor-pointer ${
-              selectedSlug === 'all'
-                ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 shadow-[0_0_20px_rgba(34,211,238,0.35)]'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-            }`}
-          >
-            All Stream ({lessons.length})
-          </button>
-
           {categoryProgressList.map((cat) => {
             const active = selectedSlug === cat.slug;
             return (
@@ -240,13 +245,12 @@ export default function HomePage() {
             <p className="font-display text-base font-bold text-slate-900 dark:text-white">
               No lessons in this stream yet
             </p>
-            <button
-              type="button"
-              onClick={() => setSelectedSlug('all')}
-              className="mt-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 text-xs font-bold cursor-pointer"
+            <Link
+              to="/lessons"
+              className="inline-block mt-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 text-xs font-bold"
             >
-              Show All Lessons
-            </button>
+              Browse All Lessons
+            </Link>
           </div>
         </div>
       ) : (
@@ -287,7 +291,7 @@ export default function HomePage() {
               if (Math.abs(offset) > 2) return null;
 
               const isCenter = offset === 0;
-              const isLatest = selectedSlug === 'all' && idx === 0;
+              const isLatest = idx === 0;
               const prog = progressMap[lesson.id];
               const requiresRev = prog?.requires_revision ?? (lesson.requires_revision !== false);
               const maxStages = prog?.max_stages ?? (requiresRev ? (lesson.revision_count || 4) : 1);
@@ -545,7 +549,7 @@ export default function HomePage() {
               / {String(deckLessons.length).padStart(2, '0')}
             </span>
             <Link
-              to={selectedSlug === 'all' ? '/lessons' : `/lessons?category=${selectedSlug}`}
+              to={selectedSlug ? `/lessons?category=${selectedSlug}` : '/lessons'}
               className="inline-flex items-center gap-1 text-brand-600 dark:text-cyan-300 font-bold hover:underline"
             >
               <span>GRID VIEW</span>
