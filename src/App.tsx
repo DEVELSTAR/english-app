@@ -75,7 +75,7 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white">
       <ScrollToTop />
 
       <div>

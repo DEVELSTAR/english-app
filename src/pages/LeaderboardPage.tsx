@@ -84,50 +84,50 @@ export default function LeaderboardPage() {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* 1. Hero Header & Personal Standing */}
-      <section className="relative overflow-hidden rounded-[2rem] bg-brand-600 text-white p-6 sm:p-8 border-2 border-slate-900 shadow-[0_6px_0_0_#0F172A]">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white p-6 sm:p-7 border border-white/20 shadow-xl shadow-brand-600/15">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-accent-400 text-slate-900 border-2 border-slate-900 text-[11px] font-black uppercase tracking-wider shadow-[0_2px_0_0_#0F172A]">
-              <Trophy className="w-3.5 h-3.5" />
+          <div className="space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider">
+              <Trophy className="w-3.5 h-3.5 text-mint-300" />
               <span>Class Competition</span>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-4xl font-black tracking-tight text-white">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Class Leaderboard
             </h1>
 
-            <p className="text-xs sm:text-sm text-brand-100 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-brand-100/90 leading-relaxed">
               Track your position, compare spaced-repetition reads with classmates, and climb to the top.
             </p>
           </div>
 
           {currentUserEntry && (
-            <div className="bg-white/15 backdrop-blur-md border-2 border-white/30 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0">
-              {renderAvatar(currentUserEntry, 'w-14 h-14 text-2xl border-2 border-slate-900')}
+            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0">
+              {renderAvatar(currentUserEntry, 'w-14 h-14 text-2xl border border-white/30')}
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-100">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-100">
                     Your Position
                   </span>
                   {currentUserRank === 1 ? (
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-accent-400 text-slate-900 border border-slate-900">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-400 text-slate-950">
                       Leading!
                     </span>
                   ) : readsGapToFirst > 0 ? (
-                    <span className="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-white text-slate-900">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white">
                       {readsGapToFirst} {readsGapToFirst === 1 ? 'read' : 'reads'} behind #1
                     </span>
                   ) : null}
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-white font-mono">
+                  <span className="text-3xl font-bold text-white font-mono">
                     {currentUserRank ? getOrdinal(currentUserRank) : '—'}
                   </span>
-                  <span className="text-xs text-brand-100 font-semibold">of {totalStudents} students</span>
+                  <span className="text-xs text-brand-100">of {totalStudents} students</span>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs font-extrabold text-accent-300">
+                <div className="flex items-center gap-3 text-xs font-semibold text-mint-300">
                   <span>{currentUserEntry.overall_percentage}% Mastery</span>
                   <span>•</span>
                   <span>{currentUserEntry.completed_reads} Reads</span>
@@ -137,8 +137,8 @@ export default function LeaderboardPage() {
           )}
         </div>
 
-        <div className="absolute -right-12 -bottom-12 w-48 h-48 bg-brand-500 rounded-full border-2 border-slate-900/15 pointer-events-none" />
-        <div className="absolute right-36 -top-14 w-32 h-32 bg-white/10 rounded-3xl rotate-12 pointer-events-none" />
+        <div className="absolute -right-12 -bottom-16 w-52 h-52 bg-mint-400/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute right-36 -top-14 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
       </section>
 
       {/* 2. Category Filter Pills */}
@@ -146,10 +146,10 @@ export default function LeaderboardPage() {
         <button
           type="button"
           onClick={() => setSelectedCategoryId(undefined)}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition cursor-pointer border-2 border-slate-900 ${
+          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
             selectedCategoryId === undefined
-              ? 'bg-slate-900 text-white shadow-[0_2px_0_0_#4F46E5]'
-              : 'bg-white text-slate-800 hover:bg-slate-100 shadow-[0_2px_0_0_#0F172A]'
+              ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white border-brand-500 shadow-md shadow-brand-600/20'
+              : 'glass-panel text-slate-700 dark:text-slate-200 hover:border-brand-400/50'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -161,10 +161,10 @@ export default function LeaderboardPage() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategoryId(cat.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition cursor-pointer border-2 border-slate-900 ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
               selectedCategoryId === cat.id
-                ? 'bg-brand-600 text-white shadow-[0_2px_0_0_#0F172A]'
-                : 'bg-white text-slate-800 hover:bg-slate-100 shadow-[0_2px_0_0_#0F172A]'
+                ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white border-brand-500 shadow-md shadow-brand-600/20'
+                : 'glass-panel text-slate-700 dark:text-slate-200 hover:border-brand-400/50'
             }`}
           >
             <span>{cat.icon || '📚'}</span>
@@ -187,15 +187,15 @@ export default function LeaderboardPage() {
           {/* 3. Class Highlights Strip */}
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {first && (
-              <div className="bg-accent-100 p-4 rounded-2xl border-2 border-slate-900 shadow-[0_3px_0_0_#0F172A] flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white border-2 border-slate-900 text-amber-600 flex items-center justify-center shrink-0">
+              <div className="glass-card p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-500 flex items-center justify-center shrink-0">
                   <Zap className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-600">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Top Mastery
                   </div>
-                  <div className="text-xs font-black text-slate-900 truncate">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     {first.name} • {first.overall_percentage}%
                   </div>
                 </div>
@@ -203,15 +203,15 @@ export default function LeaderboardPage() {
             )}
 
             {topNoteTaker && (
-              <div className="bg-sky-100 p-4 rounded-2xl border-2 border-slate-900 shadow-[0_3px_0_0_#0F172A] flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white border-2 border-slate-900 text-sky-600 flex items-center justify-center shrink-0">
+              <div className="glass-card p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-brand-500/15 border border-brand-500/25 text-brand-500 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-600">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Top Note-Taker
                   </div>
-                  <div className="text-xs font-black text-slate-900 truncate">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     {topNoteTaker.name} • {topNoteTaker.notes_count} Notes
                   </div>
                 </div>
@@ -219,15 +219,15 @@ export default function LeaderboardPage() {
             )}
 
             {mostActiveDiscusser && (
-              <div className="bg-mint-100 p-4 rounded-2xl border-2 border-slate-900 shadow-[0_3px_0_0_#0F172A] flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white border-2 border-slate-900 text-mint-600 flex items-center justify-center shrink-0">
+              <div className="glass-card p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-mint-500/15 border border-mint-500/25 text-mint-500 flex items-center justify-center shrink-0">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-slate-600">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Most Active in Discussion
                   </div>
-                  <div className="text-xs font-black text-slate-900 truncate">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
                     {mostActiveDiscusser.name} • {mostActiveDiscusser.comments_count} Comments
                   </div>
                 </div>
@@ -243,7 +243,7 @@ export default function LeaderboardPage() {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Crown className="w-5 h-5 text-amber-500" />
-                    <h2 className="font-serif text-lg font-bold text-[#18181B] tracking-tight">
+                    <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white tracking-tight">
                       Top Performers
                     </h2>
                   </div>
@@ -254,21 +254,21 @@ export default function LeaderboardPage() {
               {second && (
                 <div className="flex flex-col">
                   <div
-                    className={`bg-white rounded-t-2xl sm:rounded-t-3xl p-2.5 sm:p-5 border border-b-0 shadow-xs flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
+                    className={`glass-card rounded-b-none p-2.5 sm:p-5 border-b-0 flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
                       second.is_current_user
-                        ? 'border-brand-400 ring-2 ring-brand-100'
-                        : 'border-slate-200/90'
+                        ? 'border-brand-500/60 ring-2 ring-brand-500/20'
+                        : ''
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-extrabold border border-slate-200">
-                      <Medal className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-500" />
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-[10px] sm:text-[11px] font-bold border border-slate-200/80 dark:border-white/10">
+                      <Medal className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-slate-500 dark:text-slate-300" />
                       <span>2nd</span>
                     </span>
 
                     {renderAvatar(second, 'w-10 h-10 sm:w-14 sm:h-14 text-lg sm:text-2xl')}
 
                     <div className="w-full min-w-0">
-                      <h3 className="text-xs sm:text-base font-bold text-slate-900 truncate">
+                      <h3 className="text-xs sm:text-base font-bold text-slate-900 dark:text-white truncate">
                         {second.name}
                       </h3>
                       {second.is_current_user && (
@@ -278,23 +278,23 @@ export default function LeaderboardPage() {
                       )}
                     </div>
 
-                    <div className="w-full pt-1.5 sm:pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
+                    <div className="w-full pt-1.5 sm:pt-2 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
                       <div>
-                        <div className="font-black text-slate-800 font-mono text-xs sm:text-base">
+                        <div className="font-bold text-slate-900 dark:text-white font-mono text-xs sm:text-base">
                           {second.overall_percentage}%
                         </div>
                         <div className="hidden sm:block text-[10px] text-slate-400 font-semibold">Mastery</div>
                       </div>
-                      <div className="hidden sm:block h-6 w-px bg-slate-100" />
+                      <div className="hidden sm:block h-6 w-px bg-slate-200/70 dark:bg-white/10" />
                       <div>
-                        <div className="font-black text-brand-600 font-mono text-xs sm:text-base">
+                        <div className="font-bold text-brand-600 dark:text-brand-400 font-mono text-xs sm:text-base">
                           {second.completed_reads} <span className="sm:hidden text-[9px] font-semibold text-slate-400">reads</span>
                         </div>
                         <div className="hidden sm:block text-[10px] text-slate-400 font-semibold">Reads</div>
                       </div>
                     </div>
                   </div>
-                  <div className="flex h-7 sm:h-10 rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-slate-200 to-slate-300 border border-t-0 border-slate-300 items-center justify-center font-black font-mono text-slate-600 text-xs sm:text-sm">
+                  <div className="flex h-7 sm:h-10 rounded-b-2xl bg-slate-200/80 dark:bg-slate-800 border border-t-0 border-slate-300/80 dark:border-white/10 items-center justify-center font-bold font-mono text-slate-700 dark:text-slate-200 text-xs sm:text-sm">
                     #2
                   </div>
                 </div>
@@ -304,21 +304,21 @@ export default function LeaderboardPage() {
               {first && (
                 <div className="flex flex-col">
                   <div
-                    className={`bg-gradient-to-b from-amber-50 via-white to-white rounded-t-2xl sm:rounded-t-3xl p-3 sm:p-6 border-2 border-b-0 shadow-lg flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
+                    className={`glass-card rounded-b-none p-3 sm:p-6 border-b-0 bg-gradient-to-b from-amber-500/15 via-white/75 to-white/75 dark:from-amber-500/20 dark:via-slate-900/75 dark:to-slate-900/75 flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
                       first.is_current_user
-                        ? 'border-amber-400 ring-2 sm:ring-4 ring-amber-100'
-                        : 'border-amber-300'
+                        ? 'border-amber-400/70 ring-2 ring-amber-400/25'
+                        : 'border-amber-400/50'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500 text-white text-[10px] sm:text-[11px] font-extrabold shadow-xs">
+                    <span className="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-amber-500 text-slate-950 text-[10px] sm:text-[11px] font-bold shadow-xs">
                       <Crown className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                       <span>1st</span>
                     </span>
 
-                    {renderAvatar(first, 'w-12 h-12 sm:w-16 sm:h-16 text-xl sm:text-3xl ring-2 sm:ring-4 ring-amber-200')}
+                    {renderAvatar(first, 'w-12 h-12 sm:w-16 sm:h-16 text-xl sm:text-3xl ring-2 ring-amber-400/50')}
 
                     <div className="w-full min-w-0">
-                      <h3 className="text-xs sm:text-lg font-black text-slate-900 truncate">
+                      <h3 className="text-xs sm:text-lg font-bold text-slate-900 dark:text-white truncate">
                         {first.name}
                       </h3>
                       {first.is_current_user && (
@@ -328,23 +328,23 @@ export default function LeaderboardPage() {
                       )}
                     </div>
 
-                    <div className="w-full pt-1.5 sm:pt-3 border-t border-amber-100 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
+                    <div className="w-full pt-1.5 sm:pt-3 border-t border-amber-500/20 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
                       <div>
-                        <div className="font-black text-amber-600 font-mono text-sm sm:text-lg">
+                        <div className="font-bold text-amber-600 dark:text-amber-400 font-mono text-sm sm:text-lg">
                           {first.overall_percentage}%
                         </div>
-                        <div className="hidden sm:block text-[10px] text-slate-500 font-semibold">Mastery</div>
+                        <div className="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Mastery</div>
                       </div>
-                      <div className="hidden sm:block h-7 w-px bg-amber-100" />
+                      <div className="hidden sm:block h-7 w-px bg-amber-500/20" />
                       <div>
-                        <div className="font-black text-slate-900 font-mono text-xs sm:text-lg">
+                        <div className="font-bold text-slate-900 dark:text-white font-mono text-xs sm:text-lg">
                           {first.completed_reads} <span className="sm:hidden text-[9px] font-semibold text-slate-400">reads</span>
                         </div>
-                        <div className="hidden sm:block text-[10px] text-slate-500 font-semibold">Reads</div>
+                        <div className="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 font-semibold">Reads</div>
                       </div>
                     </div>
                   </div>
-                  <div className="flex h-11 sm:h-16 rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-amber-300 to-amber-400 border-2 border-t-0 border-amber-400 items-center justify-center font-black font-mono text-amber-950 text-sm sm:text-base shadow-md">
+                  <div className="flex h-11 sm:h-16 rounded-b-2xl bg-gradient-to-b from-amber-400 to-amber-500 border border-t-0 border-amber-400 items-center justify-center font-bold font-mono text-slate-950 text-sm sm:text-base shadow-md">
                     #1
                   </div>
                 </div>
@@ -354,13 +354,13 @@ export default function LeaderboardPage() {
               {third && (
                 <div className="flex flex-col">
                   <div
-                    className={`bg-white rounded-t-2xl sm:rounded-t-3xl p-2.5 sm:p-5 border border-b-0 shadow-xs flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
+                    className={`glass-card rounded-b-none p-2.5 sm:p-5 border-b-0 flex flex-col items-center text-center space-y-1.5 sm:space-y-3 ${
                       third.is_current_user
-                        ? 'border-brand-400 ring-2 ring-brand-100'
-                        : 'border-orange-200/80'
+                        ? 'border-brand-500/60 ring-2 ring-brand-500/20'
+                        : 'border-orange-400/30'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 text-[10px] sm:text-[11px] font-extrabold border border-orange-200">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-700 dark:text-orange-300 text-[10px] sm:text-[11px] font-bold border border-orange-500/25">
                       <Award className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-orange-500" />
                       <span>3rd</span>
                     </span>
@@ -368,7 +368,7 @@ export default function LeaderboardPage() {
                     {renderAvatar(third, 'w-10 h-10 sm:w-14 sm:h-14 text-lg sm:text-2xl')}
 
                     <div className="w-full min-w-0">
-                      <h3 className="text-xs sm:text-base font-bold text-slate-900 truncate">
+                      <h3 className="text-xs sm:text-base font-bold text-slate-900 dark:text-white truncate">
                         {third.name}
                       </h3>
                       {third.is_current_user && (
@@ -378,23 +378,23 @@ export default function LeaderboardPage() {
                       )}
                     </div>
 
-                    <div className="w-full pt-1.5 sm:pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
+                    <div className="w-full pt-1.5 sm:pt-2 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row items-center justify-around gap-0.5 text-xs">
                       <div>
-                        <div className="font-black text-slate-800 font-mono text-xs sm:text-base">
+                        <div className="font-bold text-slate-900 dark:text-white font-mono text-xs sm:text-base">
                           {third.overall_percentage}%
                         </div>
                         <div className="hidden sm:block text-[10px] text-slate-400 font-semibold">Mastery</div>
                       </div>
-                      <div className="hidden sm:block h-6 w-px bg-slate-100" />
+                      <div className="hidden sm:block h-6 w-px bg-slate-200/70 dark:bg-white/10" />
                       <div>
-                        <div className="font-black text-brand-600 font-mono text-xs sm:text-base">
+                        <div className="font-bold text-brand-600 dark:text-brand-400 font-mono text-xs sm:text-base">
                           {third.completed_reads} <span className="sm:hidden text-[9px] font-semibold text-slate-400">reads</span>
                         </div>
                         <div className="hidden sm:block text-[10px] text-slate-400 font-semibold">Reads</div>
                       </div>
                     </div>
                   </div>
-                  <div className="flex h-5 sm:h-7 rounded-b-2xl sm:rounded-b-3xl bg-gradient-to-b from-orange-200 to-orange-300 border border-t-0 border-orange-300 items-center justify-center font-black font-mono text-orange-900 text-[11px] sm:text-xs">
+                  <div className="flex h-5 sm:h-7 rounded-b-2xl bg-orange-400/25 dark:bg-orange-500/25 border border-t-0 border-orange-400/30 items-center justify-center font-bold font-mono text-orange-900 dark:text-orange-200 text-[11px] sm:text-xs">
                     #3
                   </div>
                 </div>
@@ -404,20 +404,20 @@ export default function LeaderboardPage() {
 
               {/* Full Standings Cards */}
               <section className="space-y-3">
-                <h2 className="font-serif text-lg font-bold text-[#18181B]">All Rankings</h2>
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">All Rankings</h2>
 
                 <div className="space-y-2.5">
                   {leaderboard.map((entry) => (
                     <div
                       key={entry.id}
-                      className={`bg-[#FFFDF9] rounded-2xl p-4 border-[1.5px] flex items-center justify-between gap-3 transition ${
+                      className={`glass-card p-4 flex items-center justify-between gap-3 ${
                         entry.is_current_user
-                          ? 'border-brand-500 ring-2 ring-brand-100'
-                          : 'border-[#E5DDD0] hover:border-[#18181B]/40'
+                          ? 'border-brand-500/60 ring-2 ring-brand-500/20'
+                          : ''
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-8 text-center font-black font-mono text-sm text-[#18181B] shrink-0">
+                        <div className="w-8 text-center font-bold font-mono text-sm text-slate-900 dark:text-white shrink-0">
                           {entry.rank === 1
                             ? '🥇'
                             : entry.rank === 2
@@ -429,20 +429,20 @@ export default function LeaderboardPage() {
                         {renderAvatar(entry, 'w-10 h-10 text-lg')}
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-[#18181B] truncate">{entry.name}</span>
+                            <span className="text-sm font-bold text-slate-900 dark:text-white truncate">{entry.name}</span>
                             {entry.is_current_user && (
                               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">
                                 You
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#71717A] font-mono truncate">
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono truncate">
                             {entry.completed_lessons}/{entry.total_lessons} mastered • {entry.notes_count} notes
                           </div>
                         </div>
                       </div>
 
-                      <div className="px-3 py-1.5 rounded-xl bg-[#F2ECE1] text-[#18181B] font-mono text-xs font-black shrink-0">
+                      <div className="px-3 py-1.5 rounded-xl bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/20 font-mono text-xs font-bold shrink-0">
                         {entry.overall_percentage}%
                       </div>
                     </div>

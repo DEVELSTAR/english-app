@@ -149,13 +149,13 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={handleToggle}
-        className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 flex items-center justify-center transition-all cursor-pointer border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none"
+        className="relative w-9 h-9 rounded-xl bg-slate-100/80 dark:bg-white/5 hover:bg-slate-200/70 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-all cursor-pointer border border-slate-200/70 dark:border-white/10"
         title="Notifications"
         aria-label="View notifications"
       >
         <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-coral-500 border-2 border-slate-900 text-white font-black text-[10px] flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-coral-500 text-white font-bold text-[10px] flex items-center justify-center shadow-sm">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -163,7 +163,7 @@ export default function NotificationBell() {
 
       {/* Desktop Popover */}
       {isOpen && (
-        <div className="hidden md:flex absolute right-0 top-full mt-2.5 w-96 max-h-[520px] bg-white rounded-2xl shadow-[0_6px_0_0_#0F172A] border-2 border-slate-900 z-50 flex-col overflow-hidden">
+        <div className="hidden md:flex absolute right-0 top-full mt-2.5 w-96 max-h-[520px] bg-[#ffffff] dark:bg-[#0f172a] border border-slate-200 dark:border-white/15 shadow-2xl rounded-2xl z-50 flex-col overflow-hidden">
           {/* Header */}
           <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
             <div className="flex items-center gap-2">
@@ -268,7 +268,7 @@ export default function NotificationBell() {
             />
             <div
               ref={mobileSheetRef}
-              className="fixed inset-x-3 top-[72px] max-h-[calc(100dvh-96px)] bg-white rounded-3xl shadow-[0_6px_0_0_#0F172A] border-2 border-slate-900 z-50 flex flex-col overflow-hidden"
+              className="fixed inset-x-3 top-[72px] max-h-[calc(100dvh-96px)] bg-[#ffffff] dark:bg-[#0f172a] border border-slate-200 dark:border-white/15 shadow-2xl rounded-2xl z-50 flex flex-col overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70 shrink-0">
                 <div className="flex items-center gap-2">

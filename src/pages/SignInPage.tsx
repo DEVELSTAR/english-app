@@ -41,67 +41,67 @@ export default function SignInPage() {
 
   return (
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-8 sm:py-12">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-[2rem] border-2 border-slate-900 shadow-[0_8px_0_0_#0F172A] overflow-hidden">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card overflow-hidden">
         {/* Left Showcase Panel */}
-        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-brand-600 text-white border-r-2 border-slate-900 relative overflow-hidden">
-          <div className="absolute -top-14 -right-14 w-48 h-48 bg-brand-500 rounded-full border-2 border-slate-900/15 pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-white/10 rounded-3xl rotate-12 pointer-events-none" />
+        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white relative overflow-hidden">
+          <div className="absolute -top-14 -right-14 w-56 h-56 bg-mint-400/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-white border-2 border-slate-900 text-brand-600 flex items-center justify-center font-display font-black text-lg shadow-[0_3px_0_0_#0F172A]">
+            <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
               FE
             </div>
             <div>
-              <p className="font-display text-base font-black tracking-tight">FluentEdge</p>
-              <p className="text-[11px] font-bold text-brand-100 uppercase tracking-widest">Fluency Studio</p>
+              <p className="font-display text-base font-bold tracking-tight">FluentEdge</p>
+              <p className="text-[11px] font-semibold text-brand-100/80 uppercase tracking-widest">Fluency Studio</p>
             </div>
           </div>
 
           <div className="relative z-10 space-y-6 my-8">
             <div className="space-y-2.5">
-              <span className="inline-flex items-center px-3 py-1 rounded-xl text-[11px] font-black bg-accent-400 border-2 border-slate-900 text-slate-900 shadow-[0_2px_0_0_#0F172A]">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold bg-mint-400/20 border border-mint-300/35 text-mint-200">
                 Daily Fluency System
               </span>
-              <h1 className="font-display text-3xl font-black tracking-tight leading-tight text-white">
+              <h1 className="font-display text-3xl font-bold tracking-tight leading-tight text-white">
                 Master Spoken English with Spaced Repetition.
               </h1>
-              <p className="text-sm text-brand-100 leading-relaxed font-medium">
+              <p className="text-sm text-brand-100/90 leading-relaxed">
                 Pick up right where you left off — complete your scheduled reads, practice in the class chatroom, and climb the leaderboard.
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 border-2 border-white/25">
-                <div className="w-8 h-8 rounded-xl bg-mint-400 border-2 border-slate-900 text-slate-900 flex items-center justify-center shrink-0 font-black text-xs">
+              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <div className="w-8 h-8 rounded-xl bg-mint-400 text-slate-950 flex items-center justify-center shrink-0 font-bold text-xs">
                   1–4
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold text-white">4-Stage Revision Engine</p>
-                  <p className="text-[11px] text-brand-100">Smart unlock timers keep every lesson fresh in your memory.</p>
+                  <p className="text-xs font-bold text-white">4-Stage Revision Engine</p>
+                  <p className="text-[11px] text-brand-100/80">Smart unlock timers keep every lesson fresh in your memory.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 border-2 border-white/25">
-                <div className="w-8 h-8 rounded-xl bg-accent-400 border-2 border-slate-900 text-slate-900 flex items-center justify-center shrink-0 font-black text-xs">
+              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <div className="w-8 h-8 rounded-xl bg-white/20 text-white flex items-center justify-center shrink-0 font-bold text-xs">
                   AI
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold text-white">Private AI Tutor &amp; Notes</p>
-                  <p className="text-[11px] text-brand-100">Practice sentences anytime and save personal or shared notes.</p>
+                  <p className="text-xs font-bold text-white">AI Study Assistant &amp; Notes</p>
+                  <p className="text-[11px] text-brand-100/80">Practice sentences, query lessons, and generate MCQs anytime.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 border-2 border-white/25">
-                <div className="w-8 h-8 rounded-xl bg-sky-300 border-2 border-slate-900 text-slate-900 flex items-center justify-center shrink-0 font-black text-xs">
+              <div className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15">
+                <div className="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 font-bold text-xs">
                   #1
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold text-white">Live Class Leaderboard</p>
-                  <p className="text-[11px] text-brand-100">Track daily word counts, reads, and rank with classmates.</p>
+                  <p className="text-xs font-bold text-white">Live Class Leaderboard</p>
+                  <p className="text-[11px] text-brand-100/80">Track daily word counts, reads, and rank with classmates.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <p className="relative z-10 text-[11px] font-bold text-brand-100">
+          <p className="relative z-10 text-[11px] font-medium text-brand-100/70">
             FluentEdge • Built for daily spoken English mastery
           </p>
         </div>
@@ -109,22 +109,22 @@ export default function SignInPage() {
         {/* Right Form Panel */}
         <div className="lg:col-span-6 p-7 sm:p-12 flex flex-col justify-center space-y-6">
           <div className="space-y-2">
-            <div className="lg:hidden w-11 h-11 rounded-2xl bg-brand-600 border-2 border-slate-900 text-white flex items-center justify-center font-display font-black text-lg shadow-[0_3px_0_0_#0F172A] mb-3">
+            <div className="lg:hidden w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-display font-bold text-base shadow-md mb-3">
               FE
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Welcome Back</h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium">Sign in to your FluentEdge account to continue learning.</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Welcome Back</h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sign in to your FluentEdge account to continue learning.</p>
           </div>
 
           {error && (
-            <div className="p-3.5 bg-coral-50 border-2 border-coral-500 text-coral-600 text-xs rounded-2xl font-extrabold">
+            <div className="p-3.5 bg-coral-500/10 border border-coral-500/30 text-coral-600 dark:text-coral-400 text-xs rounded-xl font-semibold">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-extrabold text-slate-800 mb-1.5">Email Address</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
               <div className="relative">
                 <input
                   type="email"
@@ -132,14 +132,14 @@ export default function SignInPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="aman@example.com"
-                  className="w-full pl-10 pr-4 py-3 text-xs font-semibold rounded-2xl border-2 border-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-950/60 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition font-mono"
                 />
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-slate-800 mb-1.5">Password</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -147,13 +147,13 @@ export default function SignInPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-3 text-xs font-semibold rounded-2xl border-2 border-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition font-mono"
+                  className="w-full pl-10 pr-11 py-2.5 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-950/60 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition font-mono"
                 />
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white transition cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   title={showPassword ? 'Hide password' : 'Show password'}
                 >
@@ -165,16 +165,16 @@ export default function SignInPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 bg-brand-600 hover:bg-brand-500 text-white text-xs rounded-2xl tactile-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Sign In to Dashboard</span>}
               {!isLoading && <ArrowRight className="w-4 h-4" />}
             </button>
           </form>
 
-          <div className="text-center text-xs text-slate-600 font-medium pt-4 border-t-2 border-slate-100">
+          <div className="text-center text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200/60 dark:border-white/10">
             <span>Don't have an account yet? </span>
-            <Link to="/auth/sign-up" className="font-black text-brand-600 hover:underline">
+            <Link to="/auth/sign-up" className="font-bold text-brand-600 dark:text-brand-400 hover:underline">
               Join Free
             </Link>
           </div>

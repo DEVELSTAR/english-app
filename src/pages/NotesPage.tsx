@@ -237,15 +237,15 @@ export default function NotesPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
         <div>
-          <span className="text-[11px] font-black uppercase tracking-widest text-sky-600">Study Notebook</span>
-          <h1 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-slate-900 flex items-center gap-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Study Notebook</span>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
             <span>Community &amp; Study Notes</span>
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-0.5 font-medium">
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Share sentences, phrases, grammar tips, and study notes with classmates.
           </p>
         </div>
-        <span className="text-xs text-slate-900 font-mono font-black self-start sm:self-center bg-sky-100 border-2 border-slate-900 px-3.5 py-1.5 rounded-xl shadow-[0_2px_0_0_#0F172A]">
+        <span className="text-xs text-brand-700 dark:text-brand-300 font-mono font-bold self-start sm:self-center bg-brand-500/15 border border-brand-500/25 px-3.5 py-1.5 rounded-full">
           {notes.length} {notes.length === 1 ? 'note' : 'notes'}
         </span>
       </div>
@@ -342,7 +342,7 @@ export default function NotesPage() {
           </Link>
         </div>
       ) : (
-        <div className="bg-white border-2 border-slate-900 rounded-3xl p-5 shadow-[0_4px_0_0_#0F172A] space-y-3.5">
+        <div className="glass-card p-5 space-y-3.5">
           <form onSubmit={handleCreateNote} className="space-y-3">
             <div>
               <textarea
@@ -626,7 +626,7 @@ export default function NotesPage() {
                     value={editContent}
                     onChange={(e) => setEditContent(e.target.value)}
                     required
-                    className="w-full min-h-[120px] rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-900 focus:border-slate-900 focus:ring-1 focus:ring-slate-900 resize-y leading-relaxed font-sans"
+                    className="w-full min-h-[120px] rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-slate-950/60 p-3.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:ring-1 focus:ring-brand-500 resize-y leading-relaxed font-sans"
                   />
 
                   {canDelete && (

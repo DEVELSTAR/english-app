@@ -292,35 +292,34 @@ export default function PrivateTutorCard() {
   ];
 
   return (
-    <section className="bg-white rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] overflow-hidden flex flex-col">
+    <section className="glass-card overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="p-4 sm:p-5 border-b-2 border-slate-900 flex items-center justify-between bg-mint-100 shrink-0">
+      <div className="p-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-brand-500/10 via-transparent to-mint-500/10 shrink-0">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <div className="w-10 h-10 rounded-xl bg-brand-600 border-2 border-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-[0_2px_0_0_#0F172A]">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-bold text-base shadow-md shadow-brand-600/20">
               🎓
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-mint-500 border-2 border-slate-900" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-500 ring-2 ring-white dark:ring-slate-900" />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-display text-sm sm:text-base font-black text-slate-900 leading-tight">
-                AI Study Assistant
-              </h2>
-            </div>
+            <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
+              AI Study Assistant
+            </h2>
           </div>
         </div>
 
         {currentUser && (
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={handleToggleHistory}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer ${showHistory
-                ? 'bg-brand-600 text-white'
-                : 'bg-white hover:bg-slate-100 text-slate-900'
-                }`}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition cursor-pointer ${
+                showHistory
+                  ? 'bg-brand-600 text-white border-brand-500 shadow-sm shadow-brand-600/20'
+                  : 'bg-white/70 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10'
+              }`}
               title="View past chat history"
               aria-label="Chat history"
             >
@@ -333,17 +332,17 @@ export default function PrivateTutorCard() {
                 <button
                   type="button"
                   onClick={handleNewChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-slate-900 bg-white hover:bg-slate-100 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 rounded-xl transition cursor-pointer"
                   title="Start a fresh conversation"
                   aria-label="New chat"
                 >
-                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-600" />
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-500" />
                   <span className="hidden sm:inline">New Chat</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCurrentChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-extrabold text-coral-600 bg-white hover:bg-coral-50 border-2 border-slate-900 rounded-xl shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/20 border border-coral-500/20 rounded-xl transition cursor-pointer"
                   title="Delete current chat"
                   aria-label="Clear current chat"
                 >
@@ -358,15 +357,15 @@ export default function PrivateTutorCard() {
 
       {/* Body: Authenticated Chat OR Guest Login CTA */}
       {!currentUser ? (
-        <div className="p-8 sm:p-10 text-center space-y-4 bg-white">
-          <div className="w-14 h-14 rounded-2xl bg-brand-100 border-2 border-slate-900 text-brand-600 flex items-center justify-center text-2xl mx-auto shadow-[0_3px_0_0_#0F172A]">
+        <div className="p-8 sm:p-10 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-brand-500/15 border border-brand-500/25 text-brand-600 dark:text-brand-300 flex items-center justify-center text-2xl mx-auto">
             ✨
           </div>
           <div className="max-w-md mx-auto space-y-2">
-            <h3 className="font-display text-base sm:text-lg font-black text-slate-900">
+            <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
               Meet Akib Sir, Your 1-on-1 English Coach
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
               Sign in to practice speaking anytime, get immediate grammatical corrections, translate Hindi thoughts into fluent English, and build natural confidence.
             </p>
           </div>
@@ -374,14 +373,14 @@ export default function PrivateTutorCard() {
           <div className="flex items-center justify-center gap-3 pt-2">
             <Link
               to="/auth/sign-in"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white font-black text-xs tactile-btn hover:bg-brand-500"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-semibold text-xs shadow-md shadow-brand-600/20 hover:opacity-95 transition"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign In to Chat</span>
             </Link>
             <Link
               to="/auth/sign-up"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-900 font-black text-xs tactile-btn hover:bg-slate-200"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100/80 dark:bg-white/5 text-slate-800 dark:text-white font-semibold text-xs border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/70 transition"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Join Free</span>
@@ -389,30 +388,30 @@ export default function PrivateTutorCard() {
           </div>
         </div>
       ) : showHistory ? (
-        <div className="flex flex-col h-[480px] sm:h-[520px] bg-slate-50/40">
-          <div className="px-4 py-3 border-b-2 border-slate-200 bg-white flex items-center justify-between shrink-0">
+        <div className="flex flex-col h-[480px] sm:h-[520px] bg-slate-50/40 dark:bg-slate-950/20">
+          <div className="px-4 py-3 border-b border-slate-200/70 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 flex items-center justify-between shrink-0">
             <button
               type="button"
               onClick={() => setShowHistory(false)}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-800 hover:text-brand-600 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Chat</span>
             </button>
-            <span className="text-[11px] font-extrabold text-slate-500">
+            <span className="text-[11px] font-semibold text-slate-400">
               {sessions.length} {sessions.length === 1 ? 'chat' : 'chats'}
             </span>
           </div>
 
-          <div className="flex-1 p-4 overflow-y-auto space-y-2.5">
+          <div className="flex-1 p-4 overflow-y-auto space-y-2">
             {isHistoryLoading ? (
               <div className="py-16 text-center text-slate-400 flex items-center justify-center gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
+                <Loader2 className="w-5 h-5 animate-spin text-brand-500" />
                 <span className="text-xs font-semibold">Loading chat history...</span>
               </div>
             ) : sessions.length === 0 ? (
               <div className="py-16 text-center space-y-2">
-                <p className="text-xs font-bold text-slate-700">No saved conversations yet</p>
+                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">No saved conversations yet</p>
                 <p className="text-[11px] text-slate-500">Start chatting with Akib Sir and your sessions will appear here.</p>
               </div>
             ) : (
@@ -420,8 +419,10 @@ export default function PrivateTutorCard() {
                 <div
                   key={session.id}
                   onClick={() => handleSelectSession(session)}
-                  className={`w-full text-left p-3.5 rounded-2xl border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none transition cursor-pointer flex items-center justify-between gap-3 ${
-                    activeSessionId === session.id ? 'bg-brand-50' : 'bg-white hover:bg-brand-50'
+                  className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                    activeSessionId === session.id
+                      ? 'bg-brand-500/15 border-brand-500/40 dark:bg-brand-500/20'
+                      : 'bg-white/75 dark:bg-white/5 border-slate-200/70 dark:border-white/10 hover:border-brand-400/50'
                   }`}
                 >
                   <div className="min-w-0 flex-1 space-y-1">
@@ -589,7 +590,7 @@ export default function PrivateTutorCard() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-slate-50 border-t-2 border-slate-900 space-y-2 shrink-0">
+          <div className="p-3 bg-white/60 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-white/10 space-y-2 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -601,10 +602,11 @@ export default function PrivateTutorCard() {
               <button
                 type="button"
                 onClick={toggleRecording}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none ${isRecording
-                  ? 'bg-coral-500 text-white animate-pulse'
-                  : 'bg-white hover:bg-slate-100 text-slate-900'
-                  }`}
+                className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border ${
+                  isRecording
+                    ? 'bg-coral-500 text-white border-coral-400 animate-pulse'
+                    : 'bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10'
+                }`}
                 title={isRecording ? 'Stop Recording' : 'Speak via Microphone'}
                 aria-label="Microphone"
               >
@@ -618,14 +620,14 @@ export default function PrivateTutorCard() {
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask Akib Sir in English or Hinglish..."
                 disabled={isLoading}
-                className="flex-1 bg-white border-2 border-slate-900 rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition"
+                className="flex-1 bg-white/85 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition"
               />
 
               {/* Send Button */}
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="w-10 h-10 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:opacity-40 text-white border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A] active:translate-y-[1px] active:shadow-none flex items-center justify-center transition cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 disabled:opacity-40 text-white shadow-md shadow-brand-600/20 flex items-center justify-center transition cursor-pointer shrink-0"
                 aria-label="Send message"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}

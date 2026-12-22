@@ -85,55 +85,55 @@ export default function AdminDashboardPage() {
     <div className="space-y-8">
       {/* Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-brand-100 p-5 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] space-y-2">
-          <div className="flex items-center justify-between text-slate-700">
-            <span className="text-[11px] font-black uppercase tracking-wider">Total Lessons</span>
-            <div className="w-9 h-9 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center">
-              <BookOpen className="w-4 h-4 text-brand-600" />
+        <div className="glass-card p-5 space-y-2 bg-gradient-to-br from-brand-500/10 to-transparent">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Total Lessons</span>
+            <div className="w-9 h-9 rounded-xl bg-brand-500/15 border border-brand-500/25 flex items-center justify-center">
+              <BookOpen className="w-4 h-4 text-brand-500" />
             </div>
           </div>
-          <div className="font-display text-3xl font-black text-slate-900">{lessons.length}</div>
+          <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">{lessons.length}</div>
         </div>
 
         <Link
           to="/admin/categories"
-          className="bg-sky-100 p-5 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#0F172A] space-y-2 transition-all block group"
+          className="glass-card p-5 hover:-translate-y-0.5 hover:border-brand-400/50 space-y-2 transition-all block group bg-gradient-to-br from-sky-500/10 to-transparent"
         >
-          <div className="flex items-center justify-between text-slate-700">
-            <span className="text-[11px] font-black uppercase tracking-wider">Categories</span>
-            <div className="w-9 h-9 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center">
-              <FolderTree className="w-4 h-4 text-sky-600" />
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Categories</span>
+            <div className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center">
+              <FolderTree className="w-4 h-4 text-sky-500" />
             </div>
           </div>
-          <div className="font-display text-3xl font-black text-slate-900">{categoriesCount}</div>
+          <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">{categoriesCount}</div>
         </Link>
 
         <Link
           to="/admin/progress"
-          className="bg-mint-100 p-5 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#0F172A] space-y-2 transition-all block group"
+          className="glass-card p-5 hover:-translate-y-0.5 hover:border-mint-400/50 space-y-2 transition-all block group bg-gradient-to-br from-mint-500/10 to-transparent"
         >
-          <div className="flex items-center justify-between text-slate-700">
-            <span className="text-[11px] font-black uppercase tracking-wider">Students</span>
-            <div className="w-9 h-9 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center">
-              <Users className="w-4 h-4 text-mint-600" />
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Students</span>
+            <div className="w-9 h-9 rounded-xl bg-mint-500/15 border border-mint-500/25 flex items-center justify-center">
+              <Users className="w-4 h-4 text-mint-500" />
             </div>
           </div>
-          <div className="font-display text-3xl font-black text-slate-900">{studentsCount}</div>
+          <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">{studentsCount}</div>
         </Link>
 
-        <div className="bg-accent-100 p-5 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] space-y-2">
-          <div className="flex items-center justify-between text-slate-700">
-            <span className="text-[11px] font-black uppercase tracking-wider">Database</span>
-            <div className="w-9 h-9 rounded-xl bg-white border-2 border-slate-900 flex items-center justify-center">
-              <Shield className="w-4 h-4 text-amber-600" />
+        <div className="glass-card p-5 space-y-2 bg-gradient-to-br from-amber-500/10 to-transparent">
+          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider">Database</span>
+            <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center">
+              <Shield className="w-4 h-4 text-amber-500" />
             </div>
           </div>
-          <div className="font-display text-3xl font-black text-slate-900">MySQL</div>
+          <div className="font-display text-3xl font-bold text-slate-900 dark:text-white">MySQL</div>
         </div>
       </div>
 
       {/* Lessons Table Section */}
-      <div className="bg-white rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] overflow-hidden">
+      <div className="glass-card overflow-hidden">
         {/* Table Header Controls */}
         <div className="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

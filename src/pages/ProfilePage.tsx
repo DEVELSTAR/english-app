@@ -58,9 +58,9 @@ export default function ProfilePage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] font-black uppercase tracking-widest text-brand-600">Account</span>
-          <h1 className="font-display text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Student Profile &amp; Settings</h1>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Account</span>
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Student Profile &amp; Settings</h1>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
             Customize your learning avatar, manage your account credentials, and check your saved password.
           </p>
         </div>
@@ -82,26 +82,26 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Student ID Card Preview & Password Recovery */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="bg-white rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] overflow-hidden">
-            <div className="h-24 bg-brand-600 border-b-2 border-slate-900 relative">
-              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white border-2 border-slate-900 shadow-[0_3px_0_0_#0F172A] flex items-center justify-center text-3xl">
+          <div className="glass-card overflow-hidden">
+            <div className="h-24 bg-gradient-to-br from-brand-600 via-brand-700 to-mint-500 relative">
+              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white/95 dark:bg-slate-900 border border-white/60 dark:border-white/15 shadow-lg flex items-center justify-center text-3xl backdrop-blur-md">
                 {activeAvatar}
               </div>
             </div>
             <div className="pt-11 pb-6 px-6 space-y-3">
               <div>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-mint-100 text-slate-900 border-2 border-slate-900">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-mint-500/15 text-mint-700 dark:text-mint-300 border border-mint-500/25">
                   FluentEdge Student
                 </span>
-                <h2 className="font-display text-lg font-black text-slate-900 mt-2 truncate">{name || currentUser?.name || 'Student'}</h2>
-                <p className="text-xs font-mono font-semibold text-slate-500 truncate">{email || '—'}</p>
+                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white mt-2 truncate">{name || currentUser?.name || 'Student'}</h2>
+                <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">{email || '—'}</p>
               </div>
             </div>
           </div>
 
           {/* Current Saved Password Display (Plain Password Recovery) */}
           {currentUser?.plain_password && (
-            <div className="p-5 bg-white rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] space-y-3">
+            <div className="p-5 glass-card space-y-3">
               <div>
                 <span className="text-xs font-bold text-slate-900 block">Saved Plain Password</span>
                 <span className="text-[11px] text-slate-500">Quick recovery for your account</span>
@@ -134,8 +134,8 @@ export default function ProfilePage() {
         {/* Right Column: Settings Form */}
         <form onSubmit={handleSave} className="lg:col-span-8 space-y-6">
           {/* Avatar Picker */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] space-y-4">
-            <h3 className="font-display text-base font-black text-slate-900">Choose Your Avatar Icon</h3>
+          <div className="glass-card p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Choose Your Avatar Icon</h3>
             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
               {PROFILE_ICON_OPTIONS.map((opt) => {
                 const isSelected = selectedIcon === opt.id;
@@ -144,10 +144,10 @@ export default function ProfilePage() {
                     key={opt.id}
                     type="button"
                     onClick={() => setSelectedIcon(opt.id)}
-                    className={`flex flex-col items-center justify-center p-3 rounded-2xl border-2 transition cursor-pointer ${
+                    className={`flex flex-col items-center justify-center p-3 rounded-xl border transition cursor-pointer ${
                       isSelected
-                        ? 'border-slate-900 bg-brand-100 shadow-[0_3px_0_0_#0F172A] -translate-y-0.5'
-                        : 'border-slate-200 bg-slate-50 hover:border-slate-900 hover:bg-white'
+                        ? 'border-brand-500 bg-brand-500/15 shadow-sm ring-1 ring-brand-500/40'
+                        : 'border-slate-200/80 dark:border-white/10 bg-slate-50/60 dark:bg-white/5 hover:border-brand-400/50'
                     }`}
                   >
                     <span className="text-2xl mb-1">{opt.emoji}</span>
@@ -159,39 +159,39 @@ export default function ProfilePage() {
           </div>
 
           {/* Credentials Form */}
-          <div className="bg-white p-6 sm:p-8 rounded-3xl border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A] space-y-4">
-            <h3 className="font-display text-base font-black text-slate-900">Account Credentials</h3>
+          <div className="glass-card p-6 sm:p-8 space-y-4">
+            <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">Account Credentials</h3>
 
             <div>
-              <label className="block text-xs font-extrabold text-slate-800 mb-1.5">Full Name</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
               <div className="relative">
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 text-xs font-semibold rounded-2xl border-2 border-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition"
+                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition"
                 />
-                <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-slate-800 mb-1.5">Email Address</label>
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
               <div className="relative">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 text-xs font-semibold rounded-2xl border-2 border-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition font-mono"
                 />
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-extrabold text-slate-800 mb-1.5">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 New Password (leave blank to keep current)
               </label>
               <div className="relative">
@@ -200,9 +200,9 @@ export default function ProfilePage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password"
-                  className="w-full pl-10 pr-4 py-3 text-xs font-semibold rounded-2xl border-2 border-slate-900 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 transition font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 text-xs font-medium rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-slate-950/50 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition font-mono"
                 />
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
 
@@ -210,7 +210,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white text-xs rounded-2xl tactile-btn disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-md shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Save Changes</span>

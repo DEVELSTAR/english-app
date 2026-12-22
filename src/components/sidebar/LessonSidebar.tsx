@@ -37,21 +37,21 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
   };
 
   return (
-    <aside className="w-full rounded-3xl border-2 border-slate-900 bg-white shadow-[0_4px_0_0_#0F172A] overflow-hidden flex flex-col h-full lg:max-h-[calc(100vh-6rem)]">
-      {/* Sleek Tactile Tabs Header */}
-      <div className="p-2.5 bg-slate-100 border-b-2 border-slate-900 shrink-0">
+    <aside className="w-full glass-card overflow-hidden flex flex-col h-full lg:max-h-[calc(100vh-4rem)]">
+      {/* Glass Segmented Tabs Header */}
+      <div className="p-2.5 bg-slate-100/70 dark:bg-white/5 border-b border-slate-200/70 dark:border-white/10 shrink-0">
         <div className="grid grid-cols-3 gap-1.5 w-full">
           {/* Tab 1: Lesson AI Tutor */}
           <button
             type="button"
             onClick={() => handleTabChange('ai_tutor')}
-            className={`px-2.5 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'ai_tutor'
-                ? 'bg-brand-600 text-white border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A]'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white border-2 border-transparent'
+                ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-sm shadow-brand-600/20'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'ai_tutor' ? 'text-accent-300' : 'text-brand-600'}`} />
+            <Sparkles className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'ai_tutor' ? 'text-mint-300' : 'text-brand-500'}`} />
             <span className="truncate">AI Tutor</span>
           </button>
 
@@ -59,16 +59,22 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
           <button
             type="button"
             onClick={() => handleTabChange('discussion')}
-            className={`px-2.5 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'discussion'
-                ? 'bg-mint-500 text-slate-900 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A]'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white border-2 border-transparent'
+                ? 'bg-gradient-to-r from-mint-600 to-mint-500 text-white shadow-sm shadow-mint-600/20'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Discussion</span>
             {commentsCount > 0 && (
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-900 !text-white">
+              <span
+                className={`text-[10px] font-mono px-1.5 rounded-full ${
+                  activeTab === 'discussion'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200'
+                }`}
+              >
                 {commentsCount}
               </span>
             )}
@@ -78,16 +84,22 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
           <button
             type="button"
             onClick={() => handleTabChange('notes')}
-            className={`px-2.5 py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'notes'
-                ? 'bg-accent-400 text-slate-900 border-2 border-slate-900 shadow-[0_2px_0_0_#0F172A]'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white border-2 border-transparent'
+                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm shadow-amber-500/20'
+                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
             }`}
           >
             <FileText className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Notes</span>
             {notesCount > 0 && (
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-md bg-slate-900 !text-white">
+              <span
+                className={`text-[10px] font-mono px-1.5 rounded-full ${
+                  activeTab === 'notes'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-200'
+                }`}
+              >
                 {notesCount}
               </span>
             )}

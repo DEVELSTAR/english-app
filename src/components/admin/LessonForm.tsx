@@ -211,7 +211,7 @@ export default function LessonForm({ initialLesson = {}, isEditing = false }: Le
         </div>
 
         {/* Spaced Repetition & Revision Tracking Settings */}
-        <div className="p-4 rounded-2xl bg-brand-50/50 border border-brand-100 space-y-3.5">
+        <div className="p-4 rounded-2xl bg-brand-500/10 border border-brand-500/20 space-y-3.5">
           <div className="flex items-center justify-between">
             <div>
               <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">

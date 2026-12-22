@@ -62,35 +62,35 @@ export default function HomePage() {
   }, [currentUser]);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-      {/* Asymmetric Bento Grid Workspace */}
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {/* Main Studio Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Main Column: Featured Hero + Category Bento Cards */}
+        {/* Left Main Column: Featured Latest Class + Categories */}
         <div className="lg:col-span-8 space-y-6">
-          {/* Featured Latest Class Duotone Hero Card */}
-          <div className="relative overflow-hidden rounded-2xl bg-brand-600 text-white p-5 sm:p-6 border-2 border-slate-900 shadow-[0_4px_0_0_#0F172A]">
+          {/* Featured Latest Class Luminous Glass Card */}
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white p-5 sm:p-6 border border-white/20 shadow-xl shadow-brand-600/15">
             {latestLesson ? (
               <div className="relative z-10 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-accent-400 text-slate-900 border-2 border-slate-900 text-[10px] font-black uppercase tracking-wider shadow-[0_2px_0_0_#0F172A]">
-                    <Sparkles className="w-3 h-3" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
+                    <Sparkles className="w-3 h-3 text-mint-300" />
                     <span>Latest Class</span>
                   </span>
                   {latestLesson.category && (
-                    <span className="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/30 text-white text-[10px] font-extrabold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-white text-[10px] font-semibold backdrop-blur-sm">
                       {latestLesson.category.icon || '📚'} {latestLesson.category.name}
                     </span>
                   )}
-                  <span className="text-[11px] text-brand-100 font-mono font-bold">
+                  <span className="text-[11px] text-brand-100/80 font-mono">
                     • {formatLessonDisplayDate(latestLesson)}
                   </span>
                 </div>
 
-                <h2 className="font-display text-xl sm:text-2xl font-black tracking-tight leading-snug text-white">
+                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-snug text-white">
                   {latestLesson.title}
                 </h2>
 
-                <p className="text-xs text-brand-100 leading-relaxed max-w-2xl line-clamp-2 font-medium">
+                <p className="text-xs text-brand-100/90 leading-relaxed max-w-2xl line-clamp-2">
                   {latestLesson.topic ||
                     'Jump into today’s spoken English practice, master natural sentence patterns, and practice with Akib Sir.'}
                 </p>
@@ -98,39 +98,39 @@ export default function HomePage() {
                 <div className="pt-1">
                   <Link
                     to={`/lessons/${latestLesson.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mint-400 hover:bg-mint-300 text-slate-900 font-black text-xs tactile-btn group"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mint-400 hover:bg-mint-300 text-slate-950 font-bold text-xs shadow-lg shadow-mint-500/25 glass-btn group"
                   >
                     <span>Start Learning Now</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </Link>
                 </div>
               </div>
             ) : (
-              <div className="relative z-10 space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-accent-400 text-slate-900 border-2 border-slate-900 text-xs font-black">
-                  <Sparkles className="w-3.5 h-3.5" />
+              <div className="relative z-10 space-y-2.5">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider">
+                  <Sparkles className="w-3 h-3" />
                   <span>FluentEdge Academy</span>
                 </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-white">
+                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
                   Welcome to Your Learning Space
                 </h2>
-                <p className="text-xs sm:text-sm text-brand-100 leading-relaxed font-medium">
+                <p className="text-xs text-brand-100/90 leading-relaxed">
                   Explore the structured categories below to build daily fluency, master vocabulary, and practice conversations.
                 </p>
               </div>
             )}
 
-            {/* Geometric Bento Shapes */}
-            <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-brand-500 border-2 border-slate-900/20 pointer-events-none" />
-            <div className="absolute right-14 -top-12 w-28 h-28 rounded-3xl rotate-12 bg-white/10 border-2 border-white/15 pointer-events-none" />
+            {/* Ambient Mesh Orbs */}
+            <div className="absolute -right-12 -bottom-16 w-52 h-52 rounded-full bg-mint-400/20 blur-3xl pointer-events-none" />
+            <div className="absolute right-16 -top-16 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
           </div>
 
-          {/* Explore Categories Bento Grid */}
-          <section className="space-y-4">
+          {/* Categories Glass Grid */}
+          <section>
             {isLoading ? (
               <div className="py-16 text-center text-slate-500 flex items-center justify-center gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
-                <span className="text-xs font-bold">Loading categories...</span>
+                <Loader2 className="w-5 h-5 animate-spin text-brand-500" />
+                <span className="text-xs font-semibold">Loading categories...</span>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -146,8 +146,8 @@ export default function HomePage() {
           </section>
         </div>
 
-        {/* Right Rail: Private AI Tutor */}
-        <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+        {/* Right Rail: AI Study Assistant */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-6">
           <PrivateTutorCard />
         </aside>
       </div>
