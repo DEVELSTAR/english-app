@@ -3,6 +3,8 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import FloatingDock from './components/FloatingDock';
+import FloatingAiOrb from './components/home/FloatingAiOrb';
+import SpatialCanvas from './components/SpatialCanvas';
 import Footer from './components/Footer';
 import { Loader2 } from 'lucide-react';
 
@@ -75,10 +77,11 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white">
+    <div className="relative min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white">
+      <SpatialCanvas />
       <ScrollToTop />
 
-      <div>
+      <div className="relative z-10">
         {!isAdminRoute && <Navbar />}
 
         <Routes>
@@ -171,6 +174,7 @@ export default function App() {
         </Routes>
       </div>
 
+      {!isAdminRoute && <FloatingAiOrb />}
       {!isAdminRoute && <FloatingDock />}
       {!isAdminRoute && <Footer />}
     </div>

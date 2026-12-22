@@ -90,10 +90,10 @@ export default function AdminLayout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
                     active
-                      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
-                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100/80 dark:hover:bg-white/[0.06]'
+                      ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 shadow-[0_0_18px_rgba(6,182,212,0.3)]'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />

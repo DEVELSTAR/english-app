@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { Lesson } from '../types/database';
-import { formatISTDate, formatLessonDisplayDate } from '../lib/dateUtils';
+import { formatLessonDisplayDate } from '../lib/dateUtils';
 import LessonSidebar from '../components/sidebar/LessonSidebar';
 import StudentActions from '../components/lessons/StudentActions';
-import { ArrowLeft, ArrowRight, Calendar, BookOpen, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Loader2, Maximize2, Minimize2 } from 'lucide-react';
 
 export default function LessonDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -14,6 +14,24 @@ export default function LessonDetailPage() {
   const [previousLesson, setPreviousLesson] = useState<Pick<Lesson, 'id' | 'title' | 'lesson_date'> | null>(null);
   const [nextLesson, setNextLesson] = useState<Pick<Lesson, 'id' | 'title' | 'lesson_date'> | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [focusMode, setFocusMode] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setReadProgress(100);
+      } else {
+        setReadProgress(Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100))));
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [id, isLoading]);
 
   useEffect(() => {
     async function load() {
@@ -58,12 +76,18 @@ export default function LessonDetailPage() {
     );
   }
 
-  const isTopic = lesson.lesson_type === 1;
-
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {/* Live Reading Progress Laser */}
+      <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
+        <div
+          className="h-full bg-gradient-to-r from-cyan-400 via-brand-400 to-mint-400 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-all duration-150"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
       {/* Top Back Link & Glass Reading Header Card */}
-      <div className="glass-card p-5 sm:p-7 space-y-4">
+      <div className="holo-card p-5 sm:p-7 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={lesson.category ? `/lessons?category=${lesson.category.slug}` : '/lessons'}
@@ -74,7 +98,7 @@ export default function LessonDetailPage() {
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-brand-500/15 text-brand-700 dark:text-cyan-300 border border-brand-500/25">
               <span>{lesson.category?.icon || '📚'}</span>
               <span>{lesson.category?.name || 'Lesson'}</span>
             </span>
@@ -83,6 +107,20 @@ export default function LessonDetailPage() {
               <Calendar className="w-3 h-3" />
               <span>{formatLessonDisplayDate(lesson)}</span>
             </span>
+
+            <button
+              type="button"
+              onClick={() => setFocusMode((f) => !f)}
+              className={`hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                focusMode
+                  ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent'
+                  : 'bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10 hover:border-cyan-400/40'
+              }`}
+              title={focusMode ? 'Show Study Sidebar' : 'Expand Reading Theater'}
+            >
+              {focusMode ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+              <span>{focusMode ? 'Exit Focus' : 'Focus Mode'}</span>
+            </button>
           </div>
         </div>
 
@@ -105,7 +143,7 @@ export default function LessonDetailPage() {
       {/* Main Content Layout: Article on Left, 3-in-1 Study Sidebar on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Lesson Article */}
-        <article className="lg:col-span-7 glass-card p-6 sm:p-8 space-y-6">
+        <article className={`${focusMode ? 'lg:col-span-12 max-w-4xl mx-auto w-full' : 'lg:col-span-7'} holo-card p-6 sm:p-8 space-y-6`}>
           {/* Lesson Body */}
           <div
             className="prose prose-slate max-w-none text-slate-700 dark:text-slate-200 text-[15px] leading-relaxed
@@ -150,9 +188,11 @@ export default function LessonDetailPage() {
         </article>
 
         {/* Right Column: Permanently Open 3-in-1 Study Sidebar */}
-        <div className="lg:col-span-5 sticky top-20">
-          <LessonSidebar lesson={lesson} />
-        </div>
+        {!focusMode && (
+          <div className="lg:col-span-5 sticky top-20">
+            <LessonSidebar lesson={lesson} />
+          </div>
+        )}
       </div>
     </div>
   );

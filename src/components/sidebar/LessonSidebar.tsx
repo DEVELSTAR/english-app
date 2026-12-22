@@ -47,11 +47,11 @@ export default function LessonSidebar({ lesson }: LessonSidebarProps) {
             onClick={() => handleTabChange('ai_tutor')}
             className={`px-2.5 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === 'ai_tutor'
-                ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white shadow-sm shadow-brand-600/20'
+                ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.3)]'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/5'
             }`}
           >
-            <Sparkles className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'ai_tutor' ? 'text-mint-300' : 'text-brand-500'}`} />
+            <Sparkles className={`w-3.5 h-3.5 shrink-0 ${activeTab === 'ai_tutor' ? 'text-slate-950' : 'text-brand-500'}`} />
             <span className="truncate">AI Tutor</span>
           </button>
 

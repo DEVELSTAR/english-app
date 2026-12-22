@@ -28,9 +28,14 @@ import {
   ArrowLeft,
   LogIn,
   UserPlus,
+  X,
 } from 'lucide-react';
 
-export default function PrivateTutorCard() {
+interface PrivateTutorCardProps {
+  onClose?: () => void;
+}
+
+export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}) {
   const { currentUser } = useAuth();
   const userIconMeta = getProfileIconMeta(currentUser?.profile_icon);
 
@@ -292,20 +297,22 @@ export default function PrivateTutorCard() {
   ];
 
   return (
-    <section className="glass-card overflow-hidden flex flex-col">
+    <section className="holo-card overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="px-4 py-3.5 border-b border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between bg-zinc-50/70 dark:bg-white/[0.02] shrink-0">
+      <div className="px-4 py-3.5 border-b border-slate-200/70 dark:border-cyan-400/15 flex items-center justify-between bg-gradient-to-r from-cyan-500/10 via-transparent to-indigo-500/10 shrink-0">
         <div className="flex items-center gap-2.5">
           <div className="relative">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-brand-600/20">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-brand-500 to-indigo-600 text-slate-950 flex items-center justify-center font-bold text-sm shadow-[0_0_16px_rgba(6,182,212,0.35)]">
               🎓
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-500 ring-2 ring-white dark:ring-[#111114]" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-400 ring-2 ring-white dark:ring-[#0b1020] animate-pulse" />
           </div>
 
-          <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
-            AI Study Assistant
-          </h2>
+          <div className="flex items-center gap-2">
+            <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              AI Study Assistant
+            </h2>
+          </div>
         </div>
 
         {currentUser && (
@@ -313,10 +320,10 @@ export default function PrivateTutorCard() {
             <button
               type="button"
               onClick={handleToggleHistory}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition cursor-pointer ${
                 showHistory
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent'
-                  : 'bg-white dark:bg-white/[0.05] hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-200 border-zinc-200/80 dark:border-white/[0.08]'
+                  ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent shadow-[0_0_14px_rgba(34,211,238,0.35)]'
+                  : 'bg-white/70 dark:bg-white/[0.04] hover:bg-brand-500/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-cyan-400/20'
               }`}
               title="View past chat history"
               aria-label="Chat history"
@@ -330,17 +337,17 @@ export default function PrivateTutorCard() {
                 <button
                   type="button"
                   onClick={handleNewChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 bg-white dark:bg-white/[0.05] hover:bg-zinc-100 dark:hover:bg-white/10 border border-zinc-200/80 dark:border-white/[0.08] rounded-lg transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/[0.04] hover:bg-brand-500/10 border border-slate-200/80 dark:border-cyan-400/20 rounded-xl transition cursor-pointer"
                   title="Start a fresh conversation"
                   aria-label="New chat"
                 >
-                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-500" />
+                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-500 dark:text-cyan-400" />
                   <span className="hidden sm:inline">New</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCurrentChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/15 border border-coral-500/20 rounded-lg transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/15 border border-coral-500/20 rounded-xl transition cursor-pointer"
                   title="Delete current chat"
                   aria-label="Clear current chat"
                 >
@@ -348,6 +355,18 @@ export default function PrivateTutorCard() {
                   <span className="hidden sm:inline">Clear</span>
                 </button>
               </>
+            )}
+
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-1.5 rounded-xl bg-white/70 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/10 border border-slate-200/80 dark:border-cyan-400/20 text-slate-600 dark:text-slate-300 transition cursor-pointer"
+                title="Minimize AI Co-Pilot"
+                aria-label="Close AI Co-Pilot"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             )}
           </div>
         )}
@@ -386,7 +405,7 @@ export default function PrivateTutorCard() {
           </div>
         </div>
       ) : showHistory ? (
-        <div className="flex flex-col h-[480px] sm:h-[520px] bg-slate-50/40 dark:bg-slate-950/20">
+        <div className="flex flex-col h-[430px] sm:h-[470px] bg-slate-50/40 dark:bg-slate-950/20">
           <div className="px-4 py-3 border-b border-slate-200/70 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 flex items-center justify-between shrink-0">
             <button
               type="button"
@@ -446,7 +465,7 @@ export default function PrivateTutorCard() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col h-[480px] sm:h-[520px]">
+        <div className="flex flex-col h-[430px] sm:h-[470px]">
           {/* Scrollable Messages Thread */}
           <div ref={scrollContainerRef} className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/40">
             {isHistoryLoading ? (

@@ -82,9 +82,10 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Student ID Card Preview & Password Recovery */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="glass-card overflow-hidden">
-            <div className="h-24 bg-gradient-to-br from-brand-600 via-brand-700 to-mint-500 relative">
-              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white/95 dark:bg-slate-900 border border-white/60 dark:border-white/15 shadow-lg flex items-center justify-center text-3xl backdrop-blur-md">
+          <div className="holo-card overflow-hidden">
+            <div className="h-24 bg-[#050814] relative overflow-hidden">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_90%_0%,rgba(6,182,212,0.4),transparent),radial-gradient(ellipse_50%_70%_at_10%_100%,rgba(99,102,241,0.35),transparent)] pointer-events-none" />
+              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white/95 dark:bg-[#0b1020] border border-cyan-400/35 shadow-lg flex items-center justify-center text-3xl backdrop-blur-md">
                 {activeAvatar}
               </div>
             </div>

@@ -28,7 +28,7 @@ export default function FloatingDock() {
     <div className="fixed bottom-4 inset-x-0 z-40 flex md:hidden justify-center px-4 pointer-events-none">
       <nav
         aria-label="Mobile Navigation Dock"
-        className="pointer-events-auto w-full max-w-md flex items-center justify-between gap-1 bg-white/90 dark:bg-[#111114]/90 backdrop-blur-xl border border-zinc-200/80 dark:border-white/10 shadow-2xl rounded-2xl p-1.5"
+        className="pointer-events-auto w-full max-w-md flex items-center justify-between gap-1 holo-panel rounded-2xl p-1.5"
       >
         {tabs.map((tab) => {
           const active = tab.match(location.pathname);
@@ -37,10 +37,10 @@ export default function FloatingDock() {
             <Link
               key={tab.path}
               to={tab.path}
-              className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
                 active
-                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shadow-sm'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+                  ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 shadow-[0_0_20px_rgba(6,182,212,0.35)]'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Icon className="w-5 h-5 shrink-0" />

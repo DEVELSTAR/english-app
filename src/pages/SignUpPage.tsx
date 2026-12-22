@@ -32,8 +32,9 @@ export default function SignUpPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-8 sm:py-12">
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card overflow-hidden">
         {/* Left Showcase Panel */}
-        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-zinc-950 text-white relative overflow-hidden border-r border-white/[0.08]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_90%_0%,rgba(20,184,166,0.28),transparent),radial-gradient(ellipse_60%_60%_at_10%_100%,rgba(37,99,235,0.28),transparent)] pointer-events-none" />
+        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-[#050814] text-white relative overflow-hidden border-r border-cyan-400/15">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_75%_at_90%_0%,rgba(16,185,129,0.28),transparent),radial-gradient(ellipse_60%_60%_at_10%_100%,rgba(6,182,212,0.28),transparent)] pointer-events-none animate-pulse-glow" />
+          <div className="absolute -right-24 -top-24 w-72 h-72 rounded-full border border-mint-400/20 border-dashed animate-orbit-slow pointer-events-none" />
 
           <div className="relative z-10 flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
@@ -168,7 +169,7 @@ export default function SignUpPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-sm shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 bg-gradient-to-r from-cyan-400 to-mint-400 hover:brightness-110 text-slate-950 text-xs font-bold rounded-xl shadow-[0_0_24px_rgba(6,182,212,0.35)] holo-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Start Learning Free</span>}
               {!isLoading && <ArrowRight className="w-4 h-4" />}
