@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { Lesson, CategoryProgress } from '../types/database';
 import { formatLessonDisplayDate } from '../lib/dateUtils';
-import { Sparkles, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2, ArrowUpRight } from 'lucide-react';
 import CategoryPerformanceCard from '../components/home/CategoryPerformanceCard';
 import PrivateTutorCard from '../components/home/PrivateTutorCard';
 
@@ -62,75 +62,72 @@ export default function HomePage() {
   }, [currentUser]);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Main Studio Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Main Column: Featured Latest Class + Categories */}
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Main Column: Spotlight Latest Class + Category Grid */}
         <div className="lg:col-span-8 space-y-6">
-          {/* Featured Latest Class Luminous Glass Card */}
-          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white p-5 sm:p-6 border border-white/20 shadow-xl shadow-brand-600/15">
+          {/* Spotlight Latest Class Card */}
+          <div className="relative overflow-hidden rounded-2xl bg-zinc-950 dark:bg-[#111114] text-white p-6 sm:p-7 border border-zinc-800 dark:border-white/[0.08] shadow-xl shadow-zinc-950/10 dark:shadow-black/40">
+            {/* Subtle Ambient Azure/Teal Mesh */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_95%_0%,rgba(37,99,235,0.28),transparent),radial-gradient(ellipse_50%_50%_at_10%_100%,rgba(20,184,166,0.16),transparent)] pointer-events-none" />
+
             {latestLesson ? (
-              <div className="relative z-10 space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm">
-                    <Sparkles className="w-3 h-3 text-mint-300" />
-                    <span>Latest Class</span>
-                  </span>
-                  {latestLesson.category && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-white text-[10px] font-semibold backdrop-blur-sm">
-                      {latestLesson.category.icon || '📚'} {latestLesson.category.name}
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                <div className="space-y-3 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-[11px] font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-mint-400 animate-pulse" />
+                      <span>Latest Class</span>
                     </span>
-                  )}
-                  <span className="text-[11px] text-brand-100/80 font-mono">
-                    • {formatLessonDisplayDate(latestLesson)}
-                  </span>
+                    {latestLesson.category && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/10 text-zinc-200 text-[11px] font-medium">
+                        {latestLesson.category.icon || '📚'} {latestLesson.category.name}
+                      </span>
+                    )}
+                    <span className="text-[11px] text-zinc-400 font-mono tabular-nums">
+                      {formatLessonDisplayDate(latestLesson)}
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-snug text-white">
+                    {latestLesson.title}
+                  </h2>
+
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-2">
+                    {latestLesson.topic ||
+                      'Jump into today’s spoken English practice, master natural sentence patterns, and practice with Akib Sir.'}
+                  </p>
                 </div>
 
-                <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-snug text-white">
-                  {latestLesson.title}
-                </h2>
-
-                <p className="text-xs text-brand-100/90 leading-relaxed max-w-2xl line-clamp-2">
-                  {latestLesson.topic ||
-                    'Jump into today’s spoken English practice, master natural sentence patterns, and practice with Akib Sir.'}
-                </p>
-
-                <div className="pt-1">
-                  <Link
-                    to={`/lessons/${latestLesson.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-mint-400 hover:bg-mint-300 text-slate-950 font-bold text-xs shadow-lg shadow-mint-500/25 glass-btn group"
-                  >
-                    <span>Start Learning Now</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                </div>
+                <Link
+                  to={`/lessons/${latestLesson.id}`}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-zinc-950 font-semibold text-xs shadow-sm transition shrink-0 group"
+                >
+                  <span>Start Learning</span>
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
               </div>
             ) : (
-              <div className="relative z-10 space-y-2.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3 h-3" />
-                  <span>FluentEdge Academy</span>
-                </div>
+              <div className="relative z-10 space-y-2">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-[11px] font-semibold">
+                  FluentEdge Studio
+                </span>
                 <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
                   Welcome to Your Learning Space
                 </h2>
-                <p className="text-xs text-brand-100/90 leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                   Explore the structured categories below to build daily fluency, master vocabulary, and practice conversations.
                 </p>
               </div>
             )}
-
-            {/* Ambient Mesh Orbs */}
-            <div className="absolute -right-12 -bottom-16 w-52 h-52 rounded-full bg-mint-400/20 blur-3xl pointer-events-none" />
-            <div className="absolute right-16 -top-16 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
           </div>
 
-          {/* Categories Glass Grid */}
+          {/* Categories Grid */}
           <section>
             {isLoading ? (
-              <div className="py-16 text-center text-slate-500 flex items-center justify-center gap-2">
+              <div className="py-16 text-center text-zinc-500 flex items-center justify-center gap-2">
                 <Loader2 className="w-5 h-5 animate-spin text-brand-500" />
-                <span className="text-xs font-semibold">Loading categories...</span>
+                <span className="text-xs font-medium">Loading categories...</span>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -147,7 +144,7 @@ export default function HomePage() {
         </div>
 
         {/* Right Rail: AI Study Assistant */}
-        <aside className="lg:col-span-4 lg:sticky lg:top-6">
+        <aside className="lg:col-span-4 lg:sticky lg:top-20">
           <PrivateTutorCard />
         </aside>
       </div>

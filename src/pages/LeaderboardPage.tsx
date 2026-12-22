@@ -84,11 +84,12 @@ export default function LeaderboardPage() {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
       {/* 1. Hero Header & Personal Standing */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white p-6 sm:p-7 border border-white/20 shadow-xl shadow-brand-600/15">
+      <section className="relative overflow-hidden rounded-2xl bg-zinc-950 dark:bg-[#111114] text-white p-6 sm:p-7 border border-zinc-800 dark:border-white/[0.08] shadow-xl">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_95%_0%,rgba(37,99,235,0.28),transparent),radial-gradient(ellipse_50%_50%_at_10%_100%,rgba(20,184,166,0.16),transparent)] pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-400/20 border border-mint-300/40 text-mint-200 text-[10px] font-bold uppercase tracking-wider">
-              <Trophy className="w-3.5 h-3.5 text-mint-300" />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-500/15 border border-brand-400/30 text-brand-300 text-[11px] font-semibold">
+              <Trophy className="w-3.5 h-3.5 text-amber-400" />
               <span>Class Competition</span>
             </div>
 
@@ -96,38 +97,38 @@ export default function LeaderboardPage() {
               Class Leaderboard
             </h1>
 
-            <p className="text-xs sm:text-sm text-brand-100/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
               Track your position, compare spaced-repetition reads with classmates, and climb to the top.
             </p>
           </div>
 
           {currentUserEntry && (
-            <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0">
-              {renderAvatar(currentUserEntry, 'w-14 h-14 text-2xl border border-white/30')}
+            <div className="bg-white/[0.06] backdrop-blur-md border border-white/10 rounded-xl p-4 sm:p-5 flex items-center gap-4 shrink-0">
+              {renderAvatar(currentUserEntry, 'w-12 h-12 text-xl border border-white/20')}
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-100">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                     Your Position
                   </span>
                   {currentUserRank === 1 ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-400 text-slate-950">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-mint-500/20 text-mint-300 border border-mint-400/30">
                       Leading!
                     </span>
                   ) : readsGapToFirst > 0 ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-zinc-200">
                       {readsGapToFirst} {readsGapToFirst === 1 ? 'read' : 'reads'} behind #1
                     </span>
                   ) : null}
                 </div>
 
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-bold text-white font-mono">
+                  <span className="text-2xl sm:text-3xl font-bold text-white font-mono tabular-nums">
                     {currentUserRank ? getOrdinal(currentUserRank) : '—'}
                   </span>
-                  <span className="text-xs text-brand-100">of {totalStudents} students</span>
+                  <span className="text-xs text-zinc-400">of {totalStudents} students</span>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs font-semibold text-mint-300">
+                <div className="flex items-center gap-3 text-xs font-medium text-mint-300 font-mono tabular-nums">
                   <span>{currentUserEntry.overall_percentage}% Mastery</span>
                   <span>•</span>
                   <span>{currentUserEntry.completed_reads} Reads</span>
@@ -136,9 +137,6 @@ export default function LeaderboardPage() {
             </div>
           )}
         </div>
-
-        <div className="absolute -right-12 -bottom-16 w-52 h-52 bg-mint-400/20 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute right-36 -top-14 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
       </section>
 
       {/* 2. Category Filter Pills */}
@@ -146,10 +144,10 @@ export default function LeaderboardPage() {
         <button
           type="button"
           onClick={() => setSelectedCategoryId(undefined)}
-          className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
             selectedCategoryId === undefined
-              ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white border-brand-500 shadow-md shadow-brand-600/20'
-              : 'glass-panel text-slate-700 dark:text-slate-200 hover:border-brand-400/50'
+              ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent'
+              : 'glass-panel text-zinc-700 dark:text-zinc-300 hover:border-brand-500/40'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -161,10 +159,10 @@ export default function LeaderboardPage() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategoryId(cat.id)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
               selectedCategoryId === cat.id
-                ? 'bg-gradient-to-r from-brand-600 to-brand-500 text-white border-brand-500 shadow-md shadow-brand-600/20'
-                : 'glass-panel text-slate-700 dark:text-slate-200 hover:border-brand-400/50'
+                ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent'
+                : 'glass-panel text-zinc-700 dark:text-zinc-300 hover:border-brand-500/40'
             }`}
           >
             <span>{cat.icon || '📚'}</span>

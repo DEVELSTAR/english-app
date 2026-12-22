@@ -294,20 +294,18 @@ export default function PrivateTutorCard() {
   return (
     <section className="glass-card overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="p-4 border-b border-slate-200/70 dark:border-white/10 flex items-center justify-between bg-gradient-to-r from-brand-500/10 via-transparent to-mint-500/10 shrink-0">
-        <div className="flex items-center gap-3">
+      <div className="px-4 py-3.5 border-b border-zinc-200/80 dark:border-white/[0.08] flex items-center justify-between bg-zinc-50/70 dark:bg-white/[0.02] shrink-0">
+        <div className="flex items-center gap-2.5">
           <div className="relative">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-bold text-base shadow-md shadow-brand-600/20">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-bold text-sm shadow-sm shadow-brand-600/20">
               🎓
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-500 ring-2 ring-white dark:ring-slate-900" />
+            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-500 ring-2 ring-white dark:ring-[#111114]" />
           </div>
 
-          <div>
-            <h2 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
-              AI Study Assistant
-            </h2>
-          </div>
+          <h2 className="font-display text-sm font-bold text-zinc-900 dark:text-white tracking-tight">
+            AI Study Assistant
+          </h2>
         </div>
 
         {currentUser && (
@@ -315,10 +313,10 @@ export default function PrivateTutorCard() {
             <button
               type="button"
               onClick={handleToggleHistory}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-lg border transition cursor-pointer ${
                 showHistory
-                  ? 'bg-brand-600 text-white border-brand-500 shadow-sm shadow-brand-600/20'
-                  : 'bg-white/70 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10'
+                  ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-transparent'
+                  : 'bg-white dark:bg-white/[0.05] hover:bg-zinc-100 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-200 border-zinc-200/80 dark:border-white/[0.08]'
               }`}
               title="View past chat history"
               aria-label="Chat history"
@@ -332,17 +330,17 @@ export default function PrivateTutorCard() {
                 <button
                   type="button"
                   onClick={handleNewChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 bg-white dark:bg-white/[0.05] hover:bg-zinc-100 dark:hover:bg-white/10 border border-zinc-200/80 dark:border-white/[0.08] rounded-lg transition cursor-pointer"
                   title="Start a fresh conversation"
                   aria-label="New chat"
                 >
                   <MessageSquarePlus className="w-3.5 h-3.5 text-brand-500" />
-                  <span className="hidden sm:inline">New Chat</span>
+                  <span className="hidden sm:inline">New</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCurrentChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/20 border border-coral-500/20 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/15 border border-coral-500/20 rounded-lg transition cursor-pointer"
                   title="Delete current chat"
                   aria-label="Clear current chat"
                 >

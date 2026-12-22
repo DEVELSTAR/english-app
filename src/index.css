@@ -8,24 +8,22 @@
   }
 
   body {
-    background-color: #f6f7fb;
-    color: #0f172a;
+    background-color: #fafafa;
+    color: #09090b;
     background-image:
-      radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.10) 0px, transparent 48%),
-      radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 45%),
-      radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 50%);
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(37, 99, 235, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(20, 184, 166, 0.06), transparent);
     background-attachment: fixed;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     @apply antialiased font-sans transition-colors duration-200;
   }
 
   html.dark body {
-    background-color: #080b14;
-    color: #f8fafc;
+    background-color: #09090b;
+    color: #fafafa;
     background-image:
-      radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.18) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 48%),
-      radial-gradient(at 50% 100%, rgba(109, 40, 217, 0.10) 0px, transparent 55%);
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(37, 99, 235, 0.16), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(20, 184, 166, 0.10), transparent);
   }
 
   ::-webkit-scrollbar {
@@ -36,33 +34,34 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.4);
+    background: rgba(113, 113, 122, 0.35);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 116, 139, 0.6);
+    background: rgba(113, 113, 122, 0.55);
   }
 }
 
 @layer components {
   .glass-card {
-    @apply bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] transition-all duration-200;
+    @apply bg-white dark:bg-[#111114] border border-zinc-200/90 dark:border-white/[0.08] rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-8px_rgba(9,9,11,0.05)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_12px_32px_-8px_rgba(0,0,0,0.5)] transition-all duration-200;
   }
   .glass-panel {
-    @apply bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-[0_4px_24px_rgba(15,23,42,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.35)];
+    @apply bg-white/85 dark:bg-[#09090b]/85 backdrop-blur-xl border border-zinc-200/80 dark:border-white/[0.08];
   }
   .glass-btn {
     @apply transition-all duration-150 active:scale-[0.98];
   }
 }
 
-/* Dark Mode Global Surface & Text Support for Legacy/Inner Components */
+/* Dark Mode Surface & Text Support for Inner/Legacy Components */
 html.dark .bg-white,
 html.dark .bg-white\/90,
+html.dark .bg-white\/85,
 html.dark .bg-white\/80,
 html.dark .bg-white\/75,
 html.dark .bg-white\/70 {
-  background-color: rgba(15, 23, 42, 0.72);
+  background-color: #111114;
 }
 
 html.dark .bg-slate-50,
@@ -72,54 +71,54 @@ html.dark .bg-slate-50\/70,
 html.dark .bg-slate-50\/60,
 html.dark .bg-slate-50\/50,
 html.dark .bg-slate-50\/40 {
-  background-color: rgba(15, 23, 42, 0.55);
+  background-color: #16161a;
 }
 
 html.dark .bg-slate-100,
 html.dark .bg-slate-100\/80,
 html.dark .bg-slate-100\/70,
 html.dark .bg-slate-100\/60 {
-  background-color: rgba(30, 41, 59, 0.7);
+  background-color: #1c1c21;
 }
 
 html.dark .border-slate-200,
 html.dark .border-slate-200\/90,
 html.dark .border-slate-200\/80,
 html.dark .border-slate-100 {
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 html.dark .text-slate-900,
 html.dark .text-slate-800 {
-  color: #f8fafc;
+  color: #fafafa;
 }
 
 html.dark .text-slate-700,
 html.dark .text-slate-600 {
-  color: #cbd5e1;
+  color: #d4d4d8;
 }
 
 html.dark .text-slate-500,
 html.dark .text-slate-400 {
-  color: #94a3b8;
+  color: #a1a1aa;
 }
 
 html.dark input,
 html.dark textarea,
 html.dark select {
-  background-color: rgba(15, 23, 42, 0.85);
-  color: #f8fafc;
-  border-color: rgba(255, 255, 255, 0.14);
+  background-color: #16161a;
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #64748b;
+  color: #71717a;
 }
 
 /* Dark Mode Prose (Lesson Article & Inline HTML Boxes) */
 html.dark .prose {
-  color: #e2e8f0 !important;
+  color: #e4e4e7 !important;
 }
 html.dark .prose h1,
 html.dark .prose h2,
@@ -127,51 +126,51 @@ html.dark .prose h3,
 html.dark .prose h4,
 html.dark .prose strong,
 html.dark .prose b {
-  color: #f8fafc !important;
+  color: #fafafa !important;
 }
 html.dark .prose blockquote {
-  background-color: rgba(124, 58, 237, 0.14) !important;
-  color: #ede9fe !important;
-  border-color: #8b5cf6 !important;
+  background-color: rgba(37, 99, 235, 0.12) !important;
+  color: #dbeafe !important;
+  border-color: #3b82f6 !important;
 }
 html.dark .prose [style*="background"],
 html.dark .prose pre,
 html.dark .prose table,
 html.dark .prose th,
 html.dark .prose td {
-  background-color: rgba(30, 41, 59, 0.85) !important;
-  background: rgba(30, 41, 59, 0.85) !important;
-  color: #e2e8f0 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
+  background-color: #18181b !important;
+  background: #18181b !important;
+  color: #e4e4e7 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 html.dark .prose [style*="color"] {
-  color: #e2e8f0 !important;
+  color: #e4e4e7 !important;
 }
 
 /* Dark Mode AI Chat MarkdownContent */
 html.dark .markdown-chat-content {
-  color: #e2e8f0 !important;
+  color: #e4e4e7 !important;
 }
 html.dark .markdown-chat-content h1,
 html.dark .markdown-chat-content h2,
 html.dark .markdown-chat-content strong,
 html.dark .markdown-chat-content b {
-  color: #f8fafc !important;
+  color: #fafafa !important;
 }
 html.dark .markdown-chat-content h3 {
-  color: #a78bfa !important;
+  color: #60a5fa !important;
 }
 html.dark .markdown-chat-content em {
-  color: #cbd5e1 !important;
+  color: #d4d4d8 !important;
 }
 html.dark .markdown-chat-content code {
-  background-color: rgba(30, 41, 59, 0.9) !important;
-  color: #6ee7b7 !important;
+  background-color: #18181b !important;
+  color: #5eead4 !important;
 }
 html.dark .markdown-chat-content blockquote {
-  background-color: rgba(30, 41, 59, 0.75) !important;
-  color: #cbd5e1 !important;
+  background-color: #18181b !important;
+  color: #d4d4d8 !important;
 }
 html.dark .markdown-chat-content hr {
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
 }

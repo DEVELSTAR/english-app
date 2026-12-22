@@ -269,36 +269,39 @@ export default function LessonsPage() {
                     </div>
                   </div>
 
-                  {/* Right: Progress Meter & CTA */}
-                  <div className="flex items-center justify-between md:justify-end gap-4 shrink-0 pt-2.5 md:pt-0 border-t md:border-t-0 border-slate-200/60 dark:border-white/10">
+                  {/* Right: Visual Stage Dots & CTA */}
+                  <div className="flex items-center justify-between md:justify-end gap-4 shrink-0 pt-2.5 md:pt-0 border-t md:border-t-0 border-zinc-200/70 dark:border-white/[0.06]">
                     {requiresRevision && (
-                      <div className="w-32 space-y-1">
-                        <div className="flex items-center justify-between text-[11px] font-semibold font-mono">
-                          <span className="text-slate-400">Stage</span>
-                          <span className="text-slate-800 dark:text-slate-200">
-                            {currentStage}/{maxStages}
-                          </span>
+                      <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-1" title={`Stage ${currentStage} of ${maxStages}`}>
+                          {Array.from({ length: maxStages }).map((_, sIdx) => {
+                            const done = sIdx < currentStage;
+                            const nextDue = isDue && sIdx === currentStage;
+                            return (
+                              <span
+                                key={sIdx}
+                                className={`w-2.5 h-2.5 rounded-full transition-colors ${
+                                  done
+                                    ? 'bg-mint-500'
+                                    : nextDue
+                                    ? 'bg-amber-400 animate-pulse'
+                                    : 'bg-zinc-200 dark:bg-white/10'
+                                }`}
+                              />
+                            );
+                          })}
                         </div>
-                        <div className="w-full h-1.5 bg-slate-200/80 dark:bg-white/10 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full bg-gradient-to-r transition-all duration-500 ${
-                              isCompleted
-                                ? 'from-mint-500 to-mint-400'
-                                : isDue
-                                ? 'from-amber-500 to-amber-400'
-                                : 'from-brand-600 to-mint-400'
-                            }`}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
+                        <span className="text-[11px] font-mono tabular-nums font-semibold text-zinc-500 dark:text-zinc-400">
+                          {currentStage}/{maxStages}
+                        </span>
                       </div>
                     )}
 
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
                         isDue
-                          ? 'bg-amber-500 text-slate-950 shadow-sm shadow-amber-500/20'
-                          : 'bg-slate-100/80 dark:bg-white/5 group-hover:bg-brand-600 text-slate-700 dark:text-slate-200 group-hover:text-white'
+                          ? 'bg-amber-400 text-zinc-950'
+                          : 'bg-zinc-100 dark:bg-white/[0.06] group-hover:bg-zinc-900 dark:group-hover:bg-white text-zinc-800 dark:text-zinc-200 group-hover:text-white dark:group-hover:text-zinc-950'
                       }`}
                     >
                       <span>{isDue ? 'Revise' : isCompleted ? 'Review' : 'Open'}</span>

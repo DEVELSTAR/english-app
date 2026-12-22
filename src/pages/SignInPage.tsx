@@ -43,9 +43,8 @@ export default function SignInPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-8 sm:py-12">
       <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card overflow-hidden">
         {/* Left Showcase Panel */}
-        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-gradient-to-br from-brand-600 via-brand-700 to-violet-900 text-white relative overflow-hidden">
-          <div className="absolute -top-14 -right-14 w-56 h-56 bg-mint-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-56 h-56 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden lg:flex lg:col-span-6 flex-col justify-between p-10 bg-zinc-950 text-white relative overflow-hidden border-r border-white/[0.08]">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_70%_at_90%_0%,rgba(37,99,235,0.32),transparent),radial-gradient(ellipse_60%_60%_at_10%_100%,rgba(20,184,166,0.22),transparent)] pointer-events-none" />
 
           <div className="relative z-10 flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center font-display font-bold text-base shadow-sm">
@@ -165,7 +164,7 @@ export default function SignInPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-lg shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-xl shadow-sm shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
             >
               {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <span>Sign In to Dashboard</span>}
               {!isLoading && <ArrowRight className="w-4 h-4" />}
