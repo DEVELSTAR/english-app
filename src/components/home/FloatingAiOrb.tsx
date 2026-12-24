@@ -9,7 +9,7 @@ export default function FloatingAiOrb() {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
-  // Keyboard shortcut: Ctrl+J / Cmd+J to toggle AI Co-Pilot anywhere
+  // Keyboard shortcut: Ctrl+J / Cmd+J to toggle AI Study Assistant anywhere
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
@@ -30,38 +30,44 @@ export default function FloatingAiOrb() {
 
   return (
     <>
-      {/* Expandable Floating AI Glass Overlay Drawer */}
+      {/* Expandable Floating AI Drawer */}
       {isOpen && (
-        <div className="fixed bottom-24 md:bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[440px] max-w-[440px] shadow-[0_24px_80px_rgba(6,182,212,0.28)] rounded-2xl animate-in fade-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-24 md:bottom-22 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[440px] max-w-[440px] shadow-2xl rounded-2xl animate-in fade-in slide-in-from-bottom-4 duration-200">
           <PrivateTutorCard onClose={() => setIsOpen(false)} />
         </div>
       )}
 
-      {/* Floating Bioluminescent AI Co-Pilot Orb */}
-      <div className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40">
+      {/* Calm Floating AI Assistant Trigger Pill */}
+      <div className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40">
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? 'Close AI Co-Pilot' : 'Open AI Co-Pilot'}
+          aria-label={isOpen ? 'Close AI Assistant' : 'Open AI Assistant'}
           title="AI Study Assistant (⌘J)"
-          className="group relative flex items-center gap-2.5 pl-2.5 pr-4 py-2.5 rounded-full bg-[#050814]/95 dark:bg-[#090e1f]/95 backdrop-blur-2xl border border-cyan-400/40 text-white shadow-[0_0_32px_rgba(6,182,212,0.4)] hover:shadow-[0_0_44px_rgba(34,211,238,0.6)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+          className="group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-2xl border shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-soft)',
+            color: 'var(--text-main)',
+          }}
         >
-          {/* Rotating Orbital Halo */}
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-cyan-400 via-brand-500 to-indigo-600 text-slate-950 shadow-inner">
-            <span className="absolute -inset-1 rounded-full border border-cyan-400/50 border-dashed animate-orbit-slow pointer-events-none" />
+          <span
+            className="flex items-center justify-center w-8 h-8 rounded-xl"
+            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
+          >
             {isOpen ? (
-              <X className="w-4 h-4 text-slate-950 stroke-[2.5]" />
+              <X className="w-4 h-4 stroke-[2.5]" />
             ) : (
-              <Sparkles className="w-4 h-4 text-slate-950 stroke-[2.5]" />
+              <Sparkles className="w-4 h-4 stroke-[2.2]" />
             )}
           </span>
 
           <div className="text-left leading-tight">
-            <span className="block font-display text-xs font-bold tracking-tight text-white">
+            <span className="block font-display text-xs font-bold tracking-tight">
               {isOpen ? 'Minimize' : 'Ask Akib Sir'}
             </span>
-            <span className="block font-mono text-[9px] text-cyan-300/80 uppercase tracking-widest">
-              {isOpen ? 'ESC / ⌘J' : 'AI Co-Pilot • ⌘J'}
+            <span className="block font-mono text-[10px] muted-text">
+              {isOpen ? 'ESC / ⌘J' : 'AI Tutor • ⌘J'}
             </span>
           </div>
         </button>

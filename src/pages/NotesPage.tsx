@@ -233,19 +233,21 @@ export default function NotesPage() {
     : null;
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6 overflow-x-hidden">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2">
+    <div className="space-y-6">
+      {/* Page Header Strip (Sankalp pattern) */}
+      <div className="surface-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Study Notebook</span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
-            <span>Community &amp; Study Notes</span>
+          <h1 className="font-display font-bold text-2xl tracking-tight">
+            Community &amp; Study Notes
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-            Share sentences, phrases, grammar tips, and study notes with classmates.
+          <p className="text-xs muted-text">
+            Share sentences, phrases, grammar tips, and study notes with classmates
           </p>
         </div>
-        <span className="text-xs text-brand-700 dark:text-brand-300 font-mono font-bold self-start sm:self-center bg-brand-500/15 border border-brand-500/25 px-3.5 py-1.5 rounded-full">
+        <span
+          className="text-xs font-mono font-semibold self-start sm:self-center px-3 py-1 rounded-xl"
+          style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+        >
           {notes.length} {notes.length === 1 ? 'note' : 'notes'}
         </span>
       </div>

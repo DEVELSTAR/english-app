@@ -82,74 +82,76 @@ export default function LeaderboardPage() {
       : 0;
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-      {/* 1. Hero Header & Personal Standing */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#050814] text-white p-6 sm:p-8 border border-cyan-400/25 shadow-[0_24px_80px_-20px_rgba(6,182,212,0.3)]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_80%_at_90%_-10%,rgba(6,182,212,0.32),transparent),radial-gradient(ellipse_55%_60%_at_10%_110%,rgba(99,102,241,0.25),transparent)] pointer-events-none animate-pulse-glow" />
-        <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full border border-cyan-400/20 border-dashed animate-orbit-slow pointer-events-none" />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/35 text-cyan-300 text-[10px] font-mono font-bold uppercase tracking-widest">
-              <Trophy className="w-3.5 h-3.5 text-amber-400" />
-              <span>Telemetry // Rankings</span>
-            </div>
+    <div className="space-y-6">
+      {/* 1. Header & Personal Standing (Sankalp pattern) */}
+      <section className="surface-panel p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 max-w-xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight">
+            Progress &amp; Leaderboard
+          </h1>
+          <p className="text-xs muted-text">
+            Track your standing, compare spaced-repetition reads with classmates, and monitor daily progress
+          </p>
+        </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
-              Class Leaderboard
-            </h1>
-
-            <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-              Track your position, compare spaced-repetition reads with classmates, and climb to the top.
-            </p>
-          </div>
-
-          {currentUserEntry && (
-            <div className="bg-white/[0.06] backdrop-blur-xl border border-cyan-400/20 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shrink-0">
-              {renderAvatar(currentUserEntry, 'w-12 h-12 text-xl border border-cyan-400/35')}
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-cyan-200/80">
-                    Your Position
+        {currentUserEntry && (
+          <div
+            className="rounded-2xl border p-3.5 sm:p-4 flex items-center gap-4 shrink-0"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-soft)',
+            }}
+          >
+            {renderAvatar(currentUserEntry, 'w-11 h-11 text-lg')}
+            <div className="space-y-0.5">
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider muted-text">
+                  Your Position
+                </span>
+                {currentUserRank === 1 ? (
+                  <span
+                    className="px-2 py-0.5 rounded-lg text-[10px] font-semibold"
+                    style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
+                  >
+                    Leading!
                   </span>
-                  {currentUserRank === 1 ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mint-400/20 text-mint-300 border border-mint-400/35">
-                      Leading!
-                    </span>
-                  ) : readsGapToFirst > 0 ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-slate-200">
-                      {readsGapToFirst} {readsGapToFirst === 1 ? 'read' : 'reads'} behind #1
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="flex items-baseline gap-2">
-                  <span className="text-2xl sm:text-3xl font-bold text-white font-mono tabular-nums">
-                    {currentUserRank ? getOrdinal(currentUserRank) : '—'}
+                ) : readsGapToFirst > 0 ? (
+                  <span className="minimal-pill">
+                    {readsGapToFirst} {readsGapToFirst === 1 ? 'read' : 'reads'} behind #1
                   </span>
-                  <span className="text-xs text-slate-400">of {totalStudents} students</span>
-                </div>
+                ) : null}
+              </div>
 
-                <div className="flex items-center gap-3 text-xs font-medium text-cyan-300 font-mono tabular-nums">
-                  <span>{currentUserEntry.overall_percentage}% Mastery</span>
-                  <span>•</span>
-                  <span>{currentUserEntry.completed_reads} Reads</span>
-                </div>
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold font-mono tabular-nums">
+                  {currentUserRank ? getOrdinal(currentUserRank) : '—'}
+                </span>
+                <span className="text-xs muted-text">of {totalStudents} students</span>
+              </div>
+
+              <div className="flex items-center gap-2.5 text-xs font-mono font-semibold tabular-nums" style={{ color: 'var(--accent)' }}>
+                <span>{currentUserEntry.overall_percentage}% Mastery</span>
+                <span>•</span>
+                <span>{currentUserEntry.completed_reads} Reads</span>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </section>
 
       {/* 2. Category Filter Pills */}
-      <section className="flex items-center gap-2 overflow-x-auto pb-1">
+      <section className="flex items-center gap-1.5 overflow-x-auto pb-1">
         <button
           type="button"
           onClick={() => setSelectedCategoryId(undefined)}
-          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
-            selectedCategoryId === undefined
-              ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent shadow-[0_0_16px_rgba(34,211,238,0.3)]'
-              : 'holo-panel text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
+          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+            selectedCategoryId === undefined ? 'shadow-sm' : 'opacity-75 hover:opacity-100'
           }`}
+          style={
+            selectedCategoryId === undefined
+              ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)', borderColor: 'var(--accent)' }
+              : { backgroundColor: 'var(--bg-surface)', color: 'var(--text-muted)', borderColor: 'var(--border-soft)' }
+          }
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Overall</span>
@@ -160,11 +162,14 @@ export default function LeaderboardPage() {
             key={cat.id}
             type="button"
             onClick={() => setSelectedCategoryId(cat.id)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer border ${
-              selectedCategoryId === cat.id
-                ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent shadow-[0_0_16px_rgba(34,211,238,0.3)]'
-                : 'holo-panel text-slate-700 dark:text-slate-300 hover:border-cyan-400/40'
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
+              selectedCategoryId === cat.id ? 'shadow-sm' : 'opacity-75 hover:opacity-100'
             }`}
+            style={
+              selectedCategoryId === cat.id
+                ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)', borderColor: 'var(--accent)' }
+                : { backgroundColor: 'var(--bg-surface)', color: 'var(--text-muted)', borderColor: 'var(--border-soft)' }
+            }
           >
             <span>{cat.icon || '📚'}</span>
             <span>{cat.name}</span>

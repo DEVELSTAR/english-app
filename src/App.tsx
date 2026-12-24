@@ -4,7 +4,6 @@ import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import FloatingDock from './components/FloatingDock';
 import FloatingAiOrb from './components/home/FloatingAiOrb';
-import SpatialCanvas from './components/SpatialCanvas';
 import Footer from './components/Footer';
 import { Loader2 } from 'lucide-react';
 
@@ -77,13 +76,12 @@ export default function App() {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="relative min-h-screen flex flex-col justify-between selection:bg-brand-600 selection:text-white">
-      <SpatialCanvas />
+    <div className={`min-h-screen flex flex-col ${!isAdminRoute ? 'pb-20 md:pb-8' : ''}`}>
       <ScrollToTop />
 
-      <div className="relative z-10">
-        {!isAdminRoute && <Navbar />}
+      {!isAdminRoute && <Navbar />}
 
+      <main className={!isAdminRoute ? 'flex-1 w-full px-4 sm:px-8 lg:px-10 py-6' : 'flex-1'}>
         <Routes>
           {/* Auth Routes (Public for logged-out users) */}
           <Route path="/auth/sign-in" element={<SignInPage />} />
@@ -172,7 +170,7 @@ export default function App() {
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </div>
+      </main>
 
       {!isAdminRoute && <FloatingAiOrb />}
       {!isAdminRoute && <FloatingDock />}

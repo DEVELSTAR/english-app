@@ -54,27 +54,29 @@ export default function ProfilePage() {
   const activeAvatar = PROFILE_ICON_OPTIONS.find((o) => o.id === selectedIcon)?.emoji || '🌟';
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="surface-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">Account</span>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Student Profile &amp; Settings</h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Customize your learning avatar, manage your account credentials, and check your saved password.
+          <h1 className="font-display text-2xl font-bold tracking-tight">Student Profile &amp; Settings</h1>
+          <p className="text-xs muted-text mt-0.5">
+            Customize your learning avatar, manage account credentials, and check your saved password
           </p>
         </div>
       </div>
 
       {successMessage && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold flex items-center gap-2">
-          <Check className="w-4 h-4 text-emerald-600" />
+        <div
+          className="p-4 rounded-2xl border text-xs font-semibold flex items-center gap-2"
+          style={{ backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)', color: 'var(--accent)' }}
+        >
+          <Check className="w-4 h-4" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-4 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl text-xs font-semibold">
+        <div className="p-4 bg-rose-500/10 border border-rose-500/30 text-rose-500 rounded-2xl text-xs font-semibold">
           {errorMessage}
         </div>
       )}
@@ -82,21 +84,27 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Student ID Card Preview & Password Recovery */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="holo-card overflow-hidden">
-            <div className="h-24 bg-[#050814] relative overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_90%_0%,rgba(6,182,212,0.4),transparent),radial-gradient(ellipse_50%_70%_at_10%_100%,rgba(99,102,241,0.35),transparent)] pointer-events-none" />
-              <div className="absolute -bottom-8 left-6 w-16 h-16 rounded-2xl bg-white/95 dark:bg-[#0b1020] border border-cyan-400/35 shadow-lg flex items-center justify-center text-3xl backdrop-blur-md">
+          <div className="surface-panel overflow-hidden">
+            <div
+              className="h-20 relative border-b"
+              style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-soft)' }}
+            >
+              <div
+                className="absolute -bottom-7 left-6 w-14 h-14 rounded-2xl border shadow-sm flex items-center justify-center text-2xl"
+                style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }}
+              >
                 {activeAvatar}
               </div>
             </div>
-            <div className="pt-11 pb-6 px-6 space-y-3">
-              <div>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-mint-500/15 text-mint-700 dark:text-mint-300 border border-mint-500/25">
-                  FluentEdge Student
-                </span>
-                <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white mt-2 truncate">{name || currentUser?.name || 'Student'}</h2>
-                <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">{email || '—'}</p>
-              </div>
+            <div className="pt-10 pb-6 px-6 space-y-2">
+              <span
+                className="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[10px] font-semibold"
+                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+              >
+                FluentEdge Student
+              </span>
+              <h2 className="font-display text-lg font-bold truncate">{name || currentUser?.name || 'Student'}</h2>
+              <p className="text-xs font-mono muted-text truncate">{email || '—'}</p>
             </div>
           </div>
 
@@ -211,7 +219,7 @@ export default function ProfilePage() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 text-white text-xs font-bold rounded-xl shadow-md shadow-brand-600/20 glass-btn disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs accent-btn disabled:opacity-50 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>Save Changes</span>

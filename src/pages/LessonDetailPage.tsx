@@ -77,33 +77,36 @@ export default function LessonDetailPage() {
   }
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Live Reading Progress Laser */}
+    <div className="space-y-6">
+      {/* Subtle Top Reading Progress Bar */}
       <div className="fixed top-0 left-0 right-0 h-[3px] z-50 bg-transparent pointer-events-none">
         <div
-          className="h-full bg-gradient-to-r from-cyan-400 via-brand-400 to-mint-400 shadow-[0_0_12px_rgba(34,211,238,0.65)] transition-all duration-150"
-          style={{ width: `${readProgress}%` }}
+          className="h-full transition-all duration-150"
+          style={{ width: `${readProgress}%`, backgroundColor: 'var(--accent)' }}
         />
       </div>
 
-      {/* Top Back Link & Glass Reading Header Card */}
-      <div className="holo-card p-5 sm:p-7 space-y-4">
+      {/* Top Back Link & Header Panel */}
+      <div className="surface-panel p-5 sm:p-7 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to={lesson.category ? `/lessons?category=${lesson.category.slug}` : '/lessons'}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/5 hover:bg-slate-200/70 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-xs font-semibold text-slate-700 dark:text-slate-200 transition"
+            className="minimal-pill px-3 py-1.5 text-xs hover:opacity-100 transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to {lesson.category ? lesson.category.name : 'Lessons'}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-brand-500/15 text-brand-700 dark:text-cyan-300 border border-brand-500/25">
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold"
+              style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+            >
               <span>{lesson.category?.icon || '📚'}</span>
               <span>{lesson.category?.name || 'Lesson'}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-mint-500/15 border border-mint-500/25 text-[11px] text-mint-700 dark:text-mint-300 font-mono font-semibold">
+            <span className="minimal-pill px-3 py-1 text-xs font-mono">
               <Calendar className="w-3 h-3" />
               <span>{formatLessonDisplayDate(lesson)}</span>
             </span>
@@ -111,12 +114,21 @@ export default function LessonDetailPage() {
             <button
               type="button"
               onClick={() => setFocusMode((f) => !f)}
-              className={`hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer"
+              style={
                 focusMode
-                  ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent'
-                  : 'bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10 hover:border-cyan-400/40'
-              }`}
-              title={focusMode ? 'Show Study Sidebar' : 'Expand Reading Theater'}
+                  ? {
+                      backgroundColor: 'var(--accent)',
+                      color: 'var(--accent-fg)',
+                      borderColor: 'var(--accent)',
+                    }
+                  : {
+                      backgroundColor: 'var(--bg-subtle)',
+                      color: 'var(--text-muted)',
+                      borderColor: 'var(--border-soft)',
+                    }
+              }
+              title={focusMode ? 'Show Study Sidebar' : 'Expand Reading View'}
             >
               {focusMode ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
               <span>{focusMode ? 'Exit Focus' : 'Focus Mode'}</span>
@@ -125,7 +137,7 @@ export default function LessonDetailPage() {
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-1">
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight leading-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
             {lesson.title}
           </h1>
 
@@ -143,7 +155,7 @@ export default function LessonDetailPage() {
       {/* Main Content Layout: Article on Left, 3-in-1 Study Sidebar on Right */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Lesson Article */}
-        <article className={`${focusMode ? 'lg:col-span-12 max-w-4xl mx-auto w-full' : 'lg:col-span-7'} holo-card p-6 sm:p-8 space-y-6`}>
+        <article className={`${focusMode ? 'lg:col-span-12 max-w-4xl mx-auto w-full' : 'lg:col-span-7'} surface-panel p-6 sm:p-8 space-y-6`}>
           {/* Lesson Body */}
           <div
             className="prose prose-slate max-w-none text-slate-700 dark:text-slate-200 text-[15px] leading-relaxed

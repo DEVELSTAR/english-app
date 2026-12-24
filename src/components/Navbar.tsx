@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
+import { PALETTES, useTheme } from '../context/ThemeContext';
 import { getProfileIconMeta } from '../lib/profileIcons';
 import { api } from '../services/api';
 import NotificationBell from './notifications/NotificationBell';
@@ -16,11 +16,20 @@ import {
   Sun,
   Moon,
   BookOpen,
+  Home,
+  BarChart3,
 } from 'lucide-react';
+
+const studentNavItems = [
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/lessons', label: 'Lessons', icon: BookOpen },
+  { to: '/notes', label: 'Notes', icon: FileText },
+  { to: '/leaderboard', label: 'Track', icon: BarChart3 },
+];
 
 export default function Navbar() {
   const { currentUser, isStudent, logout } = useAuth();
-  const { isDark, toggleTheme } = useTheme();
+  const { palette, setPalette } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -62,168 +71,248 @@ export default function Navbar() {
   const iconMeta = getProfileIconMeta(currentUser?.profile_icon);
 
   return (
-    <header className="sticky top-3 z-40 px-3 sm:px-6 lg:px-8 pointer-events-none">
-      <div className="pointer-events-auto w-full holo-panel rounded-2xl px-4 sm:px-5">
-        <div className="flex items-center justify-between h-14 sm:h-15 gap-4">
-          {/* Holographic Brand Emblem */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-brand-500 to-indigo-600 text-slate-950 flex items-center justify-center font-display font-bold text-xs shadow-[0_0_20px_rgba(6,182,212,0.4)] group-hover:scale-105 transition-transform">
-              FE
+    <header
+      className="sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-300"
+      style={{
+        backgroundColor: 'color-mix(in srgb, var(--bg-surface) 88%, transparent)',
+        borderColor: 'var(--border-soft)',
+      }}
+    >
+      <div className="w-full px-4 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+        {/* Brand + Segmented Nav Tabs (matching Sankalp Layout) */}
+        <div className="flex items-center gap-6 lg:gap-8">
+          <Link to="/" className="flex items-center gap-2.5 shrink-0">
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center"
+              style={{ backgroundColor: 'var(--accent)' }}
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full"
+                style={{ backgroundColor: 'var(--accent-fg)' }}
+              />
             </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-display font-bold text-slate-900 dark:text-white tracking-tight text-base leading-none">
-                  Fluent<span className="text-brand-600 dark:text-brand-400">Edge</span>
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-brand-500/10 border border-brand-500/25 text-[9px] font-mono font-bold text-brand-700 dark:text-brand-300">
-                  <span className="w-1 h-1 rounded-full bg-brand-400 animate-pulse" />
-                  2050
-                </span>
-              </div>
-              <span className="text-[9px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] leading-none mt-1">
-                Fluency OS
-              </span>
-            </div>
+            <span className="font-display font-bold tracking-tight text-lg" style={{ color: 'var(--text-main)' }}>
+              FluentEdge
+            </span>
           </Link>
 
-          {/* Right HUD Telemetry Controls */}
-          <div className="flex items-center gap-2">
-            {/* Theme Orb (Desktop & Logged-out) */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className={`${
-                currentUser ? 'hidden md:flex' : 'flex'
-              } w-9 h-9 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-brand-500/10 border border-slate-200/80 dark:border-cyan-400/20 items-center justify-center transition cursor-pointer`}
+          {isStudent && (
+            <nav
+              className="hidden md:flex items-center gap-1 p-1 rounded-2xl border"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: 'var(--border-soft)',
+              }}
             >
-              {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-brand-600" />}
-            </button>
-
-            {isStudent && (
-              <Link
-                to="/leaderboard"
-                title="View Class Leaderboard"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                  location.pathname === '/leaderboard'
-                    ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.35)]'
-                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20'
-                }`}
-              >
-                <Trophy
-                  className={`w-3.5 h-3.5 ${
-                    location.pathname === '/leaderboard' ? 'text-slate-950' : 'text-amber-500'
-                  }`}
-                />
-                <span className="font-mono tabular-nums">{userRank ? `#${userRank}` : 'Rank'}</span>
-              </Link>
-            )}
-
-            {isStudent && <NotificationBell />}
-
-            {currentUser ? (
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  type="button"
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-brand-500/10 border border-slate-200/80 dark:border-cyan-400/20 transition cursor-pointer"
+              {studentNavItems.map(({ to, label, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-4 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                      isActive ? 'shadow-sm font-semibold' : 'opacity-70 hover:opacity-100'
+                    }`
+                  }
+                  style={({ isActive }) =>
+                    isActive
+                      ? {
+                          backgroundColor: 'var(--bg-surface)',
+                          color: 'var(--text-main)',
+                        }
+                      : { color: 'var(--text-main)' }
+                  }
                 >
-                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs ${iconMeta.color}`}>
-                    {iconMeta.emoji}
-                  </div>
-                  <div className="hidden sm:block text-left">
-                    <p className="text-xs font-semibold text-slate-900 dark:text-white leading-tight max-w-[120px] truncate">
+                  <Icon className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+          )}
+        </div>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-2.5">
+          {isStudent && (
+            <Link
+              to="/leaderboard"
+              title="Class Leaderboard"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition"
+              style={
+                location.pathname === '/leaderboard'
+                  ? {
+                      backgroundColor: 'var(--accent)',
+                      color: 'var(--accent-fg)',
+                      borderColor: 'var(--accent)',
+                    }
+                  : {
+                      backgroundColor: 'var(--accent-soft)',
+                      color: 'var(--accent)',
+                      borderColor: 'var(--border-soft)',
+                    }
+              }
+            >
+              <Trophy className="w-3.5 h-3.5" />
+              <span className="font-mono tabular-nums">{userRank ? `#${userRank}` : 'Rank'}</span>
+            </Link>
+          )}
+
+          {isStudent && <NotificationBell />}
+
+          {/* Light (Warm Paper) / Dark (Dusk Calm) Mode Toggle */}
+          <div
+            className="flex items-center gap-1 p-1 rounded-2xl border"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-soft)',
+            }}
+          >
+            {PALETTES.map((p) => {
+              const active = palette === p.id;
+              const ModeIcon = p.isDark ? Moon : Sun;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setPalette(p.id)}
+                  title={`${p.modeLabel} mode (${p.label})`}
+                  aria-label={`${p.modeLabel} mode`}
+                  className={`flex items-center justify-center p-1.5 sm:p-2 rounded-xl transition-all cursor-pointer ${
+                    active ? 'shadow-sm' : 'opacity-70 hover:opacity-100'
+                  }`}
+                  style={
+                    active
+                      ? {
+                          backgroundColor: 'var(--bg-surface)',
+                          color: 'var(--text-main)',
+                          boxShadow: '0 0 0 1px var(--accent)',
+                        }
+                      : { color: 'var(--text-main)' }
+                  }
+                >
+                  <ModeIcon className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                </button>
+              );
+            })}
+          </div>
+
+          {currentUser ? (
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setDropdownOpen(!dropdownOpen)}
+                className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl border transition cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-subtle)',
+                  borderColor: 'var(--border-soft)',
+                }}
+              >
+                <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs ${iconMeta.color}`}>
+                  {iconMeta.emoji}
+                </div>
+                <div className="hidden sm:block text-left">
+                  <p
+                    className="text-xs font-semibold leading-tight max-w-[120px] truncate"
+                    style={{ color: 'var(--text-main)' }}
+                  >
+                    {currentUser.name}
+                  </p>
+                </div>
+                <ChevronDown className="w-3.5 h-3.5 muted-text" />
+              </button>
+
+              {dropdownOpen && (
+                <div
+                  className="absolute right-0 mt-2 w-60 rounded-2xl border shadow-xl py-1.5 z-50"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-soft)',
+                  }}
+                >
+                  <div className="px-4 py-2.5 border-b" style={{ borderColor: 'var(--border-soft)' }}>
+                    <p className="text-xs font-bold truncate" style={{ color: 'var(--text-main)' }}>
                       {currentUser.name}
                     </p>
+                    <p className="text-[11px] font-mono muted-text truncate">{currentUser.email_address}</p>
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                </button>
 
-                {dropdownOpen && (
-                  <div className="absolute right-0 mt-2.5 w-60 bg-[#ffffff] dark:bg-[#070b16] border border-slate-200 dark:border-cyan-400/25 shadow-2xl rounded-2xl py-1.5 z-50">
-                    <div className="px-4 py-2.5 border-b border-slate-200/70 dark:border-cyan-400/15">
-                      <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{currentUser.name}</p>
-                      <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate">{currentUser.email_address}</p>
-                    </div>
-
-                    {isStudent && (
-                      <div className="py-1">
-                        <Link
-                          to="/lessons"
-                          onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300 transition"
-                        >
-                          <BookOpen className="w-4 h-4 text-brand-500" />
-                          <span>Mission Log (Lessons)</span>
-                        </Link>
-                        <Link
-                          to="/notes"
-                          onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300 transition"
-                        >
-                          <FileText className="w-4 h-4 text-mint-500" />
-                          <span>Neural Notes</span>
-                        </Link>
-                        <Link
-                          to="/leaderboard"
-                          onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300 transition"
-                        >
-                          <Trophy className="w-4 h-4 text-amber-500" />
-                          <span>Class Leaderboard</span>
-                        </Link>
-                        <Link
-                          to="/profile"
-                          onClick={() => setDropdownOpen(false)}
-                          className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-300 transition"
-                        >
-                          <User className="w-4 h-4 text-indigo-400" />
-                          <span>Profile &amp; Settings</span>
-                        </Link>
-                      </div>
-                    )}
-
-                    <div className="pt-1 mt-1 border-t border-slate-200/70 dark:border-cyan-400/15">
-                      <button
-                        type="button"
-                        onClick={toggleTheme}
-                        className="md:hidden w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 transition cursor-pointer"
+                  {isStudent && (
+                    <div className="py-1">
+                      <Link
+                        to="/lessons"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium hover:opacity-80 transition"
+                        style={{ color: 'var(--text-main)' }}
                       >
-                        {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-brand-600" />}
-                        <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-coral-600 dark:text-coral-400 hover:bg-coral-500/10 transition cursor-pointer"
+                        <BookOpen className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                        <span>All Lessons</span>
+                      </Link>
+                      <Link
+                        to="/notes"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium hover:opacity-80 transition"
+                        style={{ color: 'var(--text-main)' }}
                       >
-                        <LogOut className="w-4 h-4" />
-                        <span>Sign Out</span>
-                      </button>
+                        <FileText className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                        <span>My Notes</span>
+                      </Link>
+                      <Link
+                        to="/leaderboard"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium hover:opacity-80 transition"
+                        style={{ color: 'var(--text-main)' }}
+                      >
+                        <Trophy className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                        <span>Progress &amp; Leaderboard</span>
+                      </Link>
+                      <Link
+                        to="/profile"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium hover:opacity-80 transition"
+                        style={{ color: 'var(--text-main)' }}
+                      >
+                        <User className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                        <span>Profile &amp; Settings</span>
+                      </Link>
                     </div>
+                  )}
+
+                  <div className="pt-1 mt-1 border-t" style={{ borderColor: 'var(--border-soft)' }}>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Sign Out</span>
+                    </button>
                   </div>
-                )}
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/auth/sign-in"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/10 text-slate-900 dark:text-white text-xs font-medium border border-slate-200/80 dark:border-white/10 transition"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>Sign In</span>
-                </Link>
-                <Link
-                  to="/auth/sign-up"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 text-xs font-bold shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:opacity-95 transition"
-                >
-                  <UserPlus className="w-3.5 h-3.5" />
-                  <span>Join Free</span>
-                </Link>
-              </div>
-            )}
-          </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/auth/sign-in"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition"
+                style={{
+                  backgroundColor: 'var(--bg-subtle)',
+                  borderColor: 'var(--border-soft)',
+                  color: 'var(--text-main)',
+                }}
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Sign In</span>
+              </Link>
+              <Link
+                to="/auth/sign-up"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs accent-btn"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Join Free</span>
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </header>

@@ -64,17 +64,26 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
       {/* Sidebar */}
-      <aside className="w-full md:w-64 glass-panel text-slate-700 dark:text-slate-200 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-30 border-b md:border-b-0 md:border-r border-slate-200/80 dark:border-white/10">
+      <aside
+        className="w-full md:w-64 flex flex-col justify-between shrink-0 md:sticky md:top-0 md:h-screen z-30 border-b md:border-b-0 md:border-r"
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }}
+      >
         <div className="flex flex-col flex-1 min-h-0">
           {/* Header */}
-          <div className="p-5 border-b border-slate-200/70 dark:border-white/10 bg-gradient-to-r from-brand-600/10 to-mint-500/10 flex items-center justify-between shrink-0">
+          <div
+            className="p-5 border-b flex items-center justify-between shrink-0"
+            style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-soft)' }}
+          >
             <Link to="/admin" className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-mint-500 text-white flex items-center justify-center font-display font-bold text-sm shadow-md shadow-brand-600/25">
-                FE
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center"
+                style={{ backgroundColor: 'var(--accent)' }}
+              >
+                <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'var(--accent-fg)' }} />
               </div>
               <div>
-                <span className="font-display font-bold text-slate-900 dark:text-white text-sm block">Admin Studio</span>
-                <span className="text-[10px] text-brand-600 dark:text-brand-400 font-mono font-semibold">
+                <span className="font-display font-bold text-sm block">Admin Studio</span>
+                <span className="text-[10px] font-mono font-semibold" style={{ color: 'var(--accent)' }}>
                   {isSuperAdmin ? 'Super Admin' : 'Staff Admin'}
                 </span>
               </div>
@@ -90,11 +99,14 @@ export default function AdminLayout() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
-                    active
-                      ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 shadow-[0_0_18px_rgba(6,182,212,0.3)]'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'
+                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    active ? 'shadow-sm' : 'opacity-75 hover:opacity-100'
                   }`}
+                  style={
+                    active
+                      ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }
+                      : { color: 'var(--text-main)' }
+                  }
                 >
                   <Icon className="w-4 h-4" />
                   <span>{item.name}</span>
@@ -105,19 +117,20 @@ export default function AdminLayout() {
         </div>
 
         {/* Footer controls */}
-        <div className="p-3.5 border-t border-slate-200/70 dark:border-white/10 shrink-0 space-y-1.5">
+        <div className="p-3.5 border-t shrink-0 space-y-1.5" style={{ borderColor: 'var(--border-soft)' }}>
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100/70 dark:hover:bg-white/5 transition cursor-pointer"
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold hover:opacity-80 transition cursor-pointer"
+            style={{ color: 'var(--text-main)' }}
           >
-            {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-brand-600" />}
-            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+            {isDark ? <Sun className="w-4 h-4" style={{ color: 'var(--accent)' }} /> : <Moon className="w-4 h-4" style={{ color: 'var(--accent)' }} />}
+            <span>{isDark ? 'Warm Paper (Light)' : 'Dusk Calm (Dark)'}</span>
           </button>
           <button
             type="button"
             onClick={logout}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-coral-600 dark:text-coral-400 hover:bg-coral-500/10 transition cursor-pointer"
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>

@@ -297,19 +297,25 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
   ];
 
   return (
-    <section className="holo-card overflow-hidden flex flex-col">
+    <section className="surface-panel overflow-hidden flex flex-col">
       {/* Header */}
-      <div className="px-4 py-3.5 border-b border-slate-200/70 dark:border-cyan-400/15 flex items-center justify-between bg-gradient-to-r from-cyan-500/10 via-transparent to-indigo-500/10 shrink-0">
+      <div
+        className="px-4 py-3.5 border-b flex items-center justify-between shrink-0"
+        style={{
+          backgroundColor: 'var(--bg-subtle)',
+          borderColor: 'var(--border-soft)',
+        }}
+      >
         <div className="flex items-center gap-2.5">
-          <div className="relative">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 via-brand-500 to-indigo-600 text-slate-950 flex items-center justify-center font-bold text-sm shadow-[0_0_16px_rgba(6,182,212,0.35)]">
-              🎓
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-mint-400 ring-2 ring-white dark:ring-[#0b1020] animate-pulse" />
+          <div
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-sm"
+            style={{ backgroundColor: 'var(--accent)', color: 'var(--accent-fg)' }}
+          >
+            🎓
           </div>
 
           <div className="flex items-center gap-2">
-            <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="font-display text-sm font-bold tracking-tight">
               AI Study Assistant
             </h2>
           </div>
@@ -320,11 +326,12 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
             <button
               type="button"
               onClick={handleToggleHistory}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition cursor-pointer ${
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition cursor-pointer"
+              style={
                 showHistory
-                  ? 'bg-gradient-to-r from-cyan-400 to-brand-500 text-slate-950 border-transparent shadow-[0_0_14px_rgba(34,211,238,0.35)]'
-                  : 'bg-white/70 dark:bg-white/[0.04] hover:bg-brand-500/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-cyan-400/20'
-              }`}
+                  ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)', borderColor: 'var(--accent)' }
+                  : { backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)', borderColor: 'var(--border-soft)' }
+              }
               title="View past chat history"
               aria-label="Chat history"
             >
@@ -337,17 +344,22 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                 <button
                   type="button"
                   onClick={handleNewChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-white/[0.04] hover:bg-brand-500/10 border border-slate-200/80 dark:border-cyan-400/20 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold rounded-xl border transition cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-main)',
+                    borderColor: 'var(--border-soft)',
+                  }}
                   title="Start a fresh conversation"
                   aria-label="New chat"
                 >
-                  <MessageSquarePlus className="w-3.5 h-3.5 text-brand-500 dark:text-cyan-400" />
+                  <MessageSquarePlus className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
                   <span className="hidden sm:inline">New</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCurrentChat}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-coral-600 dark:text-coral-400 bg-coral-500/10 hover:bg-coral-500/15 border border-coral-500/20 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-rose-500 bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 rounded-xl transition cursor-pointer"
                   title="Delete current chat"
                   aria-label="Clear current chat"
                 >
@@ -361,9 +373,13 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 rounded-xl bg-white/70 dark:bg-white/[0.05] hover:bg-slate-200/70 dark:hover:bg-white/10 border border-slate-200/80 dark:border-cyan-400/20 text-slate-600 dark:text-slate-300 transition cursor-pointer"
-                title="Minimize AI Co-Pilot"
-                aria-label="Close AI Co-Pilot"
+                className="p-1.5 rounded-xl border muted-text hover:opacity-100 transition cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  borderColor: 'var(--border-soft)',
+                }}
+                title="Minimize AI Assistant"
+                aria-label="Close AI Assistant"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -375,14 +391,17 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
       {/* Body: Authenticated Chat OR Guest Login CTA */}
       {!currentUser ? (
         <div className="p-8 sm:p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-brand-500/15 border border-brand-500/25 text-brand-600 dark:text-brand-300 flex items-center justify-center text-2xl mx-auto">
+          <div
+            className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mx-auto"
+            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+          >
             ✨
           </div>
           <div className="max-w-md mx-auto space-y-2">
-            <h3 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="font-display text-base sm:text-lg font-bold">
               Meet Akib Sir, Your 1-on-1 English Coach
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs sm:text-sm muted-text leading-relaxed">
               Sign in to practice speaking anytime, get immediate grammatical corrections, translate Hindi thoughts into fluent English, and build natural confidence.
             </p>
           </div>
@@ -390,14 +409,19 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
           <div className="flex items-center justify-center gap-3 pt-2">
             <Link
               to="/auth/sign-in"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-semibold text-xs shadow-md shadow-brand-600/20 hover:opacity-95 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs accent-btn"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Sign In to Chat</span>
             </Link>
             <Link
               to="/auth/sign-up"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100/80 dark:bg-white/5 text-slate-800 dark:text-white font-semibold text-xs border border-slate-200/80 dark:border-white/10 hover:bg-slate-200/70 transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-semibold text-xs border transition"
+              style={{
+                backgroundColor: 'var(--bg-subtle)',
+                borderColor: 'var(--border-soft)',
+                color: 'var(--text-main)',
+              }}
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>Join Free</span>
@@ -405,46 +429,51 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
           </div>
         </div>
       ) : showHistory ? (
-        <div className="flex flex-col h-[430px] sm:h-[470px] bg-slate-50/40 dark:bg-slate-950/20">
-          <div className="px-4 py-3 border-b border-slate-200/70 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 flex items-center justify-between shrink-0">
+        <div className="flex flex-col h-[430px] sm:h-[470px]" style={{ backgroundColor: 'var(--bg-canvas)' }}>
+          <div
+            className="px-4 py-3 border-b flex items-center justify-between shrink-0"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }}
+          >
             <button
               type="button"
               onClick={() => setShowHistory(false)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold hover:opacity-80 cursor-pointer"
+              style={{ color: 'var(--accent)' }}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Chat</span>
             </button>
-            <span className="text-[11px] font-semibold text-slate-400">
+            <span className="text-[11px] font-semibold muted-text">
               {sessions.length} {sessions.length === 1 ? 'chat' : 'chats'}
             </span>
           </div>
 
           <div className="flex-1 p-4 overflow-y-auto space-y-2">
             {isHistoryLoading ? (
-              <div className="py-16 text-center text-slate-400 flex items-center justify-center gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-brand-500" />
+              <div className="py-16 text-center muted-text flex items-center justify-center gap-2">
+                <Loader2 className="w-5 h-5 animate-spin" style={{ color: 'var(--accent)' }} />
                 <span className="text-xs font-semibold">Loading chat history...</span>
               </div>
             ) : sessions.length === 0 ? (
               <div className="py-16 text-center space-y-2">
-                <p className="text-xs font-bold text-slate-700 dark:text-slate-200">No saved conversations yet</p>
-                <p className="text-[11px] text-slate-500">Start chatting with Akib Sir and your sessions will appear here.</p>
+                <p className="text-xs font-bold">No saved conversations yet</p>
+                <p className="text-[11px] muted-text">Start chatting with Akib Sir and your sessions will appear here.</p>
               </div>
             ) : (
               sessions.map((session) => (
                 <div
                   key={session.id}
                   onClick={() => handleSelectSession(session)}
-                  className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
+                  className="w-full text-left p-3.5 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3"
+                  style={
                     activeSessionId === session.id
-                      ? 'bg-brand-500/15 border-brand-500/40 dark:bg-brand-500/20'
-                      : 'bg-white/75 dark:bg-white/5 border-slate-200/70 dark:border-white/10 hover:border-brand-400/50'
-                  }`}
+                      ? { backgroundColor: 'var(--accent-soft)', borderColor: 'var(--accent)' }
+                      : { backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }
+                  }
                 >
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-xs font-extrabold text-slate-900 line-clamp-1">{session.title}</p>
-                    <div className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
+                    <p className="text-xs font-bold line-clamp-1">{session.title}</p>
+                    <div className="flex items-center gap-2 text-[10px] font-medium muted-text">
                       <span>{session.message_count} {session.message_count === 1 ? 'message' : 'messages'}</span>
                       <span>•</span>
                       <span>{formatTimeAgo(session.updated_at)}</span>
@@ -453,7 +482,7 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                   <button
                     type="button"
                     onClick={(e) => handleDeleteSession(e, session.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-coral-600 hover:bg-coral-50 transition cursor-pointer shrink-0"
+                    className="p-1.5 rounded-lg muted-text hover:text-rose-500 transition cursor-pointer shrink-0"
                     title="Delete chat session"
                     aria-label="Delete session"
                   >
@@ -467,26 +496,33 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
       ) : (
         <div className="flex flex-col h-[430px] sm:h-[470px]">
           {/* Scrollable Messages Thread */}
-          <div ref={scrollContainerRef} className="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/40">
+          <div
+            ref={scrollContainerRef}
+            className="flex-1 p-4 overflow-y-auto space-y-3"
+            style={{ backgroundColor: 'var(--bg-canvas)' }}
+          >
             {isHistoryLoading ? (
-              <div className="py-20 text-center text-slate-400 flex items-center justify-center gap-2">
-                <Loader2 className="w-5 h-5 animate-spin text-brand-600" />
+              <div className="py-20 text-center muted-text flex items-center justify-center gap-2">
+                <Loader2 className="w-5 h-5 animate-spin" style={{ color: 'var(--accent)' }} />
                 <span className="text-xs font-semibold">Connecting to Akib Sir...</span>
               </div>
             ) : messages.length === 0 ? (
-              <div className="py-6 px-2 space-y-5">
-                <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2 max-w-lg">
+              <div className="py-4 px-1 space-y-4">
+                <div
+                  className="p-4 rounded-2xl border space-y-2 max-w-lg"
+                  style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }}
+                >
                   <div className="flex items-center gap-2">
                     <span className="text-base">👋</span>
-                    <span className="text-xs font-black text-slate-900">Namaste {currentUser.name}!</span>
+                    <span className="text-xs font-bold">Namaste {currentUser.name}!</span>
                   </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <p className="text-xs muted-text leading-relaxed">
                     I am your 1-on-1 English tutor &amp; study assistant. Ask me to practice speaking, query your lessons/progress, or generate MCQs from what you&apos;ve completed!
                   </p>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider px-1">
+                  <span className="text-[10px] font-bold muted-text uppercase tracking-wider px-1">
                     Quick Practice Ideas
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -495,7 +531,12 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                         key={prompt}
                         type="button"
                         onClick={() => handleSend(prompt)}
-                        className="text-left text-xs bg-white hover:bg-brand-50 hover:text-brand-700 text-slate-700 p-2.5 rounded-2xl border border-slate-200/90 hover:border-brand-300 transition-all cursor-pointer shadow-2xs active:scale-95"
+                        className="text-left text-xs p-2.5 rounded-xl border transition-all cursor-pointer active:scale-95"
+                        style={{
+                          backgroundColor: 'var(--bg-surface)',
+                          borderColor: 'var(--border-soft)',
+                          color: 'var(--text-main)',
+                        }}
                       >
                         {prompt}
                       </button>
@@ -514,8 +555,12 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                     className={`flex gap-2.5 items-start ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
                   >
                     <div
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 shadow-2xs border border-slate-200/60 ${isUser ? userIconMeta.color : 'bg-brand-600 text-white'
-                        }`}
+                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border ${isUser ? userIconMeta.color : ''}`}
+                      style={
+                        isUser
+                          ? { borderColor: 'var(--border-soft)' }
+                          : { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)', borderColor: 'var(--accent)' }
+                      }
                       title={isUser ? currentUser.name : 'Akib Sir'}
                     >
                       {isUser ? (
@@ -526,10 +571,12 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                     </div>
 
                     <div
-                      className={`max-w-[85%] sm:max-w-[75%] rounded-2xl p-3 text-xs leading-relaxed ${isUser
-                        ? 'bg-brand-600 text-white shadow-xs'
-                        : 'bg-white text-slate-800 border border-slate-200/90 shadow-2xs'
-                        }`}
+                      className="max-w-[85%] sm:max-w-[78%] rounded-2xl p-3 text-xs leading-relaxed border"
+                      style={
+                        isUser
+                          ? { backgroundColor: 'var(--accent)', color: 'var(--accent-fg)', borderColor: 'var(--accent)' }
+                          : { backgroundColor: 'var(--bg-surface)', color: 'var(--text-main)', borderColor: 'var(--border-soft)' }
+                      }
                     >
                       {isUser ? (
                         <p className="whitespace-pre-wrap">{msg.content}</p>
@@ -538,11 +585,11 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                       )}
 
                       {isUser && (
-                        <div className="pt-1.5 mt-1.5 border-t border-brand-500/40 flex items-center justify-end">
+                        <div className="pt-1.5 mt-1.5 border-t border-white/20 flex items-center justify-end">
                           <button
                             type="button"
                             onClick={() => handleDeleteMessage(msg.id)}
-                            className="inline-flex items-center gap-1 text-[10px] text-brand-200 hover:text-white transition cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[10px] opacity-80 hover:opacity-100 transition cursor-pointer"
                             title="Delete this message"
                           >
                             <Trash2 className="w-2.5 h-2.5" />
@@ -552,11 +599,14 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                       )}
 
                       {!isUser && (
-                        <div className="pt-2 mt-2 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
+                        <div className="pt-2 mt-2 border-t flex items-center justify-between text-[10px] muted-text" style={{ borderColor: 'var(--border-soft)' }}>
                           <div className="flex items-center gap-1.5">
-                            <span className="font-semibold text-slate-500">Akib Sir</span>
+                            <span className="font-semibold">Akib Sir</span>
                             {msg.dbUsed && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-mint-100 text-mint-700 font-bold">
+                              <span
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-semibold"
+                                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                              >
                                 <Database className="w-2.5 h-2.5" />
                                 DB Read-Only
                               </span>
@@ -566,12 +616,13 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                             <button
                               type="button"
                               onClick={() => handlePlayTTS(msg.id, msg.content)}
-                              className="inline-flex items-center gap-1 text-brand-600 hover:text-brand-700 font-semibold cursor-pointer"
+                              className="inline-flex items-center gap-1 font-semibold cursor-pointer"
+                              style={{ color: isSpeakingNow ? '#e11d48' : 'var(--accent)' }}
                             >
                               {isSpeakingNow ? (
                                 <>
-                                  <VolumeX className="w-3 h-3 text-rose-500" />
-                                  <span className="text-rose-500">Stop</span>
+                                  <VolumeX className="w-3 h-3" />
+                                  <span>Stop</span>
                                 </>
                               ) : (
                                 <>
@@ -583,7 +634,7 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                             <button
                               type="button"
                               onClick={() => handleDeleteMessage(msg.id)}
-                              className="inline-flex items-center gap-1 text-slate-400 hover:text-rose-600 transition cursor-pointer"
+                              className="inline-flex items-center gap-1 muted-text hover:text-rose-500 transition cursor-pointer"
                               title="Delete this message"
                             >
                               <Trash2 className="w-2.5 h-2.5" />
@@ -599,7 +650,10 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
             )}
 
             {isLoading && (
-              <div className="flex items-center gap-2 text-xs text-brand-600 font-medium p-2.5 bg-brand-50 rounded-2xl w-fit border border-brand-200/60">
+              <div
+                className="flex items-center gap-2 text-xs font-medium p-2.5 rounded-2xl w-fit border"
+                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', borderColor: 'var(--border-soft)' }}
+              >
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span>Akib Sir is typing...</span>
               </div>
@@ -607,7 +661,10 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-white/60 dark:bg-slate-900/60 border-t border-slate-200/70 dark:border-white/10 space-y-2 shrink-0">
+          <div
+            className="p-3 border-t space-y-2 shrink-0"
+            style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-soft)' }}
+          >
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -620,10 +677,17 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                 type="button"
                 onClick={toggleRecording}
                 className={`w-9 h-9 rounded-xl flex items-center justify-center text-xs transition cursor-pointer shrink-0 border ${
-                  isRecording
-                    ? 'bg-coral-500 text-white border-coral-400 animate-pulse'
-                    : 'bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-white/10'
+                  isRecording ? 'bg-rose-500 text-white border-rose-500 animate-pulse' : ''
                 }`}
+                style={
+                  isRecording
+                    ? undefined
+                    : {
+                        backgroundColor: 'var(--bg-subtle)',
+                        borderColor: 'var(--border-soft)',
+                        color: 'var(--text-main)',
+                      }
+                }
                 title={isRecording ? 'Stop Recording' : 'Speak via Microphone'}
                 aria-label="Microphone"
               >
@@ -637,14 +701,14 @@ export default function PrivateTutorCard({ onClose }: PrivateTutorCardProps = {}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask Akib Sir in English or Hinglish..."
                 disabled={isLoading}
-                className="flex-1 bg-white/85 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/35 transition"
+                className="soft-input flex-1 px-3.5 py-2 text-xs font-medium"
               />
 
               {/* Send Button */}
               <button
                 type="submit"
                 disabled={isLoading || !inputValue.trim()}
-                className="w-9 h-9 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:opacity-95 disabled:opacity-40 text-white shadow-md shadow-brand-600/20 flex items-center justify-center transition cursor-pointer shrink-0"
+                className="w-9 h-9 accent-btn disabled:opacity-40 flex items-center justify-center cursor-pointer shrink-0"
                 aria-label="Send message"
               >
                 {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
